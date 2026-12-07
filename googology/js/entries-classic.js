@@ -470,8 +470,8 @@ Veblen 这一路记号到这里结束。`,
 这是三行矩阵里很靠后的一个节点：三行都用上了 2。`
     });
     A('tsso', 3.875, 'up', 2, 'ordinal', 'TSSO', {
-        old: [101, 102], search: '三行 BMS trio sequence QSSO 5SSO', title: 'TSSO：三行 BMS 的极限',
-        reps: [['BMS', R`$(0,0,0,0)(1,1,1,1)$`], ['同类', 'QSSO 是四行 BMS 的极限，5SSO 是五行的，依此类推']],
+        old: [101, 102], search: '三行 BMS trio sequence', title: 'TSSO：三行 BMS 的极限',
+        reps: [['BMS', R`$(0,0,0,0)(1,1,1,1)$`]],
         facts: [
             ['lean', R`$\PTO(\Pi^1_2\CA)\le\mathrm{TSSO}$（猜想等于）`],
             ['proved', R`$\mathrm{TSSO}\le\PTO(\Pi^1_4\CA)$`]
