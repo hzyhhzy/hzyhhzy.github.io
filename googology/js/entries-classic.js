@@ -418,7 +418,7 @@ Veblen 这一路记号到这里结束。`,
     A('bo', 3, 'up', 0, 'ordinal', 'BO', {
         old: [92, 93], sub: R`$\PTO(\Pi^1_1\CA)$`, title: 'BO：Buchholz 序数',
         reps: [['Buchholz', R`$\psi_0(\Omega_\omega)$`], ['BMS', R`$(0,0,0)(1,1,1)$，两行 BMS 的极限`], ['证明论', R`$\PTO(\Pi^1_1\CA)$`]],
-        facts: [['proved', R`$\mathrm{BO}=\psi_0(\Omega_\omega)=\PTO(\Pi^1_1\CA)$，也等于两行 BMS 的极限 $\beta_2$`]],
+        facts: [['proved', R`$\mathrm{BO}=\psi_0(\Omega_\omega)=\PTO(\Pi^1_1\CA)$，也等于两行 BMS 的极限`]],
         body: R`令 $\Omega_\omega=\sup\Omega_n$，则 $\mathrm{BO}=\psi_0(\Omega_\omega)=\sup\psi_0(\Omega_n)$：用掉全部有限多层 $\Omega_n$ 之后的可数极限。
 
 它是 $\Pi^1_1\CA$ 的证明论序数，也就是反推数学“五大系统”里最强的那个。
@@ -469,17 +469,18 @@ Veblen 这一路记号到这里结束。`,
 
 这是三行矩阵里很靠后的一个节点：三行都用上了 2。`
     });
-    A('bms-3row', 3.875, 'up', 2, 'ordinal', '三行 BMS', {
-        old: [101, 102], title: '三行 BMS 的极限',
-        reps: [['BMS', R`$(0,0,0,0)(1,1,1,1)$`], ['记作', R`$\beta_3$`]],
+    A('tsso', 3.875, 'up', 2, 'ordinal', 'TSSO', {
+        old: [101, 102], search: '三行 BMS trio sequence QSSO 5SSO', title: 'TSSO：三行 BMS 的极限',
+        reps: [['BMS', R`$(0,0,0,0)(1,1,1,1)$`], ['同类', 'QSSO 是四行 BMS 的极限，5SSO 是五行的，依此类推']],
         facts: [
-            ['lean', R`$\PTO(\Pi^1_2\CA)\le\beta_3$`],
-            ['lean', R`$\beta_1\le\PTO(\Pi^1_2\CA)$`],
-            ['conj', R`$\PTO(\Pi^1_2\CA)=\beta_3$`]
+            ['lean', R`$\PTO(\Pi^1_2\CA)\le\mathrm{TSSO}$（猜想等于）`],
+            ['proved', R`$\mathrm{TSSO}\le\PTO(\Pi^1_4\CA)$`]
         ],
-        body: R`每一列有三个数的 BMS 矩阵能表示的全部序数的上确界，也是第一个需要第四行的矩阵。
+        body: R`每一列有三个数的 BMS 矩阵能表示的全部序数的上确界，也是第一个需要第四行的矩阵。名字来自 trio sequence system，也就是三行的 BMS。
 
-一行是 $\varepsilon_0$，两行是 BO，都正好对上一个二阶算术子系统。三行对应的应该是 $\Pi^1_2\CA$，目前证明了一个方向。一般的结果见 [BMS 极限](#bms-limit)。`,
+一行 BMS 的极限是 $\varepsilon_0$，两行是 BO，都正好等于一个二阶算术子系统的证明论序数。一般的规律是：$(n+1)$ 行 BMS 的极限不小于 $\PTO(\Pi^1_n\CA)$，并且猜想两者相等。三行对应 $n=2$，所以 TSSO 应该就是 $\Pi^1_2\CA$ 的证明论序数，目前证明了“不小于”这一半。
+
+另一个方向的已知结果是 $(n-1)$ 行 BMS 的极限不超过 $\PTO(\Pi^1_n\CA)$。取 $n=4$，就把 TSSO 夹在了 $\Pi^1_2\CA$ 与 $\Pi^1_4\CA$ 之间。全部行数合起来的情形见 [BMS 极限](#bms-limit)。`,
         links: [['有限行 BMS 与解析概括片段的上下界', 'https://github.com/hzyhhzy/proof-theoretic-ordinal-results']]
     });
 }());

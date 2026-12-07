@@ -12,35 +12,35 @@
 
     // ---------- BMS 极限 ----------
     A('bms-limit', 4, 'up', 0, 'ordinal', 'BMS 极限', {
-        old: [103, 105, 130], sub: R`$\PTO(Z_2)$`, search: 'SHO lim(BMS) Lambda Λ',
-        title: R`BMS 极限 $\Lambda$（旧称 SHO）`,
+        old: [103, 105, 130], sub: R`$\PTO(Z_2)$`, search: 'SHO lim(BMS)',
+        title: 'BMS 极限',
         reps: [
-            ['定义', R`$\Lambda=\lim(\mathrm{BMS})=\sup_h\beta_h$`],
+            ['记号', R`$\lim(\mathrm{BMS})$，全部有限行数合起来的极限`],
             ['Y 序列', R`$Y(1,3)$`],
             ['SRPD', R`$(1,2,4,2)$`],
             ['证明论', R`$\PTO(Z_2)$`]
         ],
         facts: [
-            ['lean', R`$\Lambda=\PTO(Z_2)$。Adam P. Goucher 在 Rachel Hunter 的 BMS 良序证明基础上完成了形式化`],
-            ['lean', R`$\PTO(\Pi^1_n\CA)\le\beta_{n+1}$，对所有 $n\ge1$`],
-            ['proved', R`$\beta_{n-1}\le\PTO(\Pi^1_n\CA)$，$n\ge2$。其中 $n=2$ 有 Lean 证明，$n\ge3$ 是论文证明`],
-            ['conj', R`$\PTO(\Pi^1_n\CA)=\beta_{n+1}$`]
+            ['lean', R`$\lim(\mathrm{BMS})=\PTO(Z_2)$。Adam P. Goucher 在 Rachel Hunter 的 BMS 良序证明基础上完成了形式化`],
+            ['lean', R`$\PTO(\Pi^1_n\CA)\le$ $(n+1)$ 行 BMS 的极限，对所有 $n\ge1$（猜想等于）`],
+            ['proved', R`$(n-1)$ 行 BMS 的极限 $\le\PTO(\Pi^1_n\CA)$，$n\ge2$。其中 $n=2$ 有 Lean 证明，$n\ge3$ 是论文证明`]
         ],
         body: R`Bashicu 矩阵系统（BMS）用自然数矩阵表示序数。展开时按每一行的父关系找出要复制的那一段列（坏部），复制 $n$ 份并按规则抬高。规则只有几行，却一路从 $\varepsilon_0$ 用到这里。
 
-记 $\beta_h$ 为至多 $h$ 行的标准矩阵的序型：
+按矩阵的行数分层来看：
 
-| 行数 | 极限 | 对应的理论 |
-| 1 | $\beta_1=\varepsilon_0$ | PA |
-| 2 | $\beta_2=\mathrm{BO}$ | $\Pi^1_1\CA$ |
-| 3 | $\beta_3$ | $\Pi^1_2\CA$（猜测） |
-| 任意有限 | $\Lambda$ | $Z_2$ |
+| 行数 | 极限 | 与理论的关系 |
+| 1 | $\varepsilon_0$ | 等于 $\PTO(\mathrm{PA})$ |
+| 2 | BO | 等于 $\PTO(\Pi^1_1\CA)$ |
+| 3 | [TSSO](#tsso) | 不小于 $\PTO(\Pi^1_2\CA)$，猜想等于 |
+| $n+1$ | | 不小于 $\PTO(\Pi^1_n\CA)$，猜想等于 |
+| 任意有限 | $\lim(\mathrm{BMS})$ | 等于 $\PTO(Z_2)$ |
 
-$\Lambda$ 是所有有限行数合起来的极限。2026 年证明了它正好等于完全二阶算术 $Z_2$ 的证明论序数：一个方向对固定的行数证明下界，另一个方向给 $Z_2$ 里的良序证明排名。这样，BMS 这个从大数社区里长出来的记号，就和证明论里的一个经典目标对上了。
+2026 年证明了全部行数合起来的极限正好等于完全二阶算术 $Z_2$ 的证明论序数：一个方向对固定的行数证明下界，另一个方向给 $Z_2$ 里的良序证明排名。这样，BMS 这个从大数社区里长出来的记号，就和证明论里的一个经典目标对上了。
 
-对有限行数，目前是两侧各差一行的界，猜测上界那一侧取等号。
+对固定的行数，目前是两侧各差一行的界，猜想靠上的那一侧取等号。
 
-旧名 SHO（Small Hydra Ordinal）是社区的历史称呼。`,
+社区里也有人把它叫作 SHO。`,
         links: [['Goucher 的 Lean 证明', 'https://github.com/apgoucher/z2_eq_bm4'], ['有限行的上下界', PTO],
             ['BMS 良序形式化', 'https://github.com/EgoFakeFantasy/BMS-Well-Ordering-Lean'], ['在 NER 里展开', NER]]
     });
@@ -169,7 +169,7 @@ $\PTO(T)$ 是理论 $T$ 能证明良序的可计算线性序的序型的上确�
         old: [129], pos: 'guess', title: 'DQDN：按需查询图列记号',
         facts: [
             ['proved', R`标准域是良序，且 $\lim(\mathrm{DQDN})\ge\PTO(Z_\omega)$`],
-            ['proved', R`$\Lambda\le|\mathrm{TOP}[2]|$，因此 $\PTO(Z_2)\le|\mathrm{TOP}[2]|$`],
+            ['proved', R`$\lim(\mathrm{BMS})\le|\mathrm{TOP}[2]|$，因此 $\PTO(Z_2)\le|\mathrm{TOP}[2]|$`],
             ['open', '这两个比较能不能取等号']
         ],
         body: R`思路是把一个很强的类型系统塞进数列：把 $F_\omega$ 加上自然数和递归的有类型程序，连同它们按需向外查询自然数的过程，一起编码成列。标准域取共同 TOP 以下生成的项，直接按字典序排列。
@@ -296,22 +296,22 @@ BLP 远在 BMS 之上，却又远远小于 [$q(5)$](#q5)：25 行的 BLP 在 [$J
     A('j13-gamma16', 7.24, 'up', 3, 'number', R`$J_{13}(\gamma_{16})$`, {
         lane: 'laver', pos: 'guess', title: R`$J_{13}(\gamma_{16})$：$q(5)$ 之前的一个临界点`,
         facts: [
-            ['cond', R`在 $\mathrm{ZFC}+I_3$ 下，记 $J_{13}(\gamma_{16})=\gamma_N$，则 $q(5)>N>F_{\varepsilon_{\Lambda+1}}(6)$`],
+            ['cond', R`在 $\mathrm{ZFC}+I_3$ 下，记 $J_{13}(\gamma_{16})=\gamma_N$，则 $q(5)>N>F_C(6)$，其中 $C=\varepsilon_{\lim(\mathrm{BMS})+1}$`],
             ['cond', R`在 $I_3$ 下，25 行的 BLP $P_{25}$ 在它以下实现，于是 $q(5)>2^{f(P_{25},8)}$`],
             ['lean', R`在 $I_3$ 下 $J_{11}(\gamma_3)=\gamma_{2^{2048}}$，对应第 11 行第 8 列第一次非零的阶数是 $2^{2048}+1$`]
         ],
         body: R`设 $j$ 是 $I_3$ 给出的初等嵌入，$J_a$ 是 $j$ 的第 $a$ 个左幂，把生成的临界点从小到大排成 $\gamma_0<\gamma_1<\cdots$。$N$ 就是 $J_{13}(\gamma_{16})$ 在这个序列里的下标。
 
-它是通往 $q(5)$ 的路上一个算得比较清楚的点：早在第一行周期达到 32 之前，这里的增长就已经远远超过 BMS。$\Lambda$ 本身是 $\varepsilon$ 数，$\varepsilon_{\Lambda+1}$ 是它之后的下一个。$f$ 是 BLP 的递归函数。`,
+它是通往 $q(5)$ 的路上一个算得比较清楚的点：早在第一行周期达到 32 之前，这里的增长就已经远远超过 BMS。$\lim(\mathrm{BMS})$ 本身是 $\varepsilon$ 数，$C$ 是它之后的下一个 $\varepsilon$ 数。$f$ 是 BLP 的递归函数。`,
         links: [['临界点比较', LAVER + '/blob/main/endpoints/README.zh-CN.md'], ['25 行 BLP 的证明', LAVER + '/blob/main/laver_table_lower_bounds/lower_endpoints/blp.md']]
     });
     A('q5', 7.32, 'up', 2, 'number', R`$q(5)$`, {
         old: [112], lane: 'laver', pos: 'guess', title: R`$q(5)$：Laver Table 第一行周期到 32 的阶数`,
         facts: [
-            ['lean', R`只要 $q(5)$ 存在，就有 $q(5)>F_{\Lambda+\omega+1}(3)$。这是纯有限表的证明，不用 $I_3$`],
-            ['cond', R`在 $\mathrm{ZFC}+I_3$ 下，$q(5)>N>F_{\varepsilon_{\Lambda+1}}(6)$，$N$ 见 [$J_{13}(\gamma_{16})$](#j13-gamma16)`],
+            ['lean', R`只要 $q(5)$ 存在，就有 $q(5)>F_{\lim(\mathrm{BMS})+\omega+1}(3)$。这是纯有限表的证明，不用 $I_3$`],
+            ['cond', R`在 $\mathrm{ZFC}+I_3$ 下，$q(5)>N>F_C(6)$，$C=\varepsilon_{\lim(\mathrm{BMS})+1}$，$N$ 见 [$J_{13}(\gamma_{16})$](#j13-gamma16)`],
             ['cond', R`在 $I_3$ 下，$q(17,4)>q(q(q(5)))$，其中 $q(a,b)$ 是第 $a$ 行周期第一次到 $2^b$ 的阶数`],
-            ['lean', R`当第 11 行第 16 列非零时，$F_{\Lambda+1}(120)<v_2(A_m(11,16))<m$`],
+            ['lean', R`当第 11 行第 16 列非零时，$F_{\lim(\mathrm{BMS})+1}(120)<v_2(A_m(11,16))<m$`],
             ['open', R`不用大基数，$q(5)$ 是否存在`]
         ],
         body: R`$q(0),\ldots,q(4)=0,2,3,5,9$，下一个就大得离谱。$q(5)$ 是 Laver Table 的阶数，对应的那张表有 $2^{q(5)}$ 个元素。
