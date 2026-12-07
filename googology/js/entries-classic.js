@@ -15,17 +15,17 @@
 
 横轴上的地标等距排列，所以越往右，一格里装下的跨度越大。`
     });
-    A('earth-population', 0.10, 'down', 3, 'number', '地球人口', {
+    A('earth-population', 0.10, 'down', 4, 'number', '地球人口', {
         old: [2, 3, 4, 5], title: R`地球人口：约 $8\times10^{9}$`,
         body: R`约 80 亿。日常生活里数得过来的东西，大多停在这个量级以下。`
     });
-    A('avogadro', 0.21, 'down', 3, 'number', '阿伏伽德罗常数', {
+    A('avogadro', 0.21, 'down', 4, 'number', '阿伏伽德罗常数', {
         old: [6, 7], title: R`阿伏伽德罗常数：$N_A\approx6.022\times10^{23}$`,
         body: R`1 摩尔物质所含的粒子数，大约是 1 克氢里的原子数。
 
 全世界所有计算机至今做过的运算总数在 $10^{30}$ 上下，只比它多几个数量级。`
     });
-    A('atoms', 0.34, 'down', 2, 'number', '可观测宇宙的原子数', {
+    A('atoms', 0.34, 'down', 3, 'number', '可观测宇宙的原子数', {
         old: [8], title: R`可观测宇宙的原子数：约 $10^{80}$`,
         body: R`粗略估算如下。
 
@@ -38,7 +38,7 @@
         old: [9], title: R`Googol：$10^{100}$`,
         body: R`googology 这个词就来自 googol。可观测宇宙里的原子数只有它的 $10^{-20}$，所以再往右的数没法靠“数东西”来理解，只能靠记号。`
     });
-    A('go-positions', 0.46, 'down', 3, 'number', '围棋合法局面数', {
+    A('go-positions', 0.46, 'down', 4, 'number', '围棋合法局面数', {
         old: [10], title: R`$19\times19$ 围棋的合法局面数：约 $2.08\times10^{170}$`,
         body: R`棋盘有 361 个交叉点，每个点是黑、白、空三种状态之一，共 $3^{361}\approx10^{172}$ 种摆法。去掉不合法的局面后，剩下约 $2.08\times10^{170}$ 种。`
     });
@@ -48,13 +48,13 @@
 
 指数塔再叠几层，写起来就太累了，于是需要下一种记号。`
     });
-    A('poincare', 0.62, 'down', 2, 'number', '庞加莱回归时间', {
+    A('poincare', 0.62, 'down', 3, 'number', '庞加莱回归时间', {
         old: [12], title: '宇宙的庞加莱回归时间',
         body: R`一个封闭系统回到与初始状态任意接近的状态所需的时间。对宇宙的估计在 $10^{10^{10^{50}}}$ 到 $10^{10^{10^{150}}}$ 之间。
 
 在这个量级上，单位用普朗克时间还是用年，结果几乎没有差别。这是物理学里出现过的最大的数之一，在阶梯上却只走了半格多一点。`
     });
-    A('tetration', 0.72, 'up', 1, 'number', R`$10\up\up10$`, {
+    A('tetration', 0.72, 'up', 2, 'number', R`$10\up\up10$`, {
         old: [13], title: R`$10\up\up10$：十层高的指数塔`,
         reps: [['展开', R`$10^{10^{10^{10^{10^{10^{10^{10^{10^{10}}}}}}}}}$`], ['FGH', R`$\approx f_3(10)$`]],
         body: R`从这里开始用高德纳上箭头记号。$\up$ 是乘方，$\up\up$ 是把乘方迭代（四级运算），$\up\up\up$ 是把四级运算再迭代，依此类推。
@@ -64,7 +64,7 @@
 $$10^9\up\up n<10\up\up(n+1)<3\up\up(n+2)<2\up\up(n+4)$$`,
         links: [['Arrow notation', FANDOM + 'Arrow_notation']]
     });
-    A('pentation', 0.82, 'up', 2, 'number', R`$3\up\up\up3$`, {
+    A('pentation', 0.82, 'up', 3, 'number', R`$3\up\up\up3$`, {
         old: [14, 15, 16], title: R`$3\up\up\up3$ 与 $G_1$`,
         reps: [['FGH', R`$\approx f_4(3)$`]],
         body: R`$$3\up\up\up3=3\up\up(3\up\up3)=3\up\up7{,}625{,}597{,}484{,}987$$
@@ -94,7 +94,7 @@ Hardy 层级（HH）是另一种把序数变成函数的办法，后继步骤只
         code: ['fgh', 'hardy'],
         links: [['Fast-growing hierarchy', FANDOM + 'Fast-growing_hierarchy'], ['Hardy hierarchy', FANDOM + 'Hardy_hierarchy']]
     });
-    A('ackermann', 1, 'down', 1, 'func', 'Ackermann 函数', {
+    A('ackermann', 1, 'down', 2, 'func', 'Ackermann 函数', {
         old: [19], reps: [['FGH', R`$A(n,n)\approx f_\omega(n)$`]],
         body: R`最早发现的非原始递归函数之一。
 
@@ -103,7 +103,7 @@ $$\begin{aligned}A(0,n)&=n+1\\A(m,0)&=A(m-1,1)\\A(m,n)&=A(m-1,A(m,n-1))\end{alig
 固定 $m$ 时，$A(m,\cdot)$ 相当于 $m-2$ 个箭头的运算。让 $m$ 也跟着增长，对角线 $A(n,n)$ 就超过了每一个固定箭头数的函数，落在 $f_\omega$。`,
         code: ['ackermann'], links: [['Ackermann function', FANDOM + 'Ackermann_function']]
     });
-    A('arrows', 1.014, 'down', 1, 'func', '上箭头记号', {
+    A('arrows', 1.014, 'down', 3, 'func', '上箭头记号', {
         old: [20], title: R`高德纳上箭头记号的极限：$n\up^{n}n$`,
         reps: [['FGH', R`$n\up^{n}n\approx f_\omega(n)$`]],
         body: R`Donald Knuth 于 1976 年提出。用 $\up^k$ 表示 $k$ 个箭头：
@@ -117,7 +117,7 @@ $$\begin{aligned}A(0,n)&=n+1\\A(m,0)&=A(m-1,1)\\A(m,n)&=A(m-1,A(m,n-1))\end{alig
     });
 
     // ---------- 1 → 2：FGH 与 ε₀ 以下 ----------
-    A('omega-plus-1', 1.10, 'up', 2, 'ordinal', R`$\omega+1$`, {
+    A('omega-plus-1', 1.10, 'up', 4, 'ordinal', R`$\omega+1$`, {
         old: [25, 27, 29, 31, 32], reps: [['FGH', R`$f_{\omega+1}(n)=f_\omega^{\,n}(n)$`]],
         body: R`把 $f_\omega$ 迭代 $n$ 次：
 
@@ -135,13 +135,13 @@ $$f_{\omega+1}(3)=f_\omega(f_\omega(f_\omega(3)))$$
 把 $G$ 看成函数再迭代 $n$ 次，得到的也只是 $f_{\omega+2}(n)$。直觉上“嵌套很多层”很厉害，在 FGH 里每多一种嵌套只让下标加 1。`,
         code: ['graham'], links: [["Graham's number", FANDOM + 'Graham%27s_number']]
     });
-    A('omega-2', 1.25, 'up', 1, 'ordinal', R`$\omega\cdot2$`, {
+    A('omega-2', 1.25, 'up', 3, 'ordinal', R`$\omega\cdot2$`, {
         old: [33, 34, 35, 36, 38, 39], reps: [['FGH', R`$f_{\omega\cdot2}(n)=f_{\omega+n}(n)$`]],
         body: R`基本列是 $(\omega\cdot2)[n]=\omega+n$：先把 $\omega\cdot2$ 写成 $\omega+\omega$，再展开后面那个 $\omega$。
 
 $\omega+1,\omega+2,\ldots$ 每一步是一次迭代，$\omega\cdot2$ 把这无穷多次迭代一次收拢。同理 $(\omega\cdot(m+1))[n]=\omega\cdot m+n$，一路得到 $\omega\cdot3$、$\omega\cdot4$。`
     });
-    A('terr3', 1.35, 'down', 3, 'number', '“TERR[3]”', {
+    A('terr3', 1.35, 'down', 4, 'number', '“TERR[3]”', {
         old: [37], title: R`“TERR[3]”：一个流传很广的误会`,
         reps: [['FGH', R`$\approx f_{\omega\cdot3}(187196)$`]],
         body: R`这不是数学函数，是一个梗。它出自 2023 年的一个视频，本意是讲 $\TREE(3)$，却把名字拼成了 TERR，内容也和 $\TREE(3)$ 无关，最后得到一个 $f_{\omega\cdot3}(187196)$ 级别的数。
@@ -151,13 +151,13 @@ $\omega+1,\omega+2,\ldots$ 每一步是一次迭代，$\omega\cdot2$ 把这无�
 真正的 [$\TREE(3)$](#tree3) 在 SVO 附近，比这里高出很多格。`,
         links: [['原视频', 'https://www.bilibili.com/video/BV1X94y1n7D1/'], ['HypCos 对 TREE(3) 的分析', HYPCOS]]
     });
-    A('omega-sq', 1.5, 'up', 1, 'ordinal', R`$\omega^2$`, {
+    A('omega-sq', 1.5, 'up', 3, 'ordinal', R`$\omega^2$`, {
         old: [40, 42, 43, 44, 45], reps: [['FGH', R`$f_{\omega^2}(n)=f_{\omega\cdot n}(n)$`]],
         body: R`基本列是 $(\omega^2)[n]=\omega\cdot n$。
 
 $\omega\cdot2,\omega\cdot3,\ldots$ 每一步收拢一次“无穷多次迭代”，$\omega^2$ 把这些收拢再收拢一次。往后 $\omega^3$、$\omega^4$ 重复同样的事：$(\omega^{m+1})[n]=\omega^m\cdot n$。`
     });
-    A('ackermann3', 1.5, 'down', 2, 'func', '三元 Ackermann', {
+    A('ackermann3', 1.5, 'down', 4, 'func', '三元 Ackermann', {
         old: [41, 47], title: '三元与多元 Ackermann 函数',
         reps: [['FGH', R`三元：$f_{\omega^2}$；$k$ 元：$f_{\omega^{k-1}}$`]],
         body: R`给 Ackermann 函数多加一个参数：
@@ -172,7 +172,7 @@ $A(1,b,c)$ 就是普通的二元函数。$A(1,n,n)$ 在 $f_\omega$，$A(2,n,n)$ 
 继续加参数，$k$ 元的版本到达 $f_{\omega^{k-1}}$。参数个数不限时，极限是 [$\omega^\omega$](#omega-omega)。`,
         code: ['ackermann3']
     });
-    A('omega-omega', 1.75, 'up', 1, 'ordinal', R`$\omega^\omega$`, {
+    A('omega-omega', 1.75, 'up', 2, 'ordinal', R`$\omega^\omega$`, {
         old: [46, 50, 51, 52], reps: [['FGH', R`$f_{\omega^\omega}(n)=f_{\omega^n}(n)$`], ['PrSS', R`$(0,1,2)$`]],
         body: R`基本列是 $(\omega^\omega)[n]=\omega^n$。例如
 
@@ -180,7 +180,7 @@ $$f_{\omega^\omega}(10)=f_{\omega^{10}}(10)=f_{\omega^9\cdot10}(10)=f_{\omega^9\
 
 多元 Ackermann 函数的极限在这里。从组合问题里长出来的 [Friedman $n(k)$](#friedman-n) 和 [$\mathrm{STR}(n)$](#str) 也在这一层，它们背后是 Higman 引理。`
     });
-    A('friedman-n', 1.75, 'down', 1, 'func', R`Friedman $n(k)$`, {
+    A('friedman-n', 1.75, 'down', 3, 'func', R`Friedman $n(k)$`, {
         old: [48], title: R`Friedman 的 $n(k)$：块子序列定理`,
         reps: [['FGH', R`$f_{\omega^\omega}$ 一级`]],
         facts: [
@@ -196,7 +196,7 @@ Higman 引理保证不存在无限长的合格词，再加上 König 引理，�
 作为 $k$ 的函数，$n(k)$ 最终超过 $\omega^\omega$ 以下的每一层，又被稍高一层的函数压住，所以放在 $f_{\omega^\omega}$。$\TREE(3)$ 远大于 $n(4)$，于是 $n(4)$ 的下界也算 $\TREE(3)$ 的一个下界，只是弱得离谱，见 [TERR 词条](#terr3)。`,
         links: [['Friedman，Long Finite Sequences', LONGSEQ]]
     });
-    A('str', 1.764, 'down', 3, 'func', R`$\mathrm{STR}(n)$`, {
+    A('str', 1.764, 'down', 4, 'func', R`$\mathrm{STR}(n)$`, {
         old: [49], title: R`字符串子序列函数 $\mathrm{STR}(n)$`,
         reps: [['FGH', R`$f_{\omega^\omega}$ 一级`]],
         facts: [['proved', R`$\mathrm{STR}(1)=2$，$\mathrm{STR}(2)=4$，$\mathrm{STR}(3)\ge11$`]],
@@ -209,7 +209,7 @@ Friedman 论文里的 $F(n)$ 把长度限制放宽为 $|S_i|\le i+1$，两者满
             ['MathOverflow 上的定义与小值', 'https://mathoverflow.net/questions/285755/growth-rate-of-longest-sequence-of-strings-where-no-string-is-a-subsequence-of-a'],
             ['Schmitz、Schnoebelen 的上界', 'https://arxiv.org/abs/1103.4399']]
     });
-    A('omega-tower', 1.9, 'up', 2, 'ordinal', R`$\omega^{\omega^\omega}$`, {
+    A('omega-tower', 1.9, 'up', 4, 'ordinal', R`$\omega^{\omega^\omega}$`, {
         old: [53, 54, 55, 56], title: R`$\omega^{\omega^\omega}$ 与更高的 $\omega$ 塔`,
         reps: [['PrSS', R`$(0,1,2,3)$`]],
         body: R`指数位置上也可以放 $\omega$ 的幂。基本列只展开最上面一层：$(\omega^{\omega^\omega})[n]=\omega^{\omega^n}$。
@@ -243,7 +243,7 @@ Friedman 论文里的 $F(n)$ 把长度限制放宽为 $|S_i|\le i+1$，两者满
         code: ['prss-hh'],
         links: [['ε₀', FANDOM + '%CE%95%E2%82%80'], ['Bashicu matrix system', FANDOM + 'Bashicu_matrix_system'], ['Veblen function', FANDOM + 'Veblen_function']]
     });
-    A('prss', 2, 'up', 1, 'notation', 'PrSS', {
+    A('prss', 2, 'up', 2, 'notation', 'PrSS', {
         old: [62], title: 'PrSS：原始序列系统',
         reps: [['极限', R`$\varepsilon_0$`], ['相当于', '一行的 BMS']],
         body: R`用有限的自然数序列表示 $\varepsilon_0$ 以下的序数，是 BMS 和 Y 序列这一族记号的起点。
@@ -266,7 +266,7 @@ Friedman 论文里的 $F(n)$ 把长度限制放宽为 $|S_i|\le i+1$，两者满
 直观上，把 $\omega$ 的指数塔画成一棵树，序列里的每个数就是相应节点的深度。`,
         code: ['prss'], links: [['Primitive sequence number', FANDOM + 'Primitive_sequence_number'], ['在 NER 里展开', NER]]
     });
-    A('goodstein', 2, 'down', 1, 'func', 'Goodstein 序列', {
+    A('goodstein', 2, 'down', 2, 'func', 'Goodstein 序列', {
         old: [60], reps: [['增长', R`$f_{\varepsilon_0}$`]],
         facts: [['proved', R`每个 Goodstein 序列都会到 0，但 PA 证明不了这一点（Kirby–Paris，1982）`]],
         body: R`把 $n$ 写成遗传 2 进制（指数也写成 2 进制），把所有的 2 换成 3 再减 1；然后把 3 换成 4 再减 1；如此继续。数会先涨得飞快，最后却一定回到 0。
@@ -280,7 +280,7 @@ $$\operatorname{Goodstein}(n)=H_\alpha(3)-3$$
 $$\operatorname{Goodstein}(4)=H_{\omega^\omega}(3)-3=f_3(3)-3=3\cdot2^{402653211}-3$$`,
         code: ['goodstein'], links: [['Goodstein sequence', FANDOM + 'Goodstein_sequence']]
     });
-    A('hydra', 2.014, 'down', 1, 'func', '九头蛇游戏', {
+    A('hydra', 2.014, 'down', 2, 'func', '九头蛇游戏', {
         old: [63], title: 'Kirby–Paris 九头蛇游戏',
         reps: [['增长', R`$f_{\varepsilon_0}$`]],
         facts: [['proved', R`无论怎么砍，九头蛇都会死；PA 证明不了“每个可计算的策略都能赢”`]],
@@ -291,7 +291,7 @@ $$\operatorname{Goodstein}(4)=H_{\omega^\omega}(3)-3=f_3(3)-3=3\cdot2^{402653211
 “第 $n$ 步复制 $n$ 份”和 Hardy 层级的递推几乎一样，PrSS 的数字也正好对应节点的层数。`,
         links: [['Kirby、Paris 原论文', 'https://doi.org/10.1112/blms/14.4.285']]
     });
-    A('fusible', 2.028, 'down', 1, 'func', '伪燃烧数', {
+    A('fusible', 2.028, 'down', 3, 'func', '伪燃烧数', {
         old: [61], title: R`伪燃烧数：最短的 $\varepsilon_0$ 级程序`,
         reps: [['增长', R`$1/f(n)$ 在 $f_{\varepsilon_0}$`]],
         facts: [
@@ -308,21 +308,21 @@ $f(x)$ 是比 $x$ 大的最小伪燃烧数到 $x$ 的距离。距离缩小得极
     });
 
     // ---------- 2 → 3：Veblen 与序数坍缩 ----------
-    A('epsilon1', 2.07, 'up', 3, 'ordinal', R`$\varepsilon_1$`, {
+    A('epsilon1', 2.07, 'up', 4, 'ordinal', R`$\varepsilon_1$`, {
         old: [64, 65, 66, 67, 68], reps: [['Veblen', R`$\varphi(1,1)$`], ['BMS', R`$(0,0)(1,1)(1,1)$`]],
         body: R`$\omega^\alpha=\alpha$ 的第二个解。令 $a_0=\varepsilon_0+1$，$a_{n+1}=\omega^{a_n}$，则 $\varepsilon_1=\sup a_n$。
 
 它比 $\varepsilon_0^{\varepsilon_0}$、$\varepsilon_0^{\varepsilon_0^{\varepsilon_0}}$ 这些都大：对 $\varepsilon_0$ 做任意有限次加、乘、乘方，都到不了 $\varepsilon_1$。`
     });
-    A('epsilon-omega', 2.13, 'up', 3, 'ordinal', R`$\varepsilon_\omega$`, {
+    A('epsilon-omega', 2.13, 'up', 4, 'ordinal', R`$\varepsilon_\omega$`, {
         old: [69, 70], reps: [['Veblen', R`$\varphi(1,\omega)$`], ['BMS', R`$(0,0)(1,1)(2,0)$`]],
         body: R`$\varepsilon_0,\varepsilon_1,\varepsilon_2,\ldots$ 的上确界。$\varepsilon$ 的下标可以是任意序数，$\varepsilon_\alpha$ 依次枚举 $\omega^x=x$ 的全部解。`
     });
-    A('epsilon-epsilon0', 2.17, 'up', 3, 'ordinal', R`$\varepsilon_{\varepsilon_0}$`, {
+    A('epsilon-epsilon0', 2.17, 'up', 4, 'ordinal', R`$\varepsilon_{\varepsilon_0}$`, {
         old: [71, 72, 73], reps: [['BMS', R`$(0,0)(1,1)(2,0)(3,1)$`]],
         body: R`下标本身也可以是 $\varepsilon$ 数。继续嵌套：$\varepsilon_{\varepsilon_{\varepsilon_0}}$ 是 $(0,0)(1,1)(2,0)(3,1)(4,0)(5,1)$，每多一层就多一对列。这条嵌套链的极限是 [$\zeta_0$](#zeta0)。`
     });
-    A('zeta0', 2.23, 'up', 2, 'ordinal', R`$\zeta_0$`, {
+    A('zeta0', 2.23, 'up', 3, 'ordinal', R`$\zeta_0$`, {
         old: [74, 75, 76, 77, 78, 79, 80], title: R`$\zeta_0$：$\alpha\mapsto\varepsilon_\alpha$ 的第一个不动点`,
         reps: [['Veblen', R`$\varphi(2,0)$`], ['BMS', R`$(0,0)(1,1)(2,1)$`]],
         body: R`$\varepsilon_{\varepsilon_{\varepsilon_{\cdots}}}$ 的极限，满足 $\varepsilon_{\zeta_0}=\zeta_0$。
@@ -330,7 +330,7 @@ $f(x)$ 是比 $x$ 大的最小伪燃烧数到 $x$ 的距离。距离缩小得极
 二元 Veblen 函数把“取不动点”这个动作编了号：$\varphi(0,\alpha)=\omega^\alpha$，$\varphi(\beta+1,\cdot)$ 枚举 $\varphi(\beta,\cdot)$ 的不动点。于是 $\varphi(1,\alpha)=\varepsilon_\alpha$，$\varphi(2,\alpha)=\zeta_\alpha$，$\varphi(3,0)=\eta_0$，后者的 BMS 是 $(0,0)(1,1)(2,1)(2,1)$。`,
         links: [['Veblen function', FANDOM + 'Veblen_function']]
     });
-    A('phi-omega', 2.37, 'up', 2, 'ordinal', R`$\varphi(\omega,0)$`, {
+    A('phi-omega', 2.37, 'up', 3, 'ordinal', R`$\varphi(\omega,0)$`, {
         old: [81], reps: [['BMS', R`$(0,0)(1,1)(2,1)(3,0)$`]],
         body: R`$\varphi(1,0),\varphi(2,0),\varphi(3,0),\ldots$ 的上确界。第一个参数是极限序数时，$\varphi(\lambda,\cdot)$ 枚举前面所有 $\varphi(\beta,\cdot)$ 的公共不动点。
 
@@ -351,7 +351,7 @@ $f(x)$ 是比 $x$ 大的最小伪燃烧数到 $x$ 的距离。距离缩小得极
         reps: [['BMS', R`$(0,0)(1,1)(2,1)(3,1)(3,1)$`]],
         body: R`三元 Veblen 函数用完之后的第一个点。每多一个参数位置，就把“取公共不动点”再抬高一层。参数个数取遍所有有限值，极限是 [SVO](#svo)。`
     });
-    A('svo', 2.65, 'up', 1, 'ordinal', 'SVO', {
+    A('svo', 2.65, 'up', 2, 'ordinal', 'SVO', {
         old: [85], title: 'SVO：小 Veblen 序数',
         reps: [['坍缩', R`$\vartheta(\Omega^\omega)=\psi_0(\Omega^{\Omega^\omega})$`], ['BMS', R`$(0,0)(1,1)(2,1)(3,1)(4,0)$`]],
         body: R`从 $0$ 出发，用加法和任意有限元的 Veblen 函数都到不了的最小序数。
@@ -361,7 +361,7 @@ Veblen 函数的参数越写越多，继续下去不方便，所以从这附近�
 单色树的 [$\operatorname{tree}(n)$](#tree-weak) 就在这一层。`,
         links: [['Small Veblen ordinal', FANDOM + 'Small_Veblen_ordinal'], ['Ordinal collapsing function', FANDOM + 'Ordinal_collapsing_function']]
     });
-    A('tree-weak', 2.65, 'down', 2, 'func', R`$\operatorname{tree}(n)$`, {
+    A('tree-weak', 2.65, 'down', 3, 'func', R`$\operatorname{tree}(n)$`, {
         old: [86], title: R`弱树函数 $\operatorname{tree}(n)$`,
         reps: [['增长', R`$f_{\mathrm{SVO}}$`]],
         body: R`用不带标号的有根树：第 $i$ 棵树最多有 $n+i$ 个顶点，并且前面的树都不能嵌入后面的树。$\operatorname{tree}(n)$ 是这种序列的最大长度。
@@ -383,13 +383,13 @@ Kruskal 树定理保证序列不会无限长。有限树在嵌入关系下的序
         code: ['tree3'],
         links: [['Friedman 的原始定义', 'https://fomarchive.ugent.be/2006-March/010279.html'], ['HypCos 的分析', HYPCOS]]
     });
-    A('phi-omega-at-omega', 2.7, 'up', 3, 'ordinal', R`$\varphi(\omega\mathbin{@}\omega)$`, {
+    A('phi-omega-at-omega', 2.7, 'up', 4, 'ordinal', R`$\varphi(\omega\mathbin{@}\omega)$`, {
         old: [88], reps: [['坍缩', R`$\vartheta(\Omega^\omega\cdot\omega)=\psi_0(\Omega^{\Omega^\omega\cdot\omega})$`], ['BMS', R`$(0,0)(1,1)(2,1)(3,1)(4,0)(3,0)$`]],
         body: R`记号 $\alpha\mathbin{@}\beta$ 表示在第 $\beta$ 个参数位置上放 $\alpha$，其余位置为 $0$。这里是在第 $\omega$ 个位置上放 $\omega$，已经超出有限元 Veblen 函数，属于超限元的扩展。
 
 它是 [$\TREE(n)$](#tree-n) 的增长层级。`
     });
-    A('tree-n', 2.7, 'down', 2, 'func', R`$\TREE(n)$`, {
+    A('tree-n', 2.7, 'down', 3, 'func', R`$\TREE(n)$`, {
         old: [89], title: R`$\TREE(n)$ 函数`,
         reps: [['增长', R`$f_{\varphi(\omega\mathbin{@}\omega)}$`]],
         body: R`让允许的标号个数 $n$ 增长。每多一种标号，带标号的树在嵌入关系下的序型就上一个台阶，整条函数落在 $\varphi(\omega\mathbin{@}\omega)$。
@@ -405,7 +405,7 @@ Kruskal 树定理保证序列不会无限长。有限树在嵌入关系下的序
 Veblen 这一路记号到这里结束。`,
         links: [['Large Veblen ordinal', FANDOM + 'Large_Veblen_ordinal']]
     });
-    A('bho', 2.85, 'up', 1, 'ordinal', 'BHO', {
+    A('bho', 2.85, 'up', 2, 'ordinal', 'BHO', {
         old: [91], title: 'BHO：Bachmann–Howard 序数',
         reps: [['Buchholz', R`$\psi_0(\Omega_2)=\psi_0(\varepsilon_{\Omega+1})$`], ['BMS', R`$(0,0)(1,1)(2,2)$`], ['证明论', R`$\PTO(\mathrm{KP})=\PTO(\mathrm{ID}_1)$`]],
         body: R`只用一个 $\Omega$ 的坍缩函数能到达的极限：把 $\Omega,\Omega^\Omega,\Omega^{\Omega^\Omega},\ldots$ 的上确界 $\varepsilon_{\Omega+1}$ 坍缩下来。
@@ -443,13 +443,13 @@ Veblen 这一路记号到这里结束。`,
         links: [['Krombholz、Rathjen，Upper bounds on the graph minor theorem', 'https://arxiv.org/abs/1907.00412'],
             ['Friedman，Subcubic Graph Numbers', 'https://fomarchive.ugent.be/2006-April/010305.html']]
     });
-    A('tfb', 3.125, 'up', 2, 'ordinal', 'TFB', {
+    A('tfb', 3.125, 'up', 3, 'ordinal', 'TFB', {
         old: [94], title: 'TFB：Takeuti–Feferman–Buchholz 序数',
         reps: [['Buchholz', R`$\psi_0(\varepsilon_{\Omega_\omega+1})$，也写作 $\psi_0(\Omega_{\omega+1})$`], ['BMS', R`$(0,0,0)(1,1,1)(2,1,0)(3,2,0)$`]],
         body: R`Buchholz 原版 $\psi$ 函数的极限，也是 Buchholz 九头蛇的极限。它与 BO 的关系，就像 BHO 与只用到 $\Omega$ 的那些序数的关系：在 $\Omega_\omega$ 上面再叠一座 $\varepsilon$ 塔，然后整体坍缩。`,
         links: [['BMS 分析：BO 到 EBO', 'https://wiki.googology.top/index.php/BMS%E5%88%86%E6%9E%90Part2%EF%BC%9ABO~EBO']]
     });
-    A('ebo', 3.25, 'up', 1, 'ordinal', 'EBO', {
+    A('ebo', 3.25, 'up', 2, 'ordinal', 'EBO', {
         old: [95, 96], title: 'EBO：扩展 Buchholz 序数',
         reps: [['BMS', R`$(0,0,0)(1,1,1)(2,1,1)(3,1,0)(2,0,0)$`]],
         body: R`扩展 Buchholz 函数允许 $\Omega$ 的下标是任意序数，下标里还可以再嵌套 $\Omega$：$\Omega_{\Omega_{\Omega_{\cdots}}}$。EBO 是这个函数能到达的极限。
@@ -457,13 +457,13 @@ Veblen 这一路记号到这里结束。`,
 到这里，“一层一层加不可数基数”的办法也用完了。`,
         links: [["Extended Buchholz's function", FANDOM + 'Extended_Buchholz%27s_function']]
     });
-    A('sso', 3.5, 'up', 1, 'ordinal', 'SSO', {
+    A('sso', 3.5, 'up', 3, 'ordinal', 'SSO', {
         old: [97, 98], reps: [['BMS', R`$(0,0,0)(1,1,1)(2,2,0)$`]],
         body: R`社区里沿用的非正式名称，全称 Small Stegert ordinal。同一个缩写偶尔也指别的序数，需要精确时请直接用上面的 BMS 表达式。
 
 从这一带开始，传统的坍缩函数要用到越来越强的大基数性质才跟得上，而 BMS 只是在第二行多写了一个 2。`
     });
-    A('lro', 3.75, 'up', 1, 'ordinal', 'LRO', {
+    A('lro', 3.75, 'up', 2, 'ordinal', 'LRO', {
         old: [99, 100], reps: [['BMS', R`$(0,0,0)(1,1,1)(2,2,2)$`]],
         body: R`社区里沿用的非正式名称，全称 Large Rathjen ordinal。和 SSO 一样，精确指代时请用 BMS 表达式。
 

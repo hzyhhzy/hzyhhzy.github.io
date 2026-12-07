@@ -46,7 +46,7 @@ $\Lambda$ 是所有有限行数合起来的极限。2026 年证明了它正好�
     });
 
     // ---------- 4 → 5：山脉记号 ----------
-    A('tbms', 4.025, 'up', 1, 'notation', 'TBMS', {
+    A('tbms', 4.025, 'up', 3, 'notation', 'TBMS', {
         old: [123], pos: 'guess', title: 'TBMS：超限行数的 BMS',
         facts: [
             ['proved', R`$Y(1,3,4,2,5,8,10)\le\lim(\mathrm{TBMS})\le D_{44}<\lim(\mathrm{SRPD})$，其中 $D_{44}$ 是一个指定的有限 SRPD 项`],
@@ -60,7 +60,7 @@ $\Lambda$ 是所有有限行数合起来的极限。2026 年证明了它正好�
         links: [['TBMS、SRPD 与 Y 的比较', COLB + 'research/srpd-tbms/continuation/README.zh-CN.md'],
             ['NER 里的定义', 'https://github.com/SmileLee-lyx/ne-rewritten/blob/master/src/notations/BM-like/TBM.ts']]
     });
-    A('srpd', 4.04, 'up', 1, 'notation', 'SRPD', {
+    A('srpd', 4.04, 'up', 3, 'notation', 'SRPD', {
         old: [124], pos: 'guess', search: 'RPD0 圣诞树 S🎄O', title: 'SRPD：父列表记号（S🎄O）',
         reps: [['BMS 极限', R`计数列 $(1,2,4,2)$，显式写出首根时是 $(1,1,2,4,2)$`]],
         facts: [
@@ -83,14 +83,14 @@ BMS 极限在这里写成 $(1,2,4,2)$，展开后是 $(1,2,4,1,2,7,1,2,10,\ldots
         links: [['SRPD 定义', COLB + 'notations/SRPD/definition.zh-CN.md'], ['公共初段的对应', COLB + 'notations/SRPD/correspondence.zh-CN.md'],
             ['与 Y、TBMS 的比较', COLB + 'research/srpd-tbms/continuation/README.zh-CN.md']]
     });
-    A('y-1343', 4.055, 'up', 3, 'ordinal', R`$Y(1,3,4,3)$`, {
+    A('y-1343', 4.055, 'up', 4, 'ordinal', R`$Y(1,3,4,3)$`, {
         old: [125],
         body: R`Y 序列里一个具体的四项表达式。近来 TBMS、SRPD 与 Y 的比较都在它下面进行，所以把它标出来当路标。
 
 短短四项展开后会生成很长的序列。Y 的数字不是指数，不能靠末项的大小去估计它。可以在 NER 里输入这个序列，一步步看山脉和基本列。`,
         links: [['在 NER 里展开', NER], ['SRPD 与 Y 的比较', COLB + 'research/srpd-tbms/continuation/README.zh-CN.md']]
     });
-    A('y-14', 4.07, 'up', 2, 'ordinal', R`$Y(1,4)$`, {
+    A('y-14', 4.07, 'up', 3, 'ordinal', R`$Y(1,4)$`, {
         old: [107], title: R`$Y(1,4)$：各种 BMS 扩展的坟墓`,
         facts: [['proved', R`$Y(1,3,4,3)<Y(1,4)<\lim(Y)$`]],
         body: R`标准的 Y 序列按字典序比较。第二项 $3<4$，所以不管 $(1,3,\ldots)$ 后面拖多长的尾巴，都在 $(1,4)$ 以下。
@@ -98,7 +98,7 @@ BMS 极限在这里写成 $(1,2,4,2)$，展开后是 $(1,2,4,1,2,7,1,2,10,\ldots
 迄今为止给 BMS 设计的各种扩展，极限几乎都落在 $Y(1,4)$ 之前，这是它得到这个外号的原因。`,
         links: [['Y 的标准域与良序证明', YLEAN]]
     });
-    A('y-limit', 4.09, 'up', 1, 'notation', 'Y 序列', {
+    A('y-limit', 4.09, 'up', 2, 'notation', 'Y 序列', {
         old: [108], search: 'lim(Y) Yukito', title: 'Y 序列的极限',
         reps: [['BMS 极限', R`$Y(1,3)$`]],
         facts: [
@@ -112,7 +112,7 @@ BMS 极限在这里写成 $(1,2,4,2)$，展开后是 $(1,2,4,1,2,7,1,2,10,\ldots
 2026 年 Y 的良序性得到证明，随后所需的公理被降到一个很弱的集合论里。这是把这一族记号放在 [$\PTO(KP_\omega+\omega_1)$](#kp-omega1) 左边的依据。`,
         links: [['良序证明与形式化', YLEAN], ['弱集合论里的证明', COLB + 'proofs/paper/well-ordering.zh-CN.md']]
     });
-    A('omega-y', 4.12, 'up', 1, 'notation', R`$\omega$-Y`, {
+    A('omega-y', 4.12, 'up', 2, 'notation', R`$\omega$-Y`, {
         old: [109], title: R`$\omega$-Y 的极限`,
         facts: [
             ['proved', R`良序，同样在 $KP_\omega+$“$\omega_1$ 存在”里（@Phyrion 与 @test_alpha0 各自独立证明）`],
@@ -121,7 +121,7 @@ BMS 极限在这里写成 $(1,2,4,2)$，展开后是 $(1,2,4,1,2,7,1,2,10,\ldots
         body: R`Y 的山脉只作一层差分结构，$\omega$-Y 把它推进到任意有限层。这里用的是 NER 里的 weak magma 版本，取整个标准域的极限。`,
         links: [['ω-Y 的证明背景', COLB + 'notations/CWY2/definition.zh-CN.md']]
     });
-    A('e0mn', 4.17, 'up', 1, 'notation', R`$\varepsilon_0\mathrm{MN}$`, {
+    A('e0mn', 4.17, 'up', 2, 'notation', R`$\varepsilon_0\mathrm{MN}$`, {
         old: [126], search: 'e0MN mountain notation', title: R`$\varepsilon_0$ 山脉记号`,
         facts: [
             ['proved', R`良序，在 $KP_\omega+$“$\omega_1$ 存在”里（@test_alpha0）`],
@@ -133,7 +133,7 @@ BMS 极限在这里写成 $(1,2,4,2)$，展开后是 $(1,2,4,1,2,7,1,2,10,\ldots
 它目前是主轴上有良序证明的记号里最靠右的一个，整个 $\omega$-Y 只相当于它很靠前的一小段。仓库里还有 RPD、ARD、ARD2 的整体上界和 IPD 的局部界。`,
         links: [['ω-Y 到 ε₀MN 的嵌入', COLB + 'research/order-comparisons/proofs/cwy2-e0mn-cover-20260917/CWY2-wY-le-e0MN.zh-CN.md'], ['作者、版本与代码', COLB + 'external/README.zh-CN.md']]
     });
-    A('kp-omega1', 4.25, 'up', 1, 'theory', R`$\PTO(KP_\omega+\omega_1)$`, {
+    A('kp-omega1', 4.25, 'up', 2, 'theory', R`$\PTO(KP_\omega+\omega_1)$`, {
         old: [127], prio: 2, search: 'KP Kripke Platek', title: R`$\PTO(KP_\omega+$“$\omega_1$ 存在”$)$`,
         facts: [['open', '它是不是能证明这些记号良序的最弱理论，还不知道']],
         body: R`$KP_\omega$ 是带无穷公理和完整集合归纳的 Kripke–Platek 集合论。“$\omega_1$ 存在”指存在不可数序数：有一个序数 $\nu>\omega$，不存在从 $\omega$ 到 $\nu$ 的满射。这个理论不需要幂集，也不需要选择公理。
@@ -143,7 +143,7 @@ BMS 极限在这里写成 $(1,2,4,2)$，展开后是 $(1,2,4,1,2,7,1,2,10,\ldots
 主轴在它稍左的地方分叉。分叉点以右，主轴上只剩理论的证明论序数，没有哪个有良序证明的记号确定能到达；仍在分析中的记号放在下方的支线上，横坐标是目前的估计。`,
         links: [['弱集合论里的良序证明', COLB + 'proofs/paper/well-ordering.zh-CN.md']]
     });
-    A('pi21-ca0', 4.5, 'up', 1, 'theory', R`$\PTO(\Pi^2_1\CA)$`, {
+    A('pi21-ca0', 4.5, 'up', 2, 'theory', R`$\PTO(\Pi^2_1\CA)$`, {
         prio: 1, title: R`$\PTO(\Pi^2_1\CA)$`,
         body: R`三阶算术里只允许对 $\Pi^2_1$ 公式做概括的片段，排在 $Z_2$ 与 $Z_3$ 的正中间作参照。
 
@@ -165,7 +165,7 @@ $\PTO(T)$ 是理论 $T$ 能证明良序的可计算线性序的序型的上确�
 有类型程序的正规化从另一头通到这里：系统 $F_\omega$ 和构造演算里的每个程序都会停，而证明这件事正需要这一级的强度。[Loader 数](#loader)和 [DQDN](#dqdn) 都是从这个入口进来的。`,
         links: [['DQDN 的 Girard／查询桥', COLB + 'research/dqdn/girard-oracle-bridge.zh-CN.md']]
     });
-    A('dqdn', 6, 'up', 1, 'notation', 'DQDN', {
+    A('dqdn', 6, 'up', 2, 'notation', 'DQDN', {
         old: [129], pos: 'guess', title: 'DQDN：按需查询图列记号',
         facts: [
             ['proved', R`标准域是良序，且 $\lim(\mathrm{DQDN})\ge\PTO(Z_\omega)$`],
@@ -199,11 +199,11 @@ $$\lim(\mathrm{DQDN})=\sup_{k<\omega}\sum_{i=0}^{k}\left(1+\omega^{h(G(i))}\righ
 
 它的证明论序数是一个确定的可数序数，而且是可计算的，但没有人能写出它的记号。从 $Z_2$ 到这里的每一格都是如此。`
     });
-    A('zfc-i3', 7.5, 'up', 1, 'theory', R`$\PTO(\mathrm{ZFC}+I_3)$`, {
+    A('zfc-i3', 7.5, 'up', 2, 'theory', R`$\PTO(\mathrm{ZFC}+I_3)$`, {
         title: R`$\PTO(\mathrm{ZFC}+I_3)$`,
         body: R`$I_3$ 假设存在非平凡的初等嵌入 $j:V_\lambda\to V_\lambda$，属于最强的一批大基数公理。
 
-Laver 支线用虚线系在这里：Laver Table 的周期无界、$q(n)$ 对每个 $n$ 都有定义、[LTY](#lty) 是良序，目前都要靠 $I_3$ 或相近的假设来证明。`,
+Laver 支线上的结论大多要靠它：Laver Table 的周期无界、$q(n)$ 对每个 $n$ 都有定义、[LTY](#lty) 是良序，目前都要靠 $I_3$ 或相近的假设来证明。`,
         links: [['Notes on Laver Tables', NOTES]]
     });
     A('zfc-i0', 8, 'up', 0, 'theory', R`$\PTO(\mathrm{ZFC}+I_0)$`, {
@@ -214,7 +214,7 @@ Laver 支线用虚线系在这里：Laver Table 的周期无界、$q(n)$ 对每�
     });
 
     // ---------- 不可计算段 ----------
-    A('bb', 9.2, 'up', 0, 'func', R`$\BB(n)$`, {
+    A('bb', 9.15, 'up', 0, 'func', R`$\BB(n)$`, {
         old: [121], title: R`忙碌海狸 $\BB(n)$`,
         facts: [
             ['cond', R`只要 $q(5)$ 存在，就有 $\BB(27)>q(5)$：一台 27 状态的机器停机并留下 $2^{q(5)}+3$ 个 1`],
@@ -228,7 +228,7 @@ Laver 支线用虚线系在这里：Laver Table 的周期无界、$q(n)$ 对每�
 很小的机器就已经很大。上面的结果把具体的状态数和 Laver 支线上的 [$q(5)$](#q5) 连了起来，$\BB(s,k)$ 表示 $s$ 个状态、$k$ 个符号。`,
         links: [['Radó 1962', 'https://doi.org/10.1002/j.1538-7305.1962.tb00480.x'], ['四台机器与证明', LAVER + '/blob/main/busy-beaver/README.zh-CN.md']]
     });
-    A('golf', 9.2, 'down', 2, 'topic', '大数高尔夫', {
+    A('golf', 9.15, 'down', 3, 'topic', '大数高尔夫', {
         old: [131], title: '大数高尔夫：有限长度的程序最多能输出多大',
         body: R`用尽可能短的程序输出尽可能大的数。2001 年的 Bignum Bakeoff 把 C 程序限制在 512 个非空白字符内，[Loader 数](#loader)就出自那场比赛。
 
@@ -241,7 +241,7 @@ $$G_{L_1}(n)\le G_{L_2}(an+b)$$
 现实里的高尔夫比的是在可计算的范围内能走多远。本页收了一个例子：[SRPD](#srpd) 词条里的 226 字符程序。`,
         links: [['Bignum Bakeoff 档案', 'https://www.djm.cc/dmoews.html'], ['Busy beavers and Kolmogorov complexity', 'https://arxiv.org/abs/1703.05170']]
     });
-    A('rayo', 9.9, 'up', 0, 'func', R`$\mathrm{Rayo}(n)$`, {
+    A('rayo', 9.95, 'up', 0, 'func', R`$\mathrm{Rayo}(n)$`, {
         old: [122], title: R`拉约函数 $\mathrm{Rayo}(n)$`,
         body: R`比所有“能用少于 $n$ 个符号的一阶集合论公式唯一刻画的自然数”都大的最小自然数。
 
@@ -251,7 +251,7 @@ $$G_{L_1}(n)\le G_{L_2}(an+b)$$
     });
 
     // ---------- 支线：前沿记号 ----------
-    A('btbms', 4.37, 'up', 1, 'notation', 'BTBMS', {
+    A('btbms', 4.37, 'up', 2, 'notation', 'BTBMS', {
         old: [128], lane: 'frontier', pos: 'guess', band: [4.225, 4.5], title: 'BTBMS：Bubby3 的超限 BMS',
         facts: [
             ['proved', R`良序性可以在弱于 $Z_3$ 的理论里证明`],
@@ -265,7 +265,7 @@ $$G_{L_1}(n)\le G_{L_2}(an+b)$$
 色带画的是目前所知的范围：右端封在 $\Pi^2_1\CA$，左端敞开。NER 里的展开器由笑姐姐根据与 Asheep233 的讨论编写。`,
         links: [['BTBMS 的代码定义', 'https://github.com/SmileLee-lyx/ne-rewritten/blob/master/src/notations/BM-like/BTBM.ts'], ['在 NER 里展开', NER]]
     });
-    A('blbms', 4.58, 'up', 1, 'notation', 'BLBMS', {
+    A('blbms', 4.58, 'up', 2, 'notation', 'BLBMS', {
         lane: 'frontier', pos: 'guess', band: [4.5, 5],
         facts: [
             ['proved', R`良序性可以在弱于 $Z_3$ 的理论里证明`],
@@ -278,7 +278,7 @@ $$G_{L_1}(n)\le G_{L_2}(an+b)$$
     });
 
     // ---------- 支线：Laver ----------
-    A('iblp', 5, 'up', 1, 'notation', 'iBLP', {
+    A('iblp', 5, 'up', 2, 'notation', 'iBLP', {
         old: [111], lane: 'laver', pos: 'guess', search: 'BLP basic laver pattern DEN2', title: 'iBLP：无限版的基本 Laver 模式',
         facts: [
             ['cond', R`在 $I_3$ 下，一个指定的六行标准根的展开会终止`],
@@ -293,7 +293,7 @@ BLP 远在 BMS 之上，却又远远小于 [$q(5)$](#q5)：25 行的 BLP 在 [$J
         links: [['Notes on Laver Tables', NOTES], ['BLP／iBLP 背景与进展', 'https://github.com/QiRenrui/basic-laver-pattern/blob/main/laver-tables-background.md'],
             ['iBLP 步数材料', COL], ['在 NER 里展开', NER]]
     });
-    A('j13-gamma16', 7.24, 'up', 2, 'number', R`$J_{13}(\gamma_{16})$`, {
+    A('j13-gamma16', 7.24, 'up', 3, 'number', R`$J_{13}(\gamma_{16})$`, {
         lane: 'laver', pos: 'guess', title: R`$J_{13}(\gamma_{16})$：$q(5)$ 之前的一个临界点`,
         facts: [
             ['cond', R`在 $\mathrm{ZFC}+I_3$ 下，记 $J_{13}(\gamma_{16})=\gamma_N$，则 $q(5)>N>F_{\varepsilon_{\Lambda+1}}(6)$`],
@@ -305,7 +305,7 @@ BLP 远在 BMS 之上，却又远远小于 [$q(5)$](#q5)：25 行的 BLP 在 [$J
 它是通往 $q(5)$ 的路上一个算得比较清楚的点：早在第一行周期达到 32 之前，这里的增长就已经远远超过 BMS。$\Lambda$ 本身是 $\varepsilon$ 数，$\varepsilon_{\Lambda+1}$ 是它之后的下一个。$f$ 是 BLP 的递归函数。`,
         links: [['临界点比较', LAVER + '/blob/main/endpoints/README.zh-CN.md'], ['25 行 BLP 的证明', LAVER + '/blob/main/laver_table_lower_bounds/lower_endpoints/blp.md']]
     });
-    A('q5', 7.32, 'up', 1, 'number', R`$q(5)$`, {
+    A('q5', 7.32, 'up', 2, 'number', R`$q(5)$`, {
         old: [112], lane: 'laver', pos: 'guess', title: R`$q(5)$：Laver Table 第一行周期到 32 的阶数`,
         facts: [
             ['lean', R`只要 $q(5)$ 存在，就有 $q(5)>F_{\Lambda+\omega+1}(3)$。这是纯有限表的证明，不用 $I_3$`],
@@ -321,7 +321,7 @@ BLP 远在 BMS 之上，却又远远小于 [$q(5)$](#q5)：25 行的 BLP 在 [$J
 反过来，它被很小的忙碌海狸压住：$\BB(27)>q(5)$，见 [$\BB(n)$](#bb)。`,
         links: [['Laver Table 结果总览', LAVER], ['有限表证明', LAVER + '/blob/main/q5/README.md']]
     });
-    A('laver-table', 7.40, 'up', 1, 'func', 'Laver Table', {
+    A('laver-table', 7.40, 'up', 2, 'func', 'Laver Table', {
         old: [113], lane: 'laver', pos: 'guess', title: R`Laver Table 与 $q(n)$`,
         facts: [
             ['proved', R`$q(0),\ldots,q(4)=0,2,3,5,9$`],
@@ -340,16 +340,16 @@ $$2^n\star b=b,\qquad a\star1=a+1,\qquad a\star(b+1)=(a\star b)\star(a+1)$$
         code: ['laver'],
         links: [['Laver Table 结果总览', LAVER], ['Dougherty，Critical points…II', 'https://arxiv.org/abs/math/9503204'], ['Biane，Laver tables and combinatorics', 'https://arxiv.org/abs/1810.00548']]
     });
-    A('lty', 7.62, 'up', 1, 'notation', 'LTY', {
+    A('lty', 7.62, 'up', 2, 'notation', 'LTY', {
         old: [114], lane: 'laver', pos: 'guess', search: '洛天依 Laver Table yarn', title: 'LTY：Laver Table yarn',
         body: R`由 @test_alpha0 提出，也叫“洛天依”。它把一族初等嵌入各自生成的临界点序列交织成一个次序：设 $\gamma_{i,r}$ 是第 $i$ 个嵌入的第 $r$ 个临界点，就按这些临界点的实际大小来比较整数对 $(i,r)$。
 
-论文用一族可计算的递增嵌入让这个次序有可计算的表示，相应的良序性在 $I_2$ 下得到。它用到的假设比 Laver Table 本身更多，所以放在 $I_3$ 的虚线右边一点。`,
+论文用一族可计算的递增嵌入让这个次序有可计算的表示，相应的良序性在 $I_2$ 下得到。它用到的假设比 Laver Table 本身更多，所以放在 $I_3$ 右边一点。`,
         links: [['Notes on Laver Tables，第 4 节', NOTES]]
     });
 
     // ---------- 支线：其他 ----------
-    A('friedman-finite', 7.4, 'up', 1, 'topic', 'Friedman 的有限组合原理', {
+    A('friedman-finite', 7.4, 'up', 2, 'topic', 'Friedman 的有限组合原理', {
         old: [120], lane: 'other', pos: 'guess',
         body: R`Harvey Friedman 一直在找这样的命题：说的是有限的、组合的东西，证明却必须用到大基数。除了树和图的坏序列，主要方向还有有限函数的回归性质、布尔关系理论，以及序不变图里的自由集和极大团。
 

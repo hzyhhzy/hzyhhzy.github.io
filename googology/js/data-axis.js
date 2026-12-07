@@ -20,14 +20,12 @@ GOOG.axis = {
     marks: [
         { x: 0, t: '1' }, { x: 1, t: 'ω' }, { x: 2, t: 'ε₀' }, { x: 3, t: 'BO' }, { x: 4, t: 'BMS' },
         { x: 5, t: 'Z₃' }, { x: 6, t: 'Z<sub>ω</sub>' }, { x: 7, t: 'ZFC' }, { x: 8, t: 'ZFC+I₀' },
-        { x: 9.2, t: 'BB' }, { x: 9.9, t: 'Rayo' }
+        { x: 9.15, t: 'BB' }, { x: 9.95, t: 'Rayo' }
     ],
-    // 主轴地标向支线投下的参考竖线。
-    grid: [4.25, 4.5, 5, 6, 7, 7.5, 8],
-    // 支线从分叉点依次向下排开；tie 表示用虚线系回主轴的位置。
+    // 支线从分叉点依次向下排开。它们的横坐标只是示意，暗示可能落在主轴的哪一带。
     lanes: [
         { id: 'frontier', name: '前沿记号', n: 1, to: 5, tail: 0.3 },
-        { id: 'laver', name: 'Laver 支线', n: 2, to: 7.8, tail: 0.25, tie: 7.5 },
+        { id: 'laver', name: 'Laver 支线', n: 2, to: 7.8, tail: 0.25 },
         { id: 'other', name: '其他', n: 3, to: 7.8, tail: 0.25 }
     ],
     kinds: {
@@ -38,7 +36,8 @@ GOOG.axis = {
     }
 };
 
-// 词条登记。side 是标签所在一侧（up / down），tier 是显示档位（0 最先显示，3 最后）。
+// 词条登记。side 是标签所在一侧（up / down），tier 是显示档位：0 是主轴地标，1 是最有名的几个，
+// 两者在最小缩放下就显示；2 到 4 按知名度依次在放大后出现。
 GOOG.entries = [];
 GOOG.add = function (id, x, side, tier, kind, label, more) {
     GOOG.entries.push(Object.assign({ id: id, x: x, side: side, tier: tier, kind: kind, label: label, lane: 'main' }, more));

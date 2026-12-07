@@ -22,8 +22,9 @@
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const ROW = 38, ROW0 = 14, LH = 30, GAP = 8, PAD = 30, K_MAX = 9000;
-    // 各档词条开始显示所需的缩放（像素／格）。
-    const TIER_K = [0, 0, 250, 640];
+    // 各档词条开始显示所需的缩放（像素／格）。0 是主轴地标，1 是特别有名的几个，
+    // 其余按“整度”（有多标志性）分到 2–4 档。
+    const TIER_K = [0, 0, 260, 620, 1400];
     const view = { k: 100, ox: 0, W: 0, H: 0, S: 120, mainY: 200, upRows: 4, lastRows: 2, sel: null, open: false, dy: 0 };
 
     // ---------- 数据准备 ----------
@@ -39,7 +40,7 @@
     });
 
     function addItem(e, sub) {
-        const cls = 'lb off t' + e.tier + (sub ? ' sub' : '') + (e.laneObj ? ' ln-' + e.lane : '');
+        const cls = 'lb off t' + e.tier + ' z-' + zoneClass(e) + (sub ? ' sub' : '') + (e.laneObj ? ' ln-' + e.lane : '');
         const el = node('button', cls, M.inline(sub ? e.sub : e.label));
         el.type = 'button';
         el.dataset.id = e.id;
@@ -111,7 +112,7 @@
     function maxRows(it, side, left, right, fx, zoneEnd) {
         const lane = it.e.laneObj;
         if (!lane) {
-            if (side === 'up' || right < fx - 8) { return view.upRows; }
+            if (side === 'up' || right < fx + 20) { return view.upRows; }
             return left > zoneEnd ? 1 : 0;
         }
         if (lane.n === 3 && side === 'down') { return view.lastRows; }
@@ -180,17 +181,9 @@
     function draw() {
         const W = view.W, y0 = view.mainY, fx = X(AX.fork), s = [];
         const x0 = X(0), gapA = X(AX.gap[0]), gapB = X(AX.gap[1]), xEnd = X(AX.end);
-        const lastY = laneY(AX.lanes[AX.lanes.length - 1]);
 
         s.push('<defs><linearGradient id="axg" gradientUnits="userSpaceOnUse" x1="' + f1(x0) + '" x2="' + f1(fx) +
             '" y1="0" y2="0"><stop offset="0" class="ga"/><stop offset="1" class="gb"/></linearGradient></defs>');
-
-        AX.grid.forEach(g => {
-            const px = X(g);
-            if (px > -5 && px < W + 5) {
-                s.push('<line class="grid" x1="' + f1(px) + '" x2="' + f1(px) + '" y1="' + (y0 + 9) + '" y2="' + f1(lastY + 12) + '"/>');
-            }
-        });
 
         // 支线：先画外侧，分叉处的三条曲线由同一点出发，依次展开。
         AX.lanes.slice().reverse().forEach(l => {
@@ -198,10 +191,6 @@
             s.push('<path class="lane ln-' + l.id + '" d="M' + f1(fx) + ' ' + y0 + 'C' + f1(fx + w / 3) + ' ' + y0 + ' ' +
                 f1(fx + 2 * w / 3) + ' ' + f1(y1) + ' ' + f1(xc) + ' ' + f1(y1) + 'L' + f1(xe) + ' ' + f1(y1) + '"/>');
             s.push('<line class="lane tail ln-' + l.id + '" x1="' + f1(xe + 7) + '" x2="' + f1(xt) + '" y1="' + f1(y1) + '" y2="' + f1(y1) + '"/>');
-            if (l.tie != null) {
-                const tx = f1(X(l.tie));
-                s.push('<line class="tie ln-' + l.id + '" x1="' + tx + '" x2="' + tx + '" y1="' + (y0 + 8) + '" y2="' + f1(y1) + '"/>');
-            }
         });
 
         // 色带：沿支线画出已证明的界，封口的一端是确定的界。
@@ -236,14 +225,15 @@
             [e.item, e.subItem].forEach(it => {
                 if (!it || !it.row) { return; }
                 const up = it.used === 'up', lx = clamp(px, it.left + 10, it.left + it.w - 10);
-                stems.push('<line class="stem' + (sel ? ' sel' : '') + '" x1="' + f1(px) + '" y1="' + f1(y + (up ? -4 : 4)) +
+                stems.push('<line class="stem' + (sel ? ' sel' : '') + (e.tier === 0 && !it.sub ? ' lm' : '') + '" x1="' + f1(px) + '" y1="' + f1(y + (up ? -4 : 4)) +
                     '" x2="' + f1(lx) + '" y2="' + f1(up ? it.top + LH : it.top) + '"/>');
             });
             const title = '<title>' + M.esc(e.plain) + '</title>';
             if (e.item.row || e.tier === 0) {
-                marks.push('<circle class="mk hit ' + zc + (e.pos === 'guess' ? ' guess' : '') + (sel ? ' sel' : '') + '" data-id="' + e.id +
-                    '" r="' + (e.tier === 0 ? 6.5 : 4.8) + '" cx="' + f1(px) + '" cy="' + f1(y) + '">' + title + '</circle>');
-            } else {
+                marks.push('<circle class="mk hit t' + e.tier + ' ' + zc + (e.pos === 'guess' ? ' guess' : '') + (sel ? ' sel' : '') + '" data-id="' + e.id +
+                    '" r="' + (e.tier === 0 ? 8.5 : (e.tier === 1 ? 5.5 : 4.5)) + '" cx="' + f1(px) + '" cy="' + f1(y) + '">' + title + '</circle>');
+            } else if (TIER_K[e.tier] <= view.k * 3) {
+                // 只提示再放大一两步就会出现的词条，更深的层级先不画。
                 marks.push('<rect class="hit" data-id="' + e.id + '" x="' + f1(px - 3.5) + '" y="' + f1(y - 10) + '" width="7" height="20">' + title + '</rect>' +
                     '<line class="tick" x1="' + f1(px) + '" x2="' + f1(px) + '" y1="' + f1(y - 5) + '" y2="' + f1(y + 5) + '"/>');
             }
