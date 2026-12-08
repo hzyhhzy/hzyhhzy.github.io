@@ -3,7 +3,7 @@
 // Readable reference for the golfing entry. The displayed program is a
 // standalone script, not a call to this helper. Do not run the seed-9 entry:
 // only small, explicitly bounded cases are suitable for a real JS engine.
-// Rules: https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/main/notations/SRPD/definition.md
+// Rules: see the definition linked in the SRD entry.
 // Graphs here omit the implicit empty root, as in the author implementation.
 function expand(graph, index) {
     if (!Number.isSafeInteger(index) || index < 0) {

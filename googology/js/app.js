@@ -6,7 +6,7 @@
     const entries = G.entries.slice().sort((a, b) => a.x - b.x);
     const byId = new Map(entries.map(e => [e.id, e]));
     const lanes = new Map(AX.lanes.map(l => [l.id, l]));
-    const legacy = new Map();
+    const legacy = new Map([['srpd', 'srd']]);
 
     const $ = (sel, root) => (root || document).querySelector(sel);
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -61,6 +61,7 @@
 
     function measureLabels() {
         items.forEach(it => { it.w = it.el.offsetWidth; });
+        laneNames.forEach(o => { o.w = o.el.offsetWidth; });
     }
 
     (function checkData() {
@@ -79,8 +80,7 @@
     const narrow = () => window.innerWidth <= 760;
     const effW = () => view.W - (view.open && !narrow() ? drawer.offsetWidth : 0);
     const fitK = () => (view.W - 2 * PAD) / (AX.max - AX.min);
-    const baseW = () => clamp(0.9 * view.k, 110, 200);
-    const forkW = lane => baseW() * (1 + 0.25 * (lane.n - 1));
+    const forkW = lane => clamp(0.22 * view.k, 16, 52) * (1 + 0.25 * (lane.n - 1));
     const laneY = lane => lane ? view.mainY + lane.n * view.S : view.mainY;
 
     // 支线在分叉处沿一条平滑的 S 形曲线下降；标记点和色带都贴着这条曲线。
@@ -108,47 +108,61 @@
     }
 
     // ---------- 标签排布 ----------
-    // 按档位从高到低逐个安放：同一行里放不下就换下一行，所有行都放不下就收成轴上的刻度。
-    function maxRows(it, side, left, right, fx, zoneEnd) {
-        const lane = it.e.laneObj;
-        if (!lane) {
-            if (side === 'up' || right < fx + 20) { return view.upRows; }
-            return left > zoneEnd ? 1 : 0;
-        }
-        if (lane.n === 3 && side === 'down') { return view.lastRows; }
-        return 1;
+    // 曲线单调，因此只需比较标签左右两端处的高度，就能判断标签是否会遮住轴线。
+    function coversLine(left, right, top, bottom) {
+        const margin = 4, fx = X(AX.fork);
+        if (right >= X(0) && left <= X(AX.end) &&
+            top <= view.mainY + margin && bottom >= view.mainY - margin) { return true; }
+        return AX.lanes.some(lane => {
+            const start = Math.max(left, fx);
+            const end = Math.min(right, Math.max(fx + forkW(lane), X(lane.to + lane.tail)));
+            return start <= end && top <= pathY(lane, end) + margin && bottom >= pathY(lane, start) - margin;
+        });
     }
 
     function layout() {
-        const k = view.k, fx = X(AX.fork), zoneEnd = fx + baseW() * 1.5 + 6;
-        const rows = new Map();
-        const isFree = (key, l, r) => {
-            const list = rows.get(key);
-            return !list || list.every(b => l >= b[1] + GAP || r <= b[0] - GAP);
-        };
+        const occupied = laneNames.map(o => {
+            o.left = Math.max(X(o.lane.to + o.lane.tail), X(AX.fork) + forkW(o.lane)) + 8;
+            o.top = laneY(o.lane) - 9;
+            return { left: o.left, right: o.left + o.w, top: o.top, bottom: o.top + 18 };
+        });
+        const width = effW();
         const order = view.sel
             ? items.filter(it => it.e.id === view.sel).concat(items.filter(it => it.e.id !== view.sel))
             : items;
-        order.forEach(it => {
+
+        for (const it of order) {
             it.row = 0;
-            if (it.e.id !== view.sel && k < TIER_K[it.tier]) { return; }
+            if (it.e.id !== view.sel && view.k < TIER_K[it.tier]) { continue; }
             const lane = it.e.laneObj, px = X(it.e.x);
-            let left = px - it.w / 2;
-            if (lane) { left = Math.max(left, zoneEnd); }
+            if (px < -it.w || px > width + it.w) { continue; }
+            const y = pathY(lane, px), centered = px - it.w / 2;
             const sides = lane ? [it.side, it.side === 'up' ? 'down' : 'up'] : [it.side];
-            for (const side of sides) {
-                const n = maxRows(it, side, left, left + it.w, fx, zoneEnd);
-                for (let r = 1; r <= n; r++) {
-                    const key = (lane ? lane.id : 'main') + side + r;
-                    if (isFree(key, left, left + it.w)) {
-                        if (!rows.has(key)) { rows.set(key, []); }
-                        rows.get(key).push([left, left + it.w]);
-                        it.row = r; it.used = side; it.left = left;
-                        return;
+            // 先以标记点为中心，其次才尝试贴着标记的两边。连接线的水平跨度始终很短。
+            const offsets = lane ? [0, it.w / 4, -it.w / 4, it.w / 2 + GAP, -it.w / 2 - GAP] : [0];
+            const rows = lane ? 2 : view.upRows;
+            findSpace:
+            for (let row = 1; row <= rows; row++) {
+                const gap = ROW0 + (row - 1) * ROW;
+                for (const offset of offsets) {
+                    let left = centered + offset;
+                    if (px >= 0 && px <= width && it.w + 2 * GAP <= width) {
+                        left = clamp(left, GAP, width - it.w - GAP);
+                    }
+                    const right = left + it.w;
+                    for (const side of sides) {
+                        const top = side === 'up' ? y - gap - LH : y + gap;
+                        const bottom = top + LH;
+                        if (top < 2 || bottom > view.H - 2 || coversLine(left, right, top, bottom)) { continue; }
+                        if (occupied.some(b => left < b.right + GAP && right > b.left - GAP &&
+                            top < b.bottom + 4 && bottom > b.top - 4)) { continue; }
+                        occupied.push({ left, right, top, bottom });
+                        it.row = row; it.used = side; it.left = left; it.top = top;
+                        break findSpace;
                     }
                 }
             }
-        });
+        }
     }
 
     function placeLabels() {
@@ -157,16 +171,12 @@
                 if (!it.hidden) { it.el.classList.add('off'); it.hidden = true; }
                 return;
             }
-            const y = laneY(it.e.laneObj), up = it.used === 'up';
-            it.top = up ? y - ROW0 - (it.row - 1) * ROW - LH : y + ROW0 + (it.row - 1) * ROW;
             it.el.style.transform = 'translate(' + Math.round(it.left) + 'px,' + Math.round(it.top) + 'px)';
             if (it.hidden) { it.el.classList.remove('off'); it.hidden = false; }
             it.el.classList.toggle('sel', it.e.id === view.sel);
         });
-        const fx = X(AX.fork);
         laneNames.forEach(o => {
-            const l = o.lane, x = Math.max(X(l.to + l.tail), fx + forkW(l)) + 8;
-            o.el.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(laneY(l) - 9) + 'px)';
+            o.el.style.transform = 'translate(' + Math.round(o.left) + 'px,' + Math.round(o.top) + 'px)';
         });
     }
 
@@ -225,7 +235,7 @@
             [e.item, e.subItem].forEach(it => {
                 if (!it || !it.row) { return; }
                 const up = it.used === 'up', lx = clamp(px, it.left + 10, it.left + it.w - 10);
-                stems.push('<line class="stem' + (sel ? ' sel' : '') + (e.tier === 0 && !it.sub ? ' lm' : '') + '" x1="' + f1(px) + '" y1="' + f1(y + (up ? -4 : 4)) +
+                stems.push('<line class="stem' + (sel ? ' sel' : '') + (e.tier === 0 && !it.sub ? ' lm ' + zc : '') + '" x1="' + f1(px) + '" y1="' + f1(y + (up ? -4 : 4)) +
                     '" x2="' + f1(lx) + '" y2="' + f1(up ? it.top + LH : it.top) + '"/>');
             });
             const title = '<title>' + M.esc(e.plain) + '</title>';
@@ -256,6 +266,10 @@
         AX.lanes.forEach(l => seg(l.id, AX.fork + 0.05, l.to + l.tail));
         AX.marks.forEach(m => parts.push('<div class="mm-mark" style="left:' + f1(mmX(m.x)) + 'px"></div><div class="mm-label" style="left:' +
             f1(mmX(m.x)) + 'px">' + m.t + '</div>'));
+        entries.filter(e => e.laneObj && e.tier === 0).forEach(e => {
+            const left = ' style="left:' + f1(mmX(e.x)) + 'px"';
+            parts.push('<div class="mm-dot ' + e.lane + '"' + left + '></div><div class="mm-label branch ' + e.lane + '"' + left + '>' + M.esc(e.plain) + '</div>');
+        });
         parts.push('<div class="mm-win"></div>');
         minimap.innerHTML = parts.join('');
         mm.win = $('.mm-win', minimap);
@@ -287,7 +301,8 @@
         // 窄屏上抽屉从底部升起，把选中的词条所在的那条线抬到抽屉上方。
         let dy = 0;
         if (view.open && view.sel && narrow()) {
-            dy = Math.min(0, (view.H - drawer.offsetHeight) * 0.6 - laneY(byId.get(view.sel).laneObj));
+            const selected = byId.get(view.sel);
+            dy = Math.min(0, (view.H - drawer.offsetHeight) * 0.6 - pathY(selected.laneObj, X(selected.x)));
         }
         if (dy !== view.dy) {
             view.dy = dy;

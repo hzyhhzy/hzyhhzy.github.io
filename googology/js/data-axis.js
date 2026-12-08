@@ -1,5 +1,5 @@
 // 主轴与支线的几何。横坐标单位是“格”：1、ω、ε₀、BO、BMS、Z₃、Z_ω、ZFC、ZFC+I₀
-// 依次落在 0…8，之后经省略号进入不可计算段。格内的小数位置只用于排版。
+// 依次落在 0…8，之后经省略号进入不可计算段。格内摆位表达相对强弱判断。
 window.GOOG = window.GOOG || {};
 
 GOOG.axis = {
@@ -14,7 +14,7 @@ GOOG.axis = {
         { from: 2, to: 3, name: 'Veblen 与序数坍缩' },
         { from: 3, to: 4, name: '多行 BMS' },
         { from: 4, to: 5, name: '山脉记号与前沿' },
-        { from: 5, to: 8.14, name: '只有理论到达的强度' },
+        { from: 5, to: 8.14, name: '高阶算术与集合论' },
         { from: 8.86, to: 10.2, name: '不可计算' }
     ],
     marks: [

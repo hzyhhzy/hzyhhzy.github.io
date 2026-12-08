@@ -75,7 +75,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .ghost:hover { background: var(--hover); }
 
 /* 导航条：整条主轴的缩略图 */
-#minimap { position: relative; height: 58px; margin: 0 22px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); overflow: hidden; user-select: none; cursor: pointer; touch-action: none; flex: none; }
+#minimap { position: relative; height: 72px; margin: 0 22px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); overflow: hidden; user-select: none; cursor: pointer; touch-action: none; flex: none; }
 .mm-stage { position: absolute; top: 5px; overflow: hidden; color: var(--muted); font-size: 11px; line-height: 16px; text-align: center; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 .mm-seg { position: absolute; top: 27px; height: 4px; border-radius: 2px; pointer-events: none; }
 .mm-seg.a { background: linear-gradient(90deg, var(--ax-a), var(--ax-b)); }
@@ -87,6 +87,10 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .mm-mark { position: absolute; top: 23px; width: 1px; height: 12px; background: var(--line-strong); pointer-events: none; }
 .mm-mark span { position: absolute; top: -21px; left: 0; transform: translateX(-50%); color: var(--text); font-size: 11.5px; font-weight: 600; white-space: nowrap; display: none; }
 .mm-label { position: absolute; top: 40px; transform: translateX(-50%); font-size: 11.5px; font-weight: 600; line-height: 16px; white-space: nowrap; pointer-events: none; }
+.mm-dot { position: absolute; width: 6px; height: 6px; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.mm-dot.laver { top: 36px; background: var(--ln-laver); }
+.mm-label.branch { top: 54px; }
+.mm-label.laver { color: color-mix(in srgb, var(--ln-laver) 70%, var(--text)); }
 .mm-win { position: absolute; top: 2px; bottom: 2px; min-width: 10px; border: 1.5px solid var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--accent) 12%, transparent); pointer-events: none; }
 
 /* 画布 */
@@ -117,6 +121,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .stem { stroke: var(--line-strong); stroke-width: 1; }
 .stem.sel { stroke: var(--accent); stroke-width: 1.5; }
 .stem.lm { stroke: var(--ax-b); stroke-width: 2; }
+.stem.lm.laver { stroke: var(--ln-laver); }
 .mk { fill: var(--ax-b); stroke: var(--page); stroke-width: 2; }
 .mk.theory { fill: var(--ax-theory); }
 .mk.beyond { fill: var(--ax-beyond); }
@@ -142,6 +147,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .lb.t0 { padding: 0 13px; border-color: transparent; background: var(--ax-b); color: var(--page); font-size: 16.5px; font-weight: 700; box-shadow: 0 2px 8px #1b3b5a2e; }
 .lb.t0.z-theory { padding: 0 11px; background: var(--ax-theory); font-size: 14.5px; }
 .lb.t0.z-beyond { padding: 0 11px; background: var(--ax-beyond); font-size: 14.5px; }
+.lb.t0.z-laver { background: color-mix(in srgb, var(--ln-laver) 70%, var(--text)); }
 .lb.t1 { font-size: 14.5px; font-weight: 650; border-color: var(--ax-b); }
 .lb.t2 { font-size: 13.5px; }
 .lb.t3 { font-size: 13px; border-color: var(--line); }
@@ -216,10 +222,11 @@ details.code pre { margin: 0; padding: 14px; overflow: auto; max-height: 60vh; b
     .brand p { display: none; }
     .brand h1 { font-size: 17px; }
     .search kbd { display: none; }
-    #minimap { margin: 0 12px; height: 44px; }
+    #minimap { margin: 0 12px; height: 58px; }
     .mm-stage { display: none; }
     .mm-seg { top: 12px; } .mm-seg.frontier { top: 18px; } .mm-seg.laver { top: 22px; } .mm-seg.other { top: 26px; }
     .mm-mark { top: 8px; } .mm-label { top: 26px; font-size: 10.5px; }
+    .mm-dot.laver { top: 23px; } .mm-label.branch { top: 40px; }
     .legend { display: none; }
     #drawer { top: auto; left: 0; width: 100%; height: min(72%, 620px); border-left: 0; border-top: 1px solid var(--line-strong); border-radius: 16px 16px 0 0; }
     #d-body { padding: 16px 16px 32px; }
