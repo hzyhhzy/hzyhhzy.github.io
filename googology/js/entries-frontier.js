@@ -312,23 +312,23 @@ $\lim(\mathrm{BTBMS})=\left|()(1^{(2)})(2)\right|_{\mathrm{BLBMS}}$。右侧是�
             ['六行根的完整良基证明', 'https://github.com/QiRenrui/basic-laver-pattern/blob/main/IBLP_wellfoundedness_en.pdf'], ['指定版本的 modify 与 cut 次数', LAVER + '/blob/main/laver_table_lower_bounds/03-iblp-modify.zh-CN.md'],
             ['Qi 的记号沿革与 Y 对照表', 'https://github.com/QiRenrui/basic-laver-pattern/blob/main/laver-tables-background.md'], ['在 NER 里展开', NER]]
     });
-    A('j13-gamma16', 7.24, 'up', 3, 'number', R`$J_{13}(\gamma_{16})$`, {
-        lane: 'laver', pos: 'guess', title: R`$J_{13}(\gamma_{16})$ 的临界点下标`,
+    A('j13-gamma16', 7.24, 'up', 3, 'number', R`$j_{(13)}(\gamma_{16})$`, {
+        lane: 'laver', pos: 'guess', title: R`$j_{(13)}(\gamma_{16})$ 的临界点下标`,
         facts: [
-            ['cond', R`在 $\mathrm{ZFC}+I_3$ 下，$J_{13}(\gamma_{16})$ 在递增临界点列中的下标严格小于 [$q(5)$](#q5)，且严格大于 $F_{\varepsilon_{\lim(\mathrm{BMS})+1}}(6)$，其中 $F$ 采用下界证明中的快速增长层级。`]
+            ['cond', R`在 $\mathrm{ZFC}+I_3$ 下，$j_{(13)}(\gamma_{16})$ 在递增临界点列中的下标严格小于 [$q(5)$](#q5)，且严格大于 $F_{\varepsilon_{\lim(\mathrm{BMS})+1}}(6)$，其中 $F$ 采用下界证明中的快速增长层级。`]
         ],
-        body: R`把一个 $I_3$ 初等嵌入生成的临界点从小到大编号，从 $\gamma_0$ 开始。$J_{13}(\gamma_{16})$ 是把这个嵌入的第 13 个左幂作用在编号 16 的临界点上。所得临界点的下标是一个自然数。上面的比较用这个自然数和 Laver 表首次出现首行周期 32 的表阶相比。
+        body: R`把一个 $I_3$ 初等嵌入生成的临界点从小到大编号，从 $\gamma_0$ 开始。$j_{(13)}(\gamma_{16})$ 是把这个嵌入的第 13 个左幂作用在编号 16 的临界点上。所得临界点的下标是一个自然数。上面的比较用这个自然数和 Laver 表首次出现首行周期 32 的表阶相比。
 
 另一个下界用到一份具体的 25 行基本 Laver 模式。在 $I_3$ 下可在较低的临界点实现这份模式，于是 $q(5)$ 大于 2 的一个幂，指数是 Qi 的基本 Laver 模式递归函数在该模式和输入 8 处的值。
 
-类似的较低位置有精确值。在 $I_3$ 下，$J_{11}(\gamma_3)=\gamma_{2^{2048}}$。对应的有限表中，第 11 行第 8 列第一次非零的阶数为 $2^{2048}+1$。这项结果有 Lean 形式化。`,
+类似的较低位置有精确值。在 $I_3$ 下，$j_{(11)}(\gamma_3)=\gamma_{2^{2048}}$。对应的有限表中，第 11 行第 8 列第一次非零的阶数为 $2^{2048}+1$。这项结果有 Lean 形式化。`,
         links: [['临界点比较', LAVER + '/blob/main/endpoints/README.zh-CN.md'], ['第 11 行第 8 列的精确值', LAVER + '/blob/main/exact-values/j11-gamma3/README.md'], ['25 行 BLP 的证明', LAVER + '/blob/main/laver_table_lower_bounds/lower_endpoints/blp.md']]
     });
     A('q5', 7.32, 'up', 2, 'number', R`$q(5)$`, {
         old: [112], lane: 'laver', pos: 'guess', title: R`$q(5)$：Laver 表首行周期首次达到 32 的表阶`,
         facts: [
             ['lean', R`若 Laver 表首行周期能达到 32，则首次达到 32 的表阶 $q(5)>F_{\lim(\mathrm{BMS})+\omega+1}(3)$。这里 $F$ 沿用证明中的快速增长层级，后继步的迭代次数比输入大 1。`],
-            ['cond', R`在 $\mathrm{ZFC}+I_3$ 下，$q(5)$ 严格大于 [$J_{13}(\gamma_{16})$](#j13-gamma16) 在递增临界点列中的下标，而这个下标又严格大于 $F_{\varepsilon_{\lim(\mathrm{BMS})+1}}(6)$。`],
+            ['cond', R`在 $\mathrm{ZFC}+I_3$ 下，$q(5)$ 严格大于 [$j_{(13)}(\gamma_{16})$](#j13-gamma16) 在递增临界点列中的下标，而这个下标又严格大于 $F_{\varepsilon_{\lim(\mathrm{BMS})+1}}(6)$。`],
             ['proved', R`只要 $q(5)$ 存在，一台 27 状态的两符号图灵机就给出上界 $q(5)<\BB(27)$。`],
             ['open', R`能否给出首行周期为 32 的一张表的具体阶数？`]
         ],
@@ -380,6 +380,7 @@ $$a\star(b+1)=(a\star b)\star(a+1)\quad(a,b<2^k).$$
 这条支线目前只有这一个词条，以后再补。`,
         links: [['Finite functions and the necessary use of large cardinals', 'https://arxiv.org/abs/math/9811187'],
             ['Boolean Relation Theory and Incompleteness', 'https://u.osu.edu/friedman.8/foundational-adventures/boolean-relation-theory-book/'],
-            ['Order Invariant Graphs and Incompleteness', 'https://fomarchive.ugent.be/2014-July/018027.html']]
+            ['Upper Shift Greedy Clique Sequences and Large Cardinals 1', 'https://fomarchive.ugent.be/2009-December/014276.html'],
+            ['Finite Promise Games', 'https://fomarchive.ugent.be/2009-September/014007.html']]
     });
 }());
