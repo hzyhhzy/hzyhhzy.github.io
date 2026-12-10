@@ -104,7 +104,7 @@ $$\begin{aligned}A(0,n)&=n+1\\A(m,0)&=A(m-1,1)\\A(m,n)&=A(m-1,A(m,n-1))\end{alig
 固定 $m$ 时，$A(m,\cdot)$ 相当于 $m-2$ 个箭头的运算。让 $m$ 也跟着增长，对角线 $A(n,n)$ 就超过了每一个固定箭头数的函数，落在 $f_\omega$。`,
         code: ['ackermann'], links: [['Ackermann function', FANDOM + 'Ackermann_function']]
     });
-    A('arrows', 1.014, 'down', 3, 'func', '上箭头记号', {
+    A('arrows', 1, 'down', 3, 'func', '上箭头记号', {
         old: [20], title: R`高德纳上箭头记号的极限：$n\up^{n}n$`,
         reps: [['FGH', R`$n\up^{n}n\approx f_\omega(n)$`]],
         body: R`Donald Knuth 于 1976 年提出。用 $\up^k$ 表示 $k$ 个箭头：
@@ -364,7 +364,8 @@ Kruskal 树定理和有限分叉性保证最大长度存在。在上述嵌入下
     });
     A('tree3', 2.664, 'down', 1, 'number', R`$\TREE(3)$`, {
         old: [87], reps: [['图上量级', '位于 SVO 右侧，介于弱树函数与 TREE(n) 的层级标记之间']],
-        facts: [['proved', R`$\TREE(1)=1$，$\TREE(2)=3$，$\TREE(3)$ 有限（Kruskal 树定理）`]],
+        facts: [['proved', R`$\TREE(1)=1$，$\TREE(2)=3$，$\TREE(3)$ 有限（Kruskal 树定理）`],
+               ['lean', R`$f_{\psi_0(\Omega^{\Omega^\omega}3) + \psi_0(\Omega^{\Omega^\omega})}(3) < \TREE(3) < f^2_{\psi_0(\Omega^{\Omega^\omega}3) + \psi_0(\Omega^{\Omega^\omega})}(3)$ `, R`https://tree3-bounds.ryansim92.chatgpt.site/source/`]],
         body: R`考虑顶点带标号 $\{1,2,3\}$ 的有根树，兄弟节点不分先后。$\TREE(3)$ 是满足下面两个条件的序列 $T_1,\ldots,T_m$ 的最大长度：
 
 - $T_i$ 最多有 $i$ 个顶点；
@@ -374,7 +375,7 @@ Kruskal 树定理和有限分叉性保证最大长度存在。在上述嵌入下
 
 用小写的 [$\operatorname{tree}$](#tree-weak) 表示单色树函数，HypCos 给出的具体下界是 $\TREE(3)>f_{\vartheta(\Omega^\omega+3)+\vartheta(\Omega^\omega)}(\operatorname{tree}(\operatorname{tree}(3)))$。三标号时的最大长度远超[葛立恒数](#graham)。当标号数随输入增长时，整个函数的层级及其 BMS 表示见 [$\TREE(n)$](#tree-n)。`,
         code: ['tree3'],
-        links: [['Friedman 的原始定义', 'https://fomarchive.ugent.be/2006-March/010279.html'], ['HypCos 的分析', HYPCOS]]
+        links: [['Friedman 的原始定义', 'https://fomarchive.ugent.be/2006-March/010279.html'], ['HypCos 的分析', HYPCOS], ['Lean 界的', 'https://tree3-bounds.ryansim92.chatgpt.site/source/']]
     });
     A('phi-omega-at-omega', 2.7, 'up', 4, 'ordinal', R`$\varphi(\omega\mathbin{@}\omega)$`, {
         old: [88], reps: [['坍缩', R`$\vartheta(\Omega^\omega\cdot\omega)=\psi_0(\Omega^{\Omega^\omega\cdot\omega})$`], ['BMS', R`$(0,0)(1,1)(2,1)(3,1)(4,0)(3,0)$`]],
@@ -445,8 +446,8 @@ $\SCG$ 的精确增长层级尚未确定。关于证明长度，Friedman 证明�
     });
     A('ebo', 3.25, 'up', 2, 'ordinal', 'EBO', {
         old: [95, 96], title: 'EBO：扩展 Buchholz 序数',
-        reps: [['BMS 精确表示', R`$\mathrm{EBO}=\left|(0,0,0)(1,1,1)(2,1,1)(3,1,0)(2,0,0)\right|_{\mathrm{BMS}}$`]]
-        ],
+        reps: [
+            ['BMS 精确表示', R`$\mathrm{EBO}=\left|(0,0,0)(1,1,1)(2,1,1)(3,1,0)(2,0,0)\right|_{\mathrm{BMS}}$`]],
         body: R`扩展 Buchholz 函数允许 $\Omega$ 的下标再含有 $\Omega$。EBO 是这套记号所达的可数极限，恰好等于上面五列矩阵的严格前段序型。
 
 其中一个方向有直接的保序嵌入。先给矩阵的标准真后裔赋标签，再把每个 EBO 正规项映到标签能覆盖它的最小后裔。切口覆盖引理保证这个映射严格保序。`,
@@ -455,9 +456,8 @@ $\SCG$ 的精确增长层级尚未确定。关于证明长度，Friedman 证明�
     });
     A('ro', 3.325, 'up', 2, 'ordinal', 'RO', {
         old: [95, 96], title: 'RO：Rathjen\'s 序数',
-        reps: [
-            ['BMS 精确表示', R`$\mathrm{RO}=\left|(0,0,0)(1,1,1)(2,1,1)(3,1,1)(4,1,0)(5,2,0)\right|_{\mathrm{BMS}}$`], ['证明论', R`$\PTO(\mathsf{KP}+\Pi_3\hyphen\mathsf{-ref})$`]
-        ],
+        reps: [['BMS 精确表示', R`$\mathrm{RO}=\left|(0,0,0)(1,1,1)(2,1,1)(3,1,1)(4,1,0)(5,2,0)\right|_{\mathrm{BMS}}$`],
+            ['证明论', R`$\PTO(\mathsf{KP}+\Pi_3\text{-}\mathsf{ref})$`]],
         body: R`这里，$\Psi$ 是 Rathjen 的弱紧 OCF，而 $K$ 是最不弱紧（$\Pi^1_1$-不可描述）基数。`,
         links: [['Rathjen的论文', 'https://www.sciencedirect.com/science/article/pii/0168007294900744'],
             ['wiki.googology.top', 'https://wiki.googology.top/index.php/RO']]
