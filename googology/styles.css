@@ -124,7 +124,7 @@ rect.hit { fill: transparent; }
 .lb:hover { border-color: var(--ink); box-shadow: 0 3px 12px #1b3b5a24; z-index: 5; }
 .lb.off { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
 .lb .katex { font-size: 1.04em; }
-/* 实色标出整数格，常用记号在轴下方独立加重。 */
+/* 实色标出整数格，常用记号独立加重。 */
 .lb.t0 { padding: 0 11px; border-color: transparent; background: var(--ink); color: var(--page); font-size: 14.5px; font-weight: 700; box-shadow: 0 2px 8px #1b3b5a2e; }
 .lb.t1 { font-size: 14.5px; font-weight: 650; border-color: var(--ink); background: color-mix(in srgb, var(--ink) 5%, var(--surface)); }
 .lb.t2 { font-size: 13.5px; }
@@ -136,6 +136,24 @@ rect.hit { fill: transparent; }
 .lb.sub.t0 .katex, .lb.sub.t1 .katex { font-size: 1.25em; -webkit-text-stroke: .028em currentColor; }
 .lb.estimate::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border: 1.5px solid currentColor; border-radius: 50%; vertical-align: .08em; }
 .lb.sel { border-color: var(--ink); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 35%, transparent); z-index: 6; }
+
+/* 一个坐标只量一次宽度。主刻度保留蓝底，名称用青绿色分区。 */
+.pair { position: absolute; left: 0; top: 0; display: flex; width: max-content; padding: 0; border: none; border-radius: 8px; background: transparent; will-change: transform; }
+.pair:has(.off) { visibility: hidden; }
+.pair > .lb { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 0 8px; will-change: auto; }
+.pair > .lb:first-child { border-radius: 8px 0 0 8px; }
+.pair > .lb:last-child { border-radius: 0 8px 8px 0; border-left: none; }
+.pair > .lb.sub { font-weight: 700; border-color: color-mix(in srgb, var(--ink) 45%, var(--surface)); }
+.pair > .lb.sub.t1 { font-size: 15px; }
+.pair > .lb.sub:is(.t0, .t1) { font-weight: 750; }
+.pair > .lb.sub .katex { font-size: 1.18em; -webkit-text-stroke: .025em currentColor; }
+.pair > .lb.t0 { box-shadow: none; }
+.pair:has(.t0) { box-shadow: 0 2px 8px #1b3b5a2e; }
+.pair:has(.sel), .pair:focus-within { z-index: 6; }
+button.pair:has(.sel), .pair > button.lb.sel { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 48%, transparent); }
+button.pair > .lb.sel { box-shadow: none; }
+button.pair:hover, .pair > button.lb:hover { box-shadow: 0 3px 12px #1b3b5a33; }
+button.pair > .lb:hover { box-shadow: none; }
 
 .legend { position: absolute; left: 18px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 4px 16px; max-width: calc(100% - 190px); padding: 7px 12px; border: 1px solid var(--line); border-radius: 9px; background: color-mix(in srgb, var(--surface) 92%, transparent); color: var(--muted); font-size: 12px; pointer-events: none; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }

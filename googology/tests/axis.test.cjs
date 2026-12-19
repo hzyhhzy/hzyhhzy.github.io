@@ -93,6 +93,36 @@ test('common notation labels stand out and share a position with their PTO', () 
     assert.ok(byId.get('free-return').facts.some(([status]) => status === 'paper'));
 });
 
+test('upper labels pair PTO with names and keep concrete constructions below', () => {
+    const { axisLabels, labelType } = scope.GOOG;
+    const labels = axisLabels(entries);
+    const pairs = labels.filter(it => it.name);
+    assert.deepEqual(Array.from(pairs, it => it.e.id).sort(),
+        ['bho', 'bms-limit', 'bo', 'epsilon0', 'gamma0', 'sso', 'tsso', 'weak-tr']);
+    for (const { e, name, side } of pairs) {
+        assert.equal(side, 'up');
+        assert.equal(e.x, name.x);
+        assert.equal(labelType(e), 'pto');
+        assert.equal(labelType(name, true), 'ordinal');
+        if (e !== name) { assert.equal(name.nameFor, e.id); }
+    }
+    for (const e of entries) {
+        const main = labels.filter(it => !it.sub && (it.e === e || it.name === e));
+        assert.equal(main.length, 1, e.id);
+        assert.equal(main[0].side, e.side);
+        if (e.label.includes('\\PTO') || e.kind === 'theory' || e.definition) {
+            assert.equal(e.side, 'up', e.id);
+        } else if (['func', 'notation', 'topic'].includes(e.kind) || e.label.startsWith('$Y(')) {
+            assert.equal(e.side, 'down', e.id);
+        }
+        if (e.sub) {
+            const subs = labels.filter(it => it.sub && it.e === e);
+            const expected = ['bms-limit', 'y-limit'].includes(e.id) ? ['down'] : [];
+            assert.deepEqual(Array.from(subs, it => it.side), expected, e.id);
+        }
+    }
+});
+
 test('named landmarks give definitions and leave programs to their notation entries', () => {
     for (const id of ['googol', 'googolplex', 'epsilon0', 'zeta0', 'gamma0', 'svo', 'lvo', 'bho',
         'bo', 'tfb', 'ebo', 'sso', 'lro', 'tsso', 'sho', 'lrpo']) {

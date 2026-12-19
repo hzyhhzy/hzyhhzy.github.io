@@ -14,7 +14,7 @@
 
     // ---------- BMS 极限 ----------
     A('bms-limit', 4, 'up', 0, 'ordinal', R`$\PTO(Z_2)$`, {
-        old: [103, 105, 130], sub: 'BMS 极限', aliases: ['BMS', 'BM4'], search: 'lim(BMS) Z₂',
+        old: [103, 105, 130], sub: 'BMS 极限', subSide: 'down', aliases: ['BMS', 'BM4'], search: 'lim(BMS) Z₂',
         title: R`$\PTO(Z_2)$ 与 BMS 极限`,
         reps: [
             ['普通 Y 与 iBLP', R`$|Y(1,3)|=R(01)=\lim(\mathrm{BMS})$`],
@@ -44,14 +44,14 @@ Goucher 的等号分两个方向。给定 $Z_2$ 中一个递归线序的良序�
     });
 
     A('sho', 4, 'up', 1, 'ordinal', 'SHO', {
-        title: 'SHO（Small Hydra Ordinal）',
+        title: 'SHO（Small Hydra Ordinal）', nameFor: 'bms-limit',
         aliases: ['Small Hydra Ordinal'],
         definition: 'SHO 是 [BMS 的极限](#bms-limit)，即允许任意有限行时，所有标准矩阵所表示的序数的上确界。',
         links: [['Googology Wiki 的 SHO 词条', 'https://wiki.googology.top/index.php/SHO']]
     });
 
     // ---------- 4 → 5：山脉记号 ----------
-    A('tbms', 4.025, 'up', 3, 'notation', 'TBMS', {
+    A('tbms', 4.025, 'down', 3, 'notation', 'TBMS', {
         old: [123], pos: 'guess', title: 'TBMS：行高也用记号表示的 BMS', search: '134258a 13425810 134258 TBMS Limit',
         reps: [
             ['普通 Y 中的截点（有条件）', R`$\lim(\mathrm{TBMS})=|Y(1,3,4,2,5,8,10)|$`],
@@ -174,20 +174,20 @@ $$\lim(\mathrm{SRD})\le\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)<|Y(1,4)|.$
             ['弱递归的已证下界', IBLP + 'gap-next/five.md'], ['等号作为前提的用法', IBLP + 'lean/dependencies/Weak/Anchor.lean#L43'], lrpoSource]
     });
     A('lrpo', 4.04, 'up', 2, 'ordinal', 'LRPO / S🎄O', {
-        title: 'LRPO / S🎄O', pos: 'guess',
+        nameFor: 'weak-tr', pos: 'guess',
         aliases: ['LRPO', 'S🎄O', '圣诞树', 'Large Right Projection Ordinal'],
         definition: R`**LRPO**（Large Right Projection Ordinal）在中文 Googology Wiki 中对应[弱 $\Pi^2_0\text{-}\mathrm{TR}_0$ 的证明论序数](#weak-tr)。
 
 **S🎄O**（圣诞树）指 [SRD 的极限](#srd)。两者是否相等仍待证明。`,
         links: [lrpoSource]
     });
-    A('y-1343', 4.055, 'up', 4, 'ordinal', R`$Y(1,3,4,3)$`, {
+    A('y-1343', 4.055, 'down', 4, 'ordinal', R`$Y(1,3,4,3)$`, {
         old: [125],
         facts: [['proved', R`$|Y(1,3,4,2,5,8,10)|<|Y(1,3,4,3)|<|Y(1,4)|$`]],
         body: R`普通 Y 的标准式按数字字典序排列。比较前两个 Y 式时，前三列 $(1,3,4)$ 相同，第四列分别是 2 和 3，足以决定严格次序。第一个式子与 [TBMS 极限](#tbms) 的对应还用到了另外的比较引理。`,
         links: [['普通 Y 的字典序定理', YLEAN], ['七项种子的嵌入', COLB + 'research/srpd-tbms/continuation/README.zh-CN.md']]
     });
-    A('y-14', 4.07, 'up', 3, 'ordinal', R`$Y(1,4)$`, {
+    A('y-14', 4.07, 'down', 3, 'ordinal', R`$Y(1,4)$`, {
         old: [107], search: '普通 1-Y Bare Gap 两块', title: R`普通 Y 的种子 $Y(1,4)$`,
         facts: [
             ['lean', R`$|Y(1,4)|=R(022)<|Y(1,5)|=R(023)<\lim(Y)$。`],
@@ -198,7 +198,7 @@ $$\lim(\mathrm{SRD})\le\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)<|Y(1,4)|.$
 一般地，对 $n\ge2$，有 $|Y(1,n+2)|=R(02[n])$。依次令 $n=2,3,\ldots$ 就得到一串在 [普通 Y 极限](#y-limit) 以下共尾的点。换成[弱 $\omega$-Y](#omega-y)，同样写成 $(1,4)$ 的种子已经达到整个普通 Y 的极限。`,
         links: [['Bare Gap 整数点定理', YPTO + 'OneYTruth/BareGap/Exact.lean#L31'], ['iBLP 整数点对应', IBLP + 'lean/JointNext/Integer.lean'], ['普通 Y 的字典序', YLEAN]]
     });
-    A('y-15', 4.09, 'up', 4, 'ordinal', R`$Y(1,5)$`, {
+    A('y-15', 4.09, 'down', 4, 'ordinal', R`$Y(1,5)$`, {
         search: '普通 1-Y Bare Gap 三块',
         facts: [
             ['lean', R`$|Y(1,5)|=R(023)$。`],
@@ -208,7 +208,7 @@ $$\lim(\mathrm{SRD})\le\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)<|Y(1,4)|.$
         links: [['Bare Gap 整数点定理', YPTO + 'OneYTruth/BareGap/Exact.lean#L31'], ['iBLP 整数点对应', IBLP + 'lean/JointNext/Integer.lean']]
     });
     A('y-limit', 4.12, 'up', 2, 'notation', R`$\PTO(\Pi^2_0\text{-}\mathrm{TR}_0\text{ on }(\mathrm{WO},<_{\mathrm{ot}}))$`, {
-        old: [108], sub: 'Y 序列', search: 'lim(Y) 1-Y Yukito Y极限 RPD 固定时钟 Bare Gap Thin Gap 全体可数序数递归 可数良序编码 simultaneous recursion on well-order codes Π²₀-TR₀',
+        old: [108], sub: 'Y 序列', subSide: 'down', search: 'lim(Y) 1-Y Yukito Y极限 RPD 固定时钟 Bare Gap Thin Gap 全体可数序数递归 可数良序编码 simultaneous recursion on well-order codes Π²₀-TR₀',
         title: '普通 Y 序列与全部可数良序编码上的同时递归',
         reps: [
             ['整个标准域', R`$\displaystyle\lim(Y)=\sup_{m\ge2}|Y(1,m)|=R(02)$`]
@@ -273,7 +273,7 @@ $\lim(Y)<\PTO(\text{Thin Gap}_1)<W=\sup_{k\ge1}\PTO(\text{Thin Gap}_k).$
             ['CWY2 逐项等价及所用的 ω-Y 引理', COLB + 'proofs/paper/cwy2-equivalence.zh-CN.md'],
             ['普通 ε₀MN 中的目标及严格后代证明', COLB + 'research/order-comparisons/proofs/cwy2-e0mn-cover-20260917/CWY2-wY-le-e0MN.zh-CN.md']]
     });
-    A('e0mn', 4.2, 'up', 2, 'notation', R`$\varepsilon_0\mathrm{MN}$`, {
+    A('e0mn', 4.2, 'down', 2, 'notation', R`$\varepsilon_0\mathrm{MN}$`, {
         old: [126], search: 'e0MN mountain notation M13 RPD ARD ARD2 IPD', title: R`普通 $\varepsilon_0$ 山脉记号`,
         facts: [
             ['proved', R`普通版和搬运隐含系数 1 的 strong 版可以双向保序嵌入，$\lim(\mathrm{strong}\text{-}\varepsilon_0\mathrm{MN})=\lim(\varepsilon_0\mathrm{MN})$。`],
@@ -430,7 +430,7 @@ $Z$ 能为每个自然数 $n$ 构造自然数集的第 $n$ 次幂集。把这些
     });
 
     // ---------- 不可计算段 ----------
-    A('bb', 13, 'up', 0, 'func', R`$\BB(n)$`, {
+    A('bb', 13, 'down', 0, 'func', R`$\BB(n)$`, {
         old: [121], title: R`忙碌海狸 $\BB(n)$`,
         body: R`从全空纸带开始，考虑所有恰有 $n$ 个非停机状态、使用两种符号的确定型图灵机。在最终停机的机器中，取停机前运行步数的最大值，就是 $\BB(n)$。每个值都是有限的，整个函数不可计算。`,
         links: [['Champions：各状态数的纪录机器与已知步数', 'https://wiki.bbchallenge.org/wiki/Champions']]
@@ -444,7 +444,7 @@ $Z$ 能为每个自然数 $n$ 构造自然数集的第 $n$ 次幂集。把这些
 现实里的高尔夫比的是在可计算的范围内能走多远。本页收了一个例子：[SRD](#srd) 词条里的 226 字符程序。`,
         links: [['Bignum Bakeoff 档案', 'https://www.djm.cc/dmoews.html'], ['Busy beavers and Kolmogorov complexity', 'https://arxiv.org/abs/1703.05170']]
     });
-    A('rayo', 14, 'up', 0, 'func', R`$\mathrm{Rayo}(n)$`, {
+    A('rayo', 14, 'down', 0, 'func', R`$\mathrm{Rayo}(n)$`, {
         old: [122], title: R`拉约函数 $\mathrm{Rayo}(n)$`,
         body: R`固定一阶集合论的语言和符号计数。考虑使用少于 $n$ 个符号、只有一个自由变量、且在预定解释中恰好定义一个自然数的公式。比这些自然数都大的最小自然数，便是这个约定下的 $\mathrm{Rayo}(n)$。
 

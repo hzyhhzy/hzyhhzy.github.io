@@ -55,7 +55,7 @@
 
 在这个量级上，单位用普朗克时间还是用年，结果几乎没有差别。这是物理学里出现过的最大的数之一，在阶梯上却只走了半格多一点。`
     });
-    A('tetration', 0.72, 'up', 2, 'number', R`$10\up\up10$`, {
+    A('tetration', 0.72, 'down', 2, 'number', R`$10\up\up10$`, {
         old: [13], title: R`$10\up\up10$：十层高的指数塔`,
         reps: [['展开', R`$10^{10^{10^{10^{10^{10^{10^{10^{10^{10}}}}}}}}}$`], ['快速增长层级', R`约为 [快速增长层级](#omega)第 3 层在 10 处的值 $f_3(10)$`]],
         body: R`从这里开始用高德纳上箭头记号。$\up$ 是乘方，$\up\up$ 是把乘方迭代（四级运算），$\up\up\up$ 是把四级运算再迭代，依此类推。
@@ -65,7 +65,7 @@
 $$10^9\up\up n<10\up\up(n+1)<3\up\up(n+2)<2\up\up(n+4)$$`,
         links: [['Arrow notation', FANDOM + 'Arrow_notation']]
     });
-    A('pentation', 0.82, 'up', 3, 'number', R`$3\up\up\up3$`, {
+    A('pentation', 0.82, 'down', 3, 'number', R`$3\up\up\up3$`, {
         old: [14, 15, 16], title: R`$3\up\up\up3$ 与葛立恒数的第一步`,
         reps: [['FGH', R`$\approx f_4(3)$`]],
         body: R`$$3\up\up\up3=3\up\up(3\up\up3)=3\up\up7{,}625{,}597{,}484{,}987$$
@@ -227,7 +227,7 @@ Friedman 论文里的 $F(n)$ 把长度限制放宽为 $|S_i|\le i+1$，两者满
         definition: R`$\varepsilon_0$ 是满足 $\omega^\alpha=\alpha$ 的最小序数，也是所有[有限高度的 $\omega$ 塔](#omega-tower)的上确界。`,
         links: [['ε₀', FANDOM + '%CE%95%E2%82%80'], ['Veblen function', FANDOM + 'Veblen_function']]
     });
-    A('prss', 2, 'up', 2, 'notation', 'PrSS', {
+    A('prss', 2, 'down', 2, 'notation', 'PrSS', {
         old: [62], title: 'PrSS：原始序列系统',
         reps: [['极限', R`$\varepsilon_0$`], ['相当于', '一行的 BMS']],
         body: R`用有限的自然数序列表示 $\varepsilon_0$ 以下的序数，是 BMS 和 Y 序列这一族记号的起点。

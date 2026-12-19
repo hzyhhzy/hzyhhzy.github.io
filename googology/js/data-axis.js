@@ -41,7 +41,20 @@ GOOG.labelType = function (e, sub) {
 };
 
 GOOG.entries = [];
-// tier 控制开始显示的缩放级别。sub 是同一词条在轴另一侧的别名。
+// tier 控制开始显示的缩放级别。sub 默认是上方的序数名，具体记号用 subSide 指定放在下方。
 GOOG.add = function (id, x, side, tier, kind, label, more) {
     GOOG.entries.push(Object.assign({ id, x, side, tier, kind, label }, more));
+};
+
+// 每一项占一个排版位置。nameFor 允许名称和 PTO 各自打开独立词条。
+GOOG.axisLabels = function (entries) {
+    const names = new Map(entries.filter(e => e.nameFor).map(e => [e.nameFor, e]));
+    const labels = [];
+    for (const e of entries) {
+        if (e.nameFor) { continue; }
+        const name = names.get(e.id) || (e.sub && !e.subSide ? e : null);
+        labels.push({ e, side: e.side, sub: false, name });
+        if (e.subSide) { labels.push({ e, side: e.subSide, sub: true, name: null }); }
+    }
+    return labels;
 };

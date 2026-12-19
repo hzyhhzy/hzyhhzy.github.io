@@ -27,7 +27,6 @@
     const view = { k: 100, ox: 0, W: 0, H: 0, mainY: 200, sel: null, open: false };
 
     // ---------- 数据准备 ----------
-    const items = [];
     entries.forEach(e => {
         e.plain = M.plain(e.label);
         const names = [e.id, e.plain, M.plain(e.sub), ...(e.aliases || [])];
@@ -36,28 +35,44 @@
         e.key = searchKey([...names, M.plain(e.title), e.search || '',
             ...(e.reps || []).map(r => M.plain(r[1]))].join(' '));
         (e.old || []).forEach(n => legacy.set('item-' + String(n).padStart(3, '0'), e.id));
-        addItem(e, false);
-        if (e.sub) { addItem(e, true); }
     });
 
-    function addItem(e, sub) {
+    function labelPart(e, text, sub, tag) {
         const cls = 'lb off t' + e.tier + ' type-' + G.labelType(e, sub) +
             (sub ? ' sub' : '') + (e.emphasis ? ' emphasis' : '');
-        const el = node('button', cls, M.inline(sub ? e.sub : e.label));
-        el.type = 'button';
+        const el = node(tag, cls, M.inline(text));
+        if (tag === 'button') { el.type = 'button'; }
         if (e.pos === 'guess') {
             el.classList.add('estimate');
             el.title = '位置示意，查看词条中的比较依据';
         }
         el.dataset.id = e.id;
+        return el;
+    }
+
+    const items = G.axisLabels(entries);
+    for (const it of items) {
+        const { e, sub, name } = it, shared = name === e;
+        const tag = shared ? 'span' : 'button';
+        const main = labelPart(e, sub ? e.sub : e.label, sub, tag);
+        let el = main;
+        if (name) {
+            // 同一词条只有一个键盘焦点。独立词条保留两个按钮，共用一个外框和引线。
+            el = node(shared ? 'button' : 'div', 'pair');
+            if (shared) { el.type = 'button'; el.dataset.id = e.id; }
+            const right = labelPart(name, shared ? e.sub : name.label, true, tag);
+            el.append(main, right);
+            name.item = it;
+        }
         labelsEl.appendChild(el);
-        const side = sub ? (e.side === 'up' ? 'down' : 'up') : e.side;
-        const it = { e, sub, el, side, tier: e.tier, w: 0, row: 0, left: 0, top: 0, hidden: true };
-        items.push(it);
-        if (!sub) { e.item = it; } else { e.subItem = it; }
+        Object.assign(it, { el, parts: name ? [...el.children] : [main], tier: e.tier, row: 0, hidden: true });
+        if (sub) { e.subItem = it; } else { e.item = it; }
     }
     // 同一档里，prio 高的先占位置。
     items.sort((a, b) => a.tier - b.tier || (b.e.prio || 0) - (a.e.prio || 0) || (a.sub - b.sub) || a.e.x - b.e.x);
+    // 全轴压到窄屏时，优先给隔格的主刻度留位。
+    const compactItems = items.slice().sort((a, b) => a.tier - b.tier ||
+        (a.tier === 0 ? a.e.x % 2 - b.e.x % 2 : 0));
 
     function measureLabels() {
         items.forEach(it => { it.w = it.el.offsetWidth; });
@@ -98,28 +113,34 @@
         const bottom = height - (sheet ? 6 : 64);
         view.mainY = Math.round((bottom + 4) / 2);
         const rows = { up: [], down: [] };
-        // 窄屏打开详情后行数有限，先给选中项和同刻度另一侧的标签留位。
+        const maxRows = view.k < 100 ? 3 : view.k < TIER_K[2] ? 4 : Infinity;
+        const placed = [];
+        // 窄屏优先保留选中标签和同刻度的对照项，包括双色标签的任一半。
         const selected = byId.get(view.sel);
+        const base = view.k < 60 ? compactItems : items;
         const order = selected ? [
-            ...items.filter(it => it.e === selected),
-            ...items.filter(it => it.e !== selected && it.e.x === selected.x && it.side !== selected.side),
-            ...items.filter(it => it.e.x !== selected.x || (it.e !== selected && it.side === selected.side))
-        ] : items;
+            selected.item,
+            ...base.filter(it => it !== selected.item && it.e.x === selected.x),
+            ...base.filter(it => it.e.x !== selected.x)
+        ] : base;
         for (const it of order) {
             it.row = 0;
             const showTheory = it.tier === 2 && !it.e.focus && it.e.label.includes('\\PTO') && view.k >= 100 && bottom > 440;
-            if (!showTheory && it.e.id !== view.sel && view.k < TIER_K[it.tier]) { continue; }
+            if (!showTheory && it !== selected?.item && it.e !== selected && view.k < TIER_K[it.tier]) { continue; }
             const px = X(it.e.x);
             if (px < 0 || px > width) { continue; }
+            // 同刻度可以上下对照。异侧的引线互不遮挡，可以排得更近。
+            if (it.tier && placed.some(p => p.x !== px && Math.abs(px - p.x) < (p.side === it.side ? 14 : 8))) { continue; }
             const left = clamp(px - it.w / 2, GAP, width - it.w - GAP);
             const right = left + it.w;
-            for (let row = 0; ; row++) {
+            for (let row = 0; row < maxRows; row++) {
                 const gap = ROW0 + row * ROW;
                 const top = view.mainY + (it.side === 'up' ? -gap - LH : gap);
                 if (top < 4 || top + LH > bottom) { break; }
                 const occupied = rows[it.side][row] || (rows[it.side][row] = []);
                 if (occupied.some(b => left < b.right + GAP && right > b.left - GAP)) { continue; }
                 occupied.push({ left, right });
+                placed.push({ x: px, side: it.side });
                 it.row = row + 1; it.left = left; it.top = top;
                 break;
             }
@@ -129,12 +150,15 @@
     function placeLabels() {
         items.forEach(it => {
             if (!it.row) {
-                if (!it.hidden) { it.el.classList.add('off'); it.hidden = true; }
+                if (!it.hidden) { it.parts.forEach(p => p.classList.add('off')); it.hidden = true; }
                 return;
             }
             it.el.style.transform = 'translate(' + Math.round(it.left) + 'px,' + Math.round(it.top) + 'px)';
-            if (it.hidden) { it.el.classList.remove('off'); it.hidden = false; }
-            it.el.classList.toggle('sel', it.e.id === view.sel);
+            for (const p of it.parts) {
+                if (it.hidden) { p.classList.remove('off'); }
+                p.classList.toggle('sel', p.dataset.id === view.sel);
+            }
+            it.hidden = false;
         });
     }
 
@@ -174,7 +198,8 @@
         entries.forEach(e => {
             const px = X(e.x);
             if (px < -40 || px > W + 40) { return; }
-            const y = y0, sel = e.id === view.sel;
+            if (e.nameFor) { return; }
+            const y = y0, sel = e.id === view.sel || e.item.name?.id === view.sel;
             [e.item, e.subItem].forEach(it => {
                 if (!it || !it.row) { return; }
                 const up = it.side === 'up', lx = clamp(px, it.left + 10, it.left + it.w - 10);
@@ -193,7 +218,7 @@
             if (e.item.row || (e.subItem && e.subItem.row) || e.tier === 0) {
                 pins.push({ priority: sel ? -1 : e.tier, html: '<circle class="mk hit t' + e.tier + ' type-' + G.labelType(e) + (e.pos === 'guess' ? ' guess' : '') + (sel ? ' sel' : '') + '" data-id="' + e.id +
                     '" r="' + (e.tier === 0 ? 8.5 : (e.tier === 1 ? 5.5 : 4.5)) + '" cx="' + f1(px) + '" cy="' + f1(y) + '">' + title + '</circle>' });
-            } else if (TIER_K[e.tier] <= view.k * 3) {
+            } else if (view.k >= 100 && TIER_K[e.tier] <= view.k * 3) {
                 // 只提示再放大一两步就会出现的词条，更深的层级先不画。
                 marks.push('<rect class="hit" data-id="' + e.id + '" x="' + f1(px - 3.5) + '" y="' + f1(y - 10) + '" width="7" height="20">' + title + '</rect>' +
                     '<line class="tick" x1="' + f1(px) + '" x2="' + f1(px) + '" y1="' + f1(y - 5) + '" y2="' + f1(y + 5) + '"/>');

@@ -263,7 +263,7 @@ $$j:L(V_{\lambda+1})\to L(V_{\lambda+1}),$$
 Aguilera、Bagaria、Goldberg 和 Lücke 证明，在 ZFC 上，$I_0$ 与存在一个 [ultraexacting 基数](#ultraexacting) 等一致。继续加强可以要求有[真类多个这样的秩嵌入](#i0-class)。`, {
         old: [119], aliases: ['I0'], links: [['Large cardinals beyond HOD，定理 A、B', HOD]]
     });
-    A('ultraexacting', 11, 'down', 2, 'theory', 'Ultraexacting', {
+    A('ultraexacting', 11, 'up', 2, 'theory', 'Ultraexacting', {
         title: 'Ultraexacting 基数与 I₀', search: 'UE 超精确基数', pos: 'guess',
         body: R`可以用一个加强的 [$I_1$](#zfc-i1) 性质来刻画 $\lambda$。对每个可用序数参数定义的 $A\subseteq V_{\lambda+1}$，都存在非平凡的初等自嵌入
 
@@ -290,7 +290,7 @@ Aguilera、Bagaria 和 Lücke 的定理 D 表明，这两个假设合在一起�
 
     // ---------- 无选择公理的背景 ----------
     A('reinhardt', 11.75, 'up', 2, 'theory', R`$\PTO(\mathrm{NBG}-\mathrm{AC}+\mathrm{Reinhardt})$`, {
-        title: 'Reinhardt 基数', sub: 'Reinhardt', pos: 'guess', aliases: ['T_R', 'PTO(T_R)'], search: 'NBG 无选择公理',
+        title: 'Reinhardt 基数', pos: 'guess', aliases: ['Reinhardt', 'T_R', 'PTO(T_R)'], search: 'NBG 无选择公理',
         body: R`改用不含选择公理的类理论 $\mathrm{NBG}-\mathrm{AC}$，再要求存在非平凡初等嵌入 $j:V\to V$。它的临界点称为 Reinhardt 基数。这里的自嵌入作用于整个集合宇宙。
 
 Kunen 的不一致性定理排除了带选择公理的这种情形。去掉选择公理后的问题仍需分别研究。McCallum 在 2026 年提出的 ZF 不一致性证明已撤回，作者指出了关于 Skolem 函数连续性的缺口。
