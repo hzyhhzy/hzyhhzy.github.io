@@ -7,19 +7,19 @@ GOOG.guide = {
 
 顶栏的两个箭头可以切换方向。横排从左向右读，上方是理论和名称，下方是具体记号、大数和函数。竖排从上向下读，左侧是理论和名称，右侧是具体记号、大数和函数。
 
-$\PTO(T)$ 是理论 $T$ 能证明为良序的可计算线性序的序型上确界。双色标签中，蓝色部分表示证明论序数，青绿色部分表示序数名。例如在 $\PTO(Z_2)$ 这一格，点蓝色部分查看 BMS 极限与二阶算术的关系，点青绿色部分查看 [SHO](#sho) 的定义。
+$\PTO(T)$ 是理论 $T$ 能证明为良序的可计算线性序的序型上确界。双色标签的蓝色上行写证明论序数，青绿色下行写序数名。点击任一行都打开同一个词条。例如 [$\PTO(Z_2)$ 与 SHO](#bms-limit) 的词条介绍了 SHO 的定义，以及 BMS 极限与二阶算术的关系。
 
 | 理论的证明论序数 | 对应的地标 |
 | $\PTO(\mathrm{PA})$ | [$\varepsilon_0$](#epsilon0) |
 | $\PTO(\Pi^1_1\CA)$ | [BO](#bo)，两行 BMS 极限 |
 | $\PTO(\Pi^1_2\CA)$ | [TSSO](#tsso)，三行 BMS 极限 |
-| $\PTO(Z_2)$ | [SHO](#sho)，[BMS 极限](#bms-limit) |
+| $\PTO(Z_2)$ | [SHO（BMS 极限）](#bms-limit) |
 | $\PTO(\mathrm{KP}_\omega+\exists\omega_1)$ | [KP 加不可数序数的存在性](#kp-omega1) |
 | $\PTO(Z_3)$ | [iBLP (030)](#iblp) |
 
 从 [$Z_2$](#bms-limit) 到 [$Z_3$](#z3) 有两格，中点是 [$\mathrm{KP}_\omega+\exists\omega_1$](#kp-omega1)。第一格里有 [SRD](#srd) 和 [Y 序列](#y-limit)，第二格里有 [BTBMS](#btbms) 和 [BLBMS](#blbms)。
 
-带有「位置示意」的标签只给出大致位置。例如 [LRPO / S🎄O](#lrpo) 和 [SRD](#srd) 与[弱递归理论](#weak-tr)共用刻度，三者的等号仍待证明。
+空心圆表示位置示意。例如 [LRPO / S🎄O](#weak-tr) 与 [SRD](#srd) 共用刻度，SRD 极限是否等于弱递归理论的证明论序数仍待证明。
 
 ## 从有限阶算术走到大基数
 

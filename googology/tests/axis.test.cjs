@@ -53,7 +53,7 @@ test('PTO is primary and iBLP is a regular notation entry', () => {
     assert.equal(byId.get('iblp').x, byId.get('z3').x);
     assert.equal(byId.get('iblp').label, 'iBLP (030)');
     assert.equal(byId.get('tsso').sub, 'TSSO');
-    assert.equal(byId.get('bms-limit').sub, 'BMS 极限');
+    assert.equal(byId.get('bms-limit').notationLabel, 'BMS 极限');
     for (const id of ['pi21-ca0', 'pi22-ca0']) {
         assert.equal(byId.get(id).sub, undefined);
     }
@@ -96,18 +96,16 @@ test('common notation labels stand out and share a position with their PTO', () 
 test('upper labels pair PTO with names and keep concrete constructions below', () => {
     const { axisLabels, labelType } = scope.GOOG;
     const labels = axisLabels(entries);
-    const pairs = labels.filter(it => it.name);
+    const pairs = labels.filter(it => !it.notation && it.e.sub);
     assert.deepEqual(Array.from(pairs, it => it.e.id).sort(),
         ['bho', 'bms-limit', 'bo', 'epsilon0', 'gamma0', 'sso', 'tsso', 'weak-tr']);
-    for (const { e, name, side } of pairs) {
+    for (const { e, side } of pairs) {
         assert.equal(side, 'up');
-        assert.equal(e.x, name.x);
         assert.equal(labelType(e), 'pto');
-        assert.equal(labelType(name, true), 'ordinal');
-        if (e !== name) { assert.equal(name.nameFor, e.id); }
+        assert.equal(labelType(e, true), 'ordinal');
     }
     for (const e of entries) {
-        const main = labels.filter(it => !it.sub && (it.e === e || it.name === e));
+        const main = labels.filter(it => !it.notation && it.e === e);
         assert.equal(main.length, 1, e.id);
         assert.equal(main[0].side, e.side);
         if (e.label.includes('\\PTO') || e.kind === 'theory' || e.definition) {
@@ -115,11 +113,9 @@ test('upper labels pair PTO with names and keep concrete constructions below', (
         } else if (['func', 'notation', 'topic'].includes(e.kind) || e.label.startsWith('$Y(')) {
             assert.equal(e.side, 'down', e.id);
         }
-        if (e.sub) {
-            const subs = labels.filter(it => it.sub && it.e === e);
-            const expected = ['bms-limit', 'y-limit'].includes(e.id) ? ['down'] : [];
-            assert.deepEqual(Array.from(subs, it => it.side), expected, e.id);
-        }
+        const subs = labels.filter(it => it.notation && it.e === e);
+        const expected = ['bms-limit', 'y-limit'].includes(e.id) ? ['down'] : [];
+        assert.deepEqual(Array.from(subs, it => it.side), expected, e.id);
     }
 });
 
@@ -151,7 +147,7 @@ test('KP to Z3 reveals both comprehension levels only when they have separate ro
 
 test('named landmarks give definitions and leave programs to their notation entries', () => {
     for (const id of ['googol', 'googolplex', 'epsilon0', 'zeta0', 'gamma0', 'svo', 'lvo', 'bho',
-        'bo', 'tfb', 'ebo', 'sso', 'lro', 'tsso', 'sho', 'lrpo']) {
+        'bo', 'tfb', 'ebo', 'sso', 'lro', 'tsso']) {
         const e = byId.get(id);
         assert.ok(e.definition, id);
         assert.ok(!e.body && !e.code && !e.facts, id);
@@ -159,22 +155,21 @@ test('named landmarks give definitions and leave programs to their notation entr
     assert.ok(byId.get('prss').code.includes('prss-hh'));
 });
 
-test('SHO and LRPO / S🎄O have their own entries above their respective marks', () => {
-    for (const [id, anchor] of [['sho', 'bms-limit'], ['lrpo', 'weak-tr']]) {
-        const e = byId.get(id);
-        assert.equal(e.kind, 'ordinal');
-        assert.equal(e.side, 'up');
-        assert.equal(e.x, byId.get(anchor).x);
-        assert.ok(byId.get(anchor).body.includes('](#' + id + ')'));
-        assert.ok(e.definition.includes('](#' + anchor + ')'));
-        assert.ok(!e.reps);
-    }
-    assert.equal(byId.get('sho').label, 'SHO');
-    assert.equal(byId.get('lrpo').label, 'LRPO / S🎄O');
-    assert.equal(byId.get('lrpo').pos, 'guess');
-    for (const alias of ['SHO', 'LRPO', 'S🎄O', '圣诞树']) {
-        const owners = entries.filter(e => e.label === alias || e.aliases?.includes(alias));
-        assert.deepEqual(Array.from(owners, e => e.id), [alias === 'SHO' ? 'sho' : 'lrpo']);
+test('each two-colour label has one article with its definitions and aliases', () => {
+    assert.ok(!byId.has('sho') && !byId.has('lrpo'));
+    const bms = byId.get('bms-limit'), weak = byId.get('weak-tr');
+    assert.equal(bms.sub, 'SHO');
+    assert.match(bms.definition, /Small Hydra Ordinal/);
+    assert.equal(weak.sub, 'LRPO / S🎄O');
+    assert.equal(weak.subGuess, true);
+    assert.match(weak.definition, /LRPO.*S🎄O.*待证明/);
+    for (const [e, names] of [[bms, ['SHO', 'Small Hydra Ordinal', 'BMS 极限']],
+        [weak, ['LRPO', 'S🎄O', '圣诞树', 'Large Right Projection Ordinal']]]) {
+        for (const name of names) {
+            const owners = entries.filter(t => [t.label, t.sub, t.notationLabel, ...(t.aliases || [])].includes(name));
+            assert.deepEqual(Array.from(owners, t => t.id), [e.id], name);
+        }
+        assert.ok(e.body && e.facts && e.links.some(([, url]) => url.includes('wiki.googology.top')));
     }
 });
 
@@ -200,7 +195,7 @@ test('SRD shares its comparison table and mark with weak recursion', () => {
 test('PTO labels name the theories without paper-specific shorthand', () => {
     const label = id => markup.plain(byId.get(id).label);
     assert.equal(label('y-limit'), 'PTO(Pi^2_0-TR_0 on (WO,<_ot))');
-    assert.equal(byId.get('y-limit').sub, 'Y 序列');
+    assert.equal(byId.get('y-limit').notationLabel, 'Y 序列');
     assert.match(label('z-rank-union'), /bigcup.*Z\+V/);
     assert.match(label('z-rank-uniform'), /Z\+forall.*exists V/);
     for (let n = 1; n <= 4; n++) {
@@ -277,7 +272,7 @@ test('high theory landmarks, aligned applications and ordered finite endpoints',
 
 test('every label, table, fact, program and guide link renders', () => {
     for (const e of [...entries, { id: 'guide', ...guide }]) {
-        const parts = [e.label, e.title, e.sub, ...(e.reps || []).map(r => r[1])];
+        const parts = [e.label, e.title, e.sub, e.notationLabel, ...(e.reps || []).map(r => r[1])];
         for (const [status, line] of e.facts || []) {
             assert.ok(axis.status[status], e.id);
             parts.push(line);

@@ -14,8 +14,10 @@
 
     // ---------- BMS 极限 ----------
     A('bms-limit', 4, 'up', 0, 'ordinal', R`$\PTO(Z_2)$`, {
-        old: [103, 105, 130], sub: 'BMS 极限', subSide: 'down', aliases: ['BMS', 'BM4'], search: 'lim(BMS) Z₂',
-        title: R`$\PTO(Z_2)$ 与 BMS 极限`,
+        old: [103, 105, 130], sub: 'SHO', notationLabel: 'BMS 极限',
+        aliases: ['BMS', 'BM4', 'Small Hydra Ordinal'], search: 'lim(BMS) Z₂',
+        title: R`$\PTO(Z_2)$、SHO 与 BMS 极限`,
+        definition: 'SHO（Small Hydra Ordinal）是 Bashicu 矩阵系统（BMS）的极限，即允许任意有限行时，所有标准矩阵所表示的序数的上确界。',
         reps: [
             ['普通 Y 与 iBLP', R`$|Y(1,3)|=R(01)=\lim(\mathrm{BMS})$`],
             ['证明论序数', R`$\lim(\mathrm{BMS})=\PTO(Z_2)$`]
@@ -23,7 +25,7 @@
         facts: [
             ['lean', R`Adam P. Goucher 在 Rachel Hunter 的 BMS 良序证明基础上形式化了 BMS 极限等于完全二阶算术 $Z_2$ 的证明论序数。`]
         ],
-        body: R`Bashicu 矩阵系统（BMS）用自然数矩阵表示序数。展开时按各行的父关系找出需要复制的列，复制后再按规则抬高。所有有限高度合起来的极限，在普通 Y 中恰好是严格小于 $(1,3)$ 的标准式的序型。社区里也称这个极限为 [SHO](#sho)。
+        body: R`BMS 用自然数矩阵表示序数。展开时按各行的父关系找出需要复制的列，复制后再按规则抬高。在普通 Y 中，严格小于 $(1,3)$ 的标准式的序型恰好是 SHO。
 
 Goucher 的等号分两个方向。给定 $Z_2$ 中一个递归线序的良序证明，可将该线序嵌入一个有限高度的 BMS 种子以下。反方向上，每个固定高度的种子初段都有 $Z_2$ 可证良序的递归表示。这些种子在 BMS 中共尾。
 
@@ -40,14 +42,8 @@ Goucher 的等号分两个方向。给定 $Z_2$ 中一个递归线序的良序�
 表中幂表示重复次数。每个截点的行数都比相应的行数上限多一。把所有有限行合起来，就到达 $Z_2$。在原版 [iBLP](#iblp) 中，依次操作 $[0][1]$ 后的图也截出同一序型。`,
         links: [['Goucher 的等号定理', 'https://github.com/apgoucher/z2_eq_bm4/blob/master/Z2BM4/Equality.lean'],
             ['有限行及截点等号', PTO + '/blob/main/bms-bounds/Forest.lean'], ['本原递归版本', PTO + '/blob/main/bms-bounds/Primitive.lean'],
-            ['iBLP 01 初段', IBLP + 'lean/JointNext/First.lean'], ['BMS 良序形式化', 'https://github.com/EgoFakeFantasy/BMS-Well-Ordering-Lean'], ['在 NER 里展开', NER]]
-    });
-
-    A('sho', 4, 'up', 1, 'ordinal', 'SHO', {
-        title: 'SHO（Small Hydra Ordinal）', nameFor: 'bms-limit',
-        aliases: ['Small Hydra Ordinal'],
-        definition: 'SHO 是 [BMS 的极限](#bms-limit)，即允许任意有限行时，所有标准矩阵所表示的序数的上确界。',
-        links: [['Googology Wiki 的 SHO 词条', 'https://wiki.googology.top/index.php/SHO']]
+            ['iBLP 01 初段', IBLP + 'lean/JointNext/First.lean'], ['BMS 良序形式化', 'https://github.com/EgoFakeFantasy/BMS-Well-Ordering-Lean'],
+            ['Googology Wiki 的 SHO 词条', 'https://wiki.googology.top/index.php/SHO'], ['在 NER 里展开', NER]]
     });
 
     // ---------- 4 → 5：山脉记号 ----------
@@ -101,7 +97,7 @@ $S_{\mathcal T}(100n+100)<F_{\mathcal T}(n)\qquad(n\ge6).$
             ['proved', R`$\lim(\mathrm{TBMS})<\lim(\mathrm{SRD})\le\left|()(1^{(2,1)})(2)\right|_{\mathrm{BTBMS}}$。`],
             ['cond', R`沿用比较档案列明的历史引理，$|Y(1,3,4,2,5,8,10,4,9,14,16,6,9)|\le\lim(\mathrm{SRD})$。`]
         ],
-        body: R`每一列只记一个非增的父地址列表。展开时反射复制、搬运父地址并补层。展开图像一棵越长越高的圣诞树，所以也叫 [S🎄O](#lrpo)。LRPO 是中文 Googology Wiki 给上表两个候选式所用的序数名。
+        body: R`每一列只记一个非增的父地址列表。展开时反射复制、搬运父地址并补层。展开图像一棵越长越高的圣诞树，所以也叫 S🎄O。[LRPO](#weak-tr) 是中文 Googology Wiki 给上表两个候选式所用的序数名。
 
 在 [BTBMS](#btbms) 中，目前最紧的已证上界写作 **()(1^(2,1))(2)**。末尾的 (2) 单独成列。每个 SRD 种子及其所有后续展开，都能在这个端点的某个严格后代中模拟。对所有种子取上确界，便得到上面的非严格上界。若要证明等号，还须反向控制该端点的每个基本列项及其全部后代。旧候选 $()(1^{(2,1)},1)$ 更大，从它依次取 $[2][0]$ 就到达新端点。
 
@@ -144,7 +140,10 @@ $D(n)<F_S(n)<D(n+3)\qquad(n\ge2).$
     });
     A('weak-tr', 4.2, 'up', 2, 'theory', R`$\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)$`, {
         title: R`弱 $\Pi^2_0\text{-}\mathrm{TR}_0$ 与可数良序上的递归`,
-        prio: 1, aliases: ['weak Π²₀-TR₀', '弱递归'], search: '两块开放 截断 SRD transfinite recursion',
+        prio: 1, sub: 'LRPO / S🎄O', subGuess: true,
+        aliases: ['weak Π²₀-TR₀', '弱递归', 'LRPO', 'S🎄O', '圣诞树', 'Large Right Projection Ordinal'],
+        search: '两块开放 截断 SRD transfinite recursion',
+        definition: R`中文 Googology Wiki 用 **LRPO** 指这个理论的证明论序数。**S🎄O**（圣诞树）指 [SRD 的极限](#srd)。两者是否相等仍待证明。`,
         reps: srdComparisons,
         facts: [
             ['lean', R`这个理论的证明论序数严格高于 [TBMS 极限](#tbms)，严格低于 [$Y(1,4)$ 的秩](#y-14)。`],
@@ -166,20 +165,12 @@ $$\lim(\mathrm{SRD})\le\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)<|Y(1,4)|.$
 
 左侧是待复核的纸面论证，右侧是已形式化的严格上界。图上把 SRD 和这个理论放在同一刻度，方便比较。
 
-中文 Googology Wiki 在 [LRPO](#lrpo) 条目中列出了十二项 Y 式、BTBMS 三列式和弱递归理论。zball 的形式化在用到十二项式与弱递归的等号时，将它列为假设。`,
+中文 Googology Wiki 的 LRPO 条目列出了十二项 Y 式、BTBMS 三列式和弱递归理论。zball 的形式化在用到十二项式与弱递归的等号时，将它列为假设。`,
         links: [['可数良序递归的定义与开放截断', IBLP + 'gap-next/weak.md'],
             ['TBMS 的严格下界比较', IBLP + 'lean/GapNext/DynamicClosure.lean'],
             ['两种递归的严格界，scale', IBLP + 'lean/JointNext/Clocks.lean'], ['普通 Y 的整数点', IBLP + 'lean/JointNext/Integer.lean'],
             ['Bare Gap 的局部和整体截断', YPTO + 'OneYTruth/BareGap/Exact.lean#L31'],
             ['弱递归的已证下界', IBLP + 'gap-next/five.md'], ['等号作为前提的用法', IBLP + 'lean/dependencies/Weak/Anchor.lean#L43'], lrpoSource]
-    });
-    A('lrpo', 4.2, 'up', 2, 'ordinal', 'LRPO / S🎄O', {
-        nameFor: 'weak-tr', pos: 'guess',
-        aliases: ['LRPO', 'S🎄O', '圣诞树', 'Large Right Projection Ordinal'],
-        definition: R`**LRPO**（Large Right Projection Ordinal）在中文 Googology Wiki 中对应[弱 $\Pi^2_0\text{-}\mathrm{TR}_0$ 的证明论序数](#weak-tr)。
-
-**S🎄O**（圣诞树）指 [SRD 的极限](#srd)。两者是否相等仍待证明。`,
-        links: [lrpoSource]
     });
     A('y-1343', 4.26, 'down', 4, 'ordinal', R`$Y(1,3,4,3)$`, {
         old: [125],
@@ -208,7 +199,7 @@ $$\lim(\mathrm{SRD})\le\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)<|Y(1,4)|.$
         links: [['Bare Gap 整数点定理', YPTO + 'OneYTruth/BareGap/Exact.lean#L31'], ['iBLP 整数点对应', IBLP + 'lean/JointNext/Integer.lean']]
     });
     A('y-limit', 4.52, 'up', 2, 'notation', R`$\PTO(\Pi^2_0\text{-}\mathrm{TR}_0\text{ on }(\mathrm{WO},<_{\mathrm{ot}}))$`, {
-        old: [108], sub: 'Y 序列', subSide: 'down', search: 'lim(Y) 1-Y Yukito Y极限 RPD 固定时钟 Bare Gap Thin Gap 全体可数序数递归 可数良序编码 simultaneous recursion on well-order codes Π²₀-TR₀',
+        old: [108], notationLabel: 'Y 序列', search: 'lim(Y) 1-Y Yukito Y极限 RPD 固定时钟 Bare Gap Thin Gap 全体可数序数递归 可数良序编码 simultaneous recursion on well-order codes Π²₀-TR₀',
         title: '普通 Y 序列与全部可数良序编码上的同时递归',
         reps: [
             ['整个标准域', R`$\displaystyle\lim(Y)=\sup_{m\ge2}|Y(1,m)|=R(02)$`]

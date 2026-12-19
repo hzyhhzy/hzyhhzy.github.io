@@ -5,7 +5,7 @@
     const G = window.GOOG, AX = G.axis, M = G.markup;
     const entries = G.entries.slice().sort((a, b) => a.x - b.x);
     const byId = new Map(entries.map(e => [e.id, e]));
-    const legacy = new Map([['srpd', 'srd']]);
+    const legacy = new Map([['srpd', 'srd'], ['sho', 'bms-limit'], ['lrpo', 'weak-tr']]);
 
     const $ = (sel, root) => (root || document).querySelector(sel);
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -20,7 +20,7 @@
     const drawer = $('#drawer'), dBody = $('#d-body'), minimap = $('#minimap');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const ROW = 38, ROW0 = 14, LH = 30, GAP = 8, K_MAX = 24000;
+    const ROW0 = 14, GAP = 8, K_MAX = 24000;
     const TIER_K = AX.tierZoom;
     const modeKey = 'googology-axis-mode';
     const narrow = () => window.innerWidth <= 760;
@@ -32,7 +32,7 @@
     // ---------- 数据准备 ----------
     entries.forEach(e => {
         e.plain = M.plain(e.label);
-        const names = [e.id, e.plain, M.plain(e.sub), ...(e.aliases || [])];
+        const names = [e.id, e.plain, M.plain(e.sub), M.plain(e.notationLabel), ...(e.aliases || [])];
         e.names = names.filter(Boolean);
         e.keys = e.names.map(searchKey);
         e.key = searchKey([...names, M.plain(e.title), e.search || '',
@@ -40,54 +40,38 @@
         (e.old || []).forEach(n => legacy.set('item-' + String(n).padStart(3, '0'), e.id));
     });
 
-    function labelPart(e, text, sub, tag) {
-        const cls = 'lb off t' + e.tier + ' type-' + G.labelType(e, sub) +
-            (sub ? ' sub' : '') + (e.emphasis ? ' emphasis' : '');
-        const el = node(tag, cls, M.inline(text));
-        if (tag === 'button') { el.type = 'button'; }
+    const items = G.axisLabels(entries);
+    for (const it of items) {
+        const { e, notation } = it;
+        const cls = 'lb off t' + e.tier + ' type-' + G.labelType(e, notation) +
+            (notation ? ' sub' : '') + (e.emphasis ? ' emphasis' : '');
+        const el = node('button', cls);
+        el.type = 'button';
+        if (e.sub && !notation) {
+            el.classList.add('pair');
+            el.append(node('span', 'theory', M.inline(e.label)),
+                node('span', 'type-ordinal' + (e.subGuess ? ' estimate' : ''), M.inline(e.sub)));
+            if (e.subGuess) { el.title = '名称的位置示意，等号仍待证明'; }
+        } else {
+            el.innerHTML = M.inline(notation ? e.notationLabel : e.label);
+        }
         if (e.pos === 'guess') {
             el.classList.add('estimate');
             el.title = '位置示意，查看词条中的比较依据';
         }
         el.dataset.id = e.id;
         el.dataset.at = e.x;
-        return el;
-    }
-
-    const items = G.axisLabels(entries);
-    for (const it of items) {
-        const { e, sub, name } = it, shared = name === e;
-        const tag = shared ? 'span' : 'button';
-        const main = labelPart(e, sub ? e.sub : e.label, sub, tag);
-        let el = main;
-        if (name) {
-            // 同一词条只有一个键盘焦点。独立词条保留两个按钮，共用一个外框和引线。
-            el = node(shared ? 'button' : 'div', 'pair');
-            if (shared) { el.type = 'button'; el.dataset.id = e.id; }
-            const right = labelPart(name, shared ? e.sub : name.label, true, tag);
-            el.append(main, right);
-            name.item = it;
-        }
         labelsEl.appendChild(el);
-        Object.assign(it, { el, parts: name ? [...el.children] : [main], tier: e.tier, row: 0, hidden: true });
-        if (sub) { e.subItem = it; } else { e.item = it; }
+        Object.assign(it, { el, tier: e.tier, row: 0, hidden: true });
+        if (notation) { e.subItem = it; } else { e.item = it; }
     }
     // 同一档里，prio 高的先占位置。
-    items.sort((a, b) => a.tier - b.tier || (b.e.prio || 0) - (a.e.prio || 0) || (a.sub - b.sub) || a.e.x - b.e.x);
+    items.sort((a, b) => a.tier - b.tier || (b.e.prio || 0) - (a.e.prio || 0) || (a.notation - b.notation) || a.e.x - b.e.x);
     // 全轴压到窄屏时，优先给隔格的主刻度留位。
     const compactItems = items.slice().sort((a, b) => a.tier - b.tier ||
         (a.tier === 0 ? a.e.x % 2 - b.e.x % 2 : 0));
 
     function measureLabels() {
-        for (const it of items) {
-            if (it.name) { it.el.classList.remove('stacked'); }
-        }
-        for (const it of items) { it.natural = it.el.offsetWidth; }
-        if (view.vertical) {
-            for (const it of items) {
-                if (it.name && it.natural > view.mainY - ROW0 - GAP) { it.el.classList.add('stacked'); }
-            }
-        }
         for (const it of items) {
             it.w = it.el.offsetWidth;
             it.h = it.el.offsetHeight;
@@ -140,13 +124,14 @@
         const scale = Math.min(1, (space - ROW0) / it.w);
         const depth = it.w * scale, span = it.h * scale;
         it.span = span;
-        if (!G.placeInColumn(column, it, px, view.length, view.dense ? 2 : 6)) { return; }
+        if (!G.placeInColumn(column, it, px, view.length, view.dense ? 2 : 4)) { return; }
         it.top = leftSide ? view.mainY - ROW0 - depth : view.mainY + ROW0;
         it.depth = depth; it.scale = scale; it.row = 1;
     }
 
     function layout() {
-        const dense = view.vertical && view.k < 35;
+        // 两行标签通常高 46px。竖排总览与打开底部抽屉后的短横排用紧凑样式。
+        const dense = view.vertical ? view.k < 50 : view.height < 126;
         if (view.dense !== dense) {
             view.dense = dense;
             stage.classList.toggle('dense', dense);
@@ -157,9 +142,9 @@
         const zoom = view.k * density();
         const maxRows = zoom < TIER_K[2] ? 3 : zoom < TIER_K[3] ? 4 : Infinity;
         const placed = [];
-        // 窄屏优先保留选中标签和同刻度的对照项，包括双色标签的任一半。
+        // 窄屏优先保留选中标签和同刻度的对照项。
         const selected = byId.get(view.sel);
-        const base = zoom < 60 ? compactItems : items;
+        const base = (view.vertical ? view.k < 38 : zoom < 60) ? compactItems : items;
         const order = selected ? [
             selected.item,
             ...base.filter(it => it !== selected.item && it.e.x === selected.x),
@@ -180,33 +165,32 @@
             }
             const left = clamp(px - it.w / 2, GAP, width - it.w - GAP);
             const right = left + it.w;
-            for (let row = 0; row < maxRows; row++) {
-                const gap = ROW0 + row * ROW;
-                const top = view.mainY + (it.side === 'up' ? -gap - LH : gap);
-                if (top < 4 || top + LH > bottom) { break; }
-                const occupied = rows[it.side][row] || (rows[it.side][row] = []);
-                if (occupied.some(b => left < b.right + GAP && right > b.left - GAP)) { continue; }
-                occupied.push({ left, right });
-                placed.push({ x: px, side: it.side });
-                it.row = row + 1; it.left = left; it.top = top;
-                it.span = it.w; it.depth = LH; it.scale = 1;
-                break;
+            // 单行和双色标签高度不同，只避让横向范围有重叠的标签。
+            const nearby = rows[it.side].filter(b => left < b.right + GAP && right > b.left - GAP);
+            let gap = ROW0, row = 1;
+            for (const b of nearby.sort((a, b) => a.gap - b.gap)) {
+                if (gap + it.h + GAP <= b.gap) { break; }
+                gap = Math.max(gap, b.gap + b.height + GAP);
+                row = Math.max(row, b.row + 1);
             }
+            const top = view.mainY + (it.side === 'up' ? -gap - it.h : gap);
+            if (row > maxRows || top < 4 || top + it.h > bottom) { continue; }
+            rows[it.side].push({ left, right, gap, row, height: it.h });
+            placed.push({ x: px, side: it.side });
+            Object.assign(it, { row, left, top, span: it.w, depth: it.h, scale: 1 });
         }
     }
 
     function placeLabels() {
         items.forEach(it => {
             if (!it.row) {
-                if (!it.hidden) { it.parts.forEach(p => p.classList.add('off')); it.hidden = true; }
+                if (!it.hidden) { it.el.classList.add('off'); it.hidden = true; }
                 return;
             }
             const x = view.vertical ? it.top : it.left, y = view.vertical ? it.left : it.top;
             it.el.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px) scale(' + it.scale + ')';
-            for (const p of it.parts) {
-                if (it.hidden) { p.classList.remove('off'); }
-                p.classList.toggle('sel', p.dataset.id === view.sel);
-            }
+            if (it.hidden) { it.el.classList.remove('off'); }
+            it.el.classList.toggle('sel', it.e.id === view.sel);
             it.hidden = false;
         });
     }
@@ -247,12 +231,11 @@
         entries.forEach(e => {
             const px = X(e.x);
             if (px < -40 || px > W + 40) { return; }
-            if (e.nameFor) { return; }
-            const y = y0, sel = e.id === view.sel || e.item.name?.id === view.sel;
+            const y = y0, sel = e.id === view.sel;
             [e.item, e.subItem].forEach(it => {
                 if (!it || !it.row) { return; }
                 const up = it.side === 'up', lx = view.vertical ? it.left + it.span / 2 : clamp(px, it.left + 10, it.left + it.span - 10);
-                stems.push('<line data-at="' + e.x + '" class="stem type-' + G.labelType(e, it.sub) + (sel ? ' sel' : '') + (e.tier === 0 ? ' lm' : '') + '" x1="' + f1(px) + '" y1="' + f1(y + (up ? -4 : 4)) +
+                stems.push('<line data-at="' + e.x + '" class="stem type-' + G.labelType(e, it.notation) + (sel ? ' sel' : '') + (e.tier === 0 ? ' lm' : '') + '" x1="' + f1(px) + '" y1="' + f1(y + (up ? -4 : 4)) +
                     '" x2="' + f1(lx) + '" y2="' + f1(up ? it.top + it.depth : it.top) + '"/>');
             });
             // 同坐标只画一个刻度。点归上方可见的 PTO，选中下方对照时也保留理论刻度。
@@ -265,7 +248,7 @@
             const px = X(e.x), y = y0, sel = e.x === selectedX;
             // 副刻度太靠近整数格时保留引线，避免两个圆点叠在一起。
             if (e.tier && !sel && Math.abs(e.x - Math.round(e.x)) * view.k < 11) { continue; }
-            const title = '<title>' + M.esc(e.plain) + '</title>';
+            const title = '<title>' + M.esc(e.plain + (e.sub ? ' · ' + M.plain(e.sub) : '')) + '</title>';
             if (e.item.row || (e.subItem && e.subItem.row) || e.tier === 0) {
                 pins.push({ priority: sel ? -1 : e.tier, html: '<circle class="mk hit t' + e.tier + ' type-' + G.labelType(e) + (e.pos === 'guess' ? ' guess' : '') + (sel ? ' sel' : '') + '" data-id="' + e.id +
                     '" data-at="' + e.x + '" r="' + (e.tier === 0 ? Math.min(8.5, view.k * 0.33) : (e.tier === 1 ? 5.5 : 4.5)) + '" cx="' + f1(px) + '" cy="' + f1(y) + '">' + title + '</circle>' });
@@ -498,7 +481,8 @@
         results.innerHTML = found.length
             ? found.map((e, i) => '<button type="button" role="option" data-id="' + e.id + '"' + (i ? '' : ' class="cur"') + '><span>' +
                 '<span class="result-name type-' + G.labelType(e) + '">' + M.inline(e.label) + '</span>' +
-                (e.sub ? ' · <span class="result-name type-' + G.labelType(e, true) + '">' + M.inline(e.sub) + '</span>' : '') + '</span><small>' + M.esc(whereOf(e)) + '</small></button>').join('')
+                [e.sub, e.notationLabel].filter(Boolean).map(s => ' · <span class="result-name type-ordinal">' + M.inline(s) + '</span>').join('') +
+                '</span><small>' + M.esc(whereOf(e)) + '</small></button>').join('')
             : '<p class="empty">没有找到匹配的词条。</p>';
     }
 
@@ -681,7 +665,7 @@
     measureStage();
     buildMinimap();
     // 手机上留出足够的行距，点「总览」可随时查看整条轴。
-    view.k = narrow() && (!view.vertical || fitK() < 35) ? (view.vertical ? 76 : 105) : fitK();
+    view.k = narrow() && (!view.vertical || fitK() < 38) ? (view.vertical ? 76 : 105) : fitK();
     view.ox = padding() - AX.min * view.k;
     clampView();
     if (!openHash()) { render(); }

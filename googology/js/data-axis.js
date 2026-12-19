@@ -37,27 +37,25 @@ GOOG.axis = {
 };
 
 // 同一刻度可同时显示理论和通用记号，分别着色。
-GOOG.labelType = function (e, sub) {
-    if (e.kind === 'theory' || (!sub && e.label.includes('\\PTO'))) { return 'pto'; }
+GOOG.labelType = function (e, notation) {
+    if (notation) { return 'ordinal'; }
+    if (e.kind === 'theory' || e.label.includes('\\PTO')) { return 'pto'; }
     if (e.kind === 'ordinal' || e.kind === 'notation') { return 'ordinal'; }
     return 'number';
 };
 
 GOOG.entries = [];
-// tier 控制开始显示的缩放级别。sub 默认是上方的序数名，具体记号用 subSide 指定放在下方。
+// sub 是双色标签的第二行。notationLabel 是轴另一侧的具体记号。
 GOOG.add = function (id, x, side, tier, kind, label, more) {
     GOOG.entries.push(Object.assign({ id, x, side, tier, kind, label }, more));
 };
 
-// 每一项占一个排版位置。nameFor 允许名称和 PTO 各自打开独立词条。
+// 一个双色标签只占一个位置，与单色标签一样对应一个词条。
 GOOG.axisLabels = function (entries) {
-    const names = new Map(entries.filter(e => e.nameFor).map(e => [e.nameFor, e]));
     const labels = [];
     for (const e of entries) {
-        if (e.nameFor) { continue; }
-        const name = names.get(e.id) || (e.sub && !e.subSide ? e : null);
-        labels.push({ e, side: e.side, sub: false, name });
-        if (e.subSide) { labels.push({ e, side: e.subSide, sub: true, name: null }); }
+        labels.push({ e, side: e.side, notation: false });
+        if (e.notationLabel) { labels.push({ e, side: 'down', notation: true }); }
     }
     return labels;
 };

@@ -140,35 +140,23 @@ rect.hit { fill: transparent; }
 .lb.sub.t1 { padding: 0 5px; }
 .lb.sub.t0, .lb.emphasis { padding: 0 6px; border-color: color-mix(in srgb, var(--ink) 68%, var(--surface)); font-weight: 750; font-size: 15px; box-shadow: 0 2px 6px #1b3b5a12; }
 .lb.sub.t0 .katex, .lb.sub.t1 .katex { font-size: 1.25em; -webkit-text-stroke: .028em currentColor; }
-.lb.estimate::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border: 1.5px solid currentColor; border-radius: 50%; vertical-align: .08em; }
+.lb.estimate::before, .lb .estimate::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border: 1.5px solid currentColor; border-radius: 50%; vertical-align: .08em; }
 .lb.sel { border-color: var(--ink); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 35%, transparent); z-index: 6; }
 
-/* 一个坐标只量一次宽度。主刻度保留蓝底，名称用青绿色分区。 */
-.pair { position: absolute; left: 0; top: 0; display: flex; width: max-content; padding: 0; border: none; border-radius: 8px; background: transparent; will-change: transform; }
-.pair:has(.off) { visibility: hidden; }
-.pair > .lb { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 0 8px; will-change: auto; }
-.pair > .lb:first-child { border-radius: 8px 0 0 8px; }
-.pair > .lb:last-child { border-radius: 0 8px 8px 0; border-left: none; }
-.pair > .lb.sub { font-weight: 700; border-color: color-mix(in srgb, var(--ink) 45%, var(--surface)); }
-.pair > .lb.sub.t1 { font-size: 15px; }
-.pair > .lb.sub:is(.t0, .t1) { font-weight: 750; }
-.pair > .lb.sub .katex { font-size: 1.18em; -webkit-text-stroke: .025em currentColor; }
-.pair > .lb.t0 { box-shadow: none; }
-.pair:has(.t0) { box-shadow: 0 2px 8px #1b3b5a2e; }
-.pair:has(.sel), .pair:focus-within { z-index: 6; }
-button.pair:has(.sel), .pair > button.lb.sel { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 48%, transparent); }
-button.pair > .lb.sel { box-shadow: none; }
-button.pair:hover, .pair > button.lb:hover { box-shadow: 0 3px 12px #1b3b5a33; }
-button.pair > .lb:hover { box-shadow: none; }
+/* 两行共用一个按钮、边框和焦点，颜色只区分证明论序数与名称。 */
+.lb.pair { display: flex; flex-direction: column; width: max-content; height: auto; padding: 0; overflow: hidden; line-height: 1; }
+.pair > span { display: flex; align-items: center; justify-content: center; padding-inline: 8px; pointer-events: none; }
+.pair > .theory { height: 24px; }
+.pair > .type-ordinal { height: 20px; color: var(--ink); background: color-mix(in srgb, var(--ink) 10%, var(--surface)); font-weight: 700; }
+.pair > .type-ordinal .katex { font-size: 1.18em; -webkit-text-stroke: .025em currentColor; }
+.lb.pair.t0 { border-color: color-mix(in srgb, var(--ink) 50%, var(--surface)); background-clip: padding-box; }
+.lb.pair.t0 > .type-ordinal { font-weight: 750; }
 
 /* 竖排只交换轴和引线的方向，文字始终正读。 */
 #labels > * { transform-origin: top left; }
-.pair.stacked { flex-direction: column; }
-.pair.stacked > .lb { width: 100%; height: 26px; }
-.pair.stacked > .lb:first-child { border-radius: 8px 8px 0 0; }
-.pair.stacked > .lb:last-child { border-radius: 0 0 8px 8px; border: 1px solid color-mix(in srgb, var(--ink) 45%, var(--surface)); border-top: 0; }
-#stage.dense .lb { display: inline-flex; align-items: center; justify-content: center; height: 20px; padding-inline: 6px; line-height: 18px; font-size: 12px; box-shadow: none; }
-#stage.dense .pair { box-shadow: none; }
+#stage.dense .lb { font-size: 12px; box-shadow: none; }
+#stage.dense .lb:not(.pair) { display: inline-flex; align-items: center; justify-content: center; height: 20px; padding-inline: 6px; line-height: 18px; }
+#stage.dense .pair > span { height: 17px; padding-inline: 6px; }
 .lb:is(.t2,.t3,.t4):not(.sub,.emphasis,.sel,.related) {
     border-color: color-mix(in srgb, var(--ink) 14%, var(--page));
     background: color-mix(in srgb, var(--surface) 54%, var(--page));
@@ -178,7 +166,7 @@ button.pair > .lb:hover { box-shadow: none; }
     background: color-mix(in srgb, var(--ink) 12%, var(--surface));
 }
 .lb.related:not(.sel) { box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 25%, transparent); }
-.pair:has(.related) { z-index: 5; }
+.pair.related { z-index: 5; }
 .stem.related { stroke: var(--ink); stroke-width: 2.3; }
 .mk.related { stroke: var(--text); stroke-width: 2.5; }
 
