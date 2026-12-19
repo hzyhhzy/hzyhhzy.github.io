@@ -175,7 +175,7 @@ $\kappa$ 可以依赖于 $f$。这让一个 Woodin 基数同时控制许多种�
 
 ` + hugeNotes[i] + R`
 
-把每个正整数对应的存在公理合在一起，就得到 [$T_H$](#huge)。`, {
+把每个正整数对应的存在公理都加到 ZFC 上，就得到 [ZFC + $n$-huge](#huge)。`, {
                 aliases: n === 1 ? ['huge', '1-huge'] : [n + '-huge'], focus: i ? 5200 : 1800,
                 links: [['Karagila，定义 7.18 与定理 7.19', LC + '#page=43'], ['Dougherty–Jech，逐级结论', dj]]
             });
@@ -187,32 +187,33 @@ $\kappa$ 可以依赖于 $f$。这让一个 Woodin 基数同时控制许多种�
         links: [['Karagila，第 7 节', LC + '#page=42'], ['Goucher，短证明见证下界', 'https://github.com/apgoucher/q5_bounds']]
     });
     var orders = [['Hu，命题 17.1', HU + '#page=49']];
-    A('huge', 9.82, 'up', 1, 'theory', R`$\PTO(T_H)$`, {
-        aliases: ['n-huge', 'TH'], search: 'WA0 Wholeness 反射 Laver 大基数', focus: 3200, prio: 2,
-        title: R`$T_H$ 与各有限级的 $n$-huge 基数`,
-        body: R`对每个外部正整数 $n$，给 ZFC 各加一条公理“存在一个 $n$-huge 基数”。每份有限证明只能用到其中有限多条。比如一份证明用到 [4-huge](#huge-4)，另一份可以用到 5-huge。
+    cardinal('huge', 9.82, 1, R`ZFC + $n$-huge，逐级加入公理`, R`n\text{-}\mathrm{huge}`,
+        R`对每个固定的正整数 $n$，给 ZFC 各加一条公理“存在一个 $n$-huge 基数”。Boyang Hu 在论文中把这个理论记作 $T_H$。每份证明只能用到有限多条公理。比如一份证明用到 [4-huge](#huge-4)，另一份可以用到 5-huge。
 
 图上把 [Laver Table](#laver-table) 对齐到这个刻度。Hu 证明，在 PA 中，首行周期无界等价于 $T_H$ 的统一算术 $\Sigma^0_1$ 反射。通俗地说，若这个理论证明了某个程序停机，就确实存在一次有限的停机计算。
 
-接下来的两个刻度改变了量词。[$U_1$](#huge-u1) 把所有有限级写进同一句话，[$U_2$](#huge-u2) 还要求共用一个基数。`,
+接下来的两个刻度各用一条公理。第一个要求[每一级都有相应的基数](#huge-u1)，第二个要求[同一个基数满足所有级](#huge-u2)。`, {
+        aliases: ['n-huge', 'ZFC+n-huge', 'T_H', 'PTO(T_H)'], search: 'WA0 Wholeness 反射 Laver 大基数 公理模式', focus: 3200, prio: 2,
         links: [['Hu，Theorem A', HU + '#page=2'], ...orders]
     });
-    A('huge-u1', 9.86, 'up', 3, 'theory', R`$\PTO(U_1)$`, {
-        title: R`$U_1$，统一量化所有有限级`, search: 'U1 n-huge 内部量词', focus: 3500,
-        body: R`记 $H(n,\kappa)$ 为“$\kappa$ 是 $n$-huge 基数”。$U_1$ 在 ZFC 上只加一句话。
+    cardinal('huge-u1', 9.86, 3, R`每个正整数 $n$ 都有相应的 $n$-huge 基数`,
+        R`\forall n\,\exists\kappa\;n\text{-}\mathrm{huge}(\kappa)`,
+        R`在 ZFC 上加一条公理，断言对每个正整数 $n$，都存在一个 $n$-huge 基数 $\kappa$。不同的 $n$ 可以取不同的 $\kappa$。
 
-$$\forall n\in\omega_{>0}\ \exists\kappa\ H(n,\kappa).$$
+$$\forall n\in\omega_{>0}\ \exists\kappa\;n\text{-}\mathrm{huge}(\kappa).$$
 
-这个量词遍历模型内部的所有正整数。它让 $U_1$ 能够对任意一份 [$T_H$](#huge) 证明，按其中所用的最大级数构造模型。Hu 的命题 17.1 给出了 $U_1$ 对 $T_H$ 的算术反射。`,
+这里的 $\forall n$ 遍历模型内部的所有正整数。相比之下，[ZFC + $n$-huge](#huge) 对每个外部正整数各列一条公理。Hu 的命题 17.1 把这两个理论分别记作 $U_1$ 和 $T_H$，并证明 $U_1$ 能推出 $T_H$ 的算术反射。`, {
+        aliases: ['U_1', 'PTO(U_1)', '∀n∃κ'], search: 'n-huge 内部量词', focus: 3500,
         links: orders
     });
-    A('huge-u2', 9.90, 'up', 3, 'theory', R`$\PTO(U_2)$`, {
-        title: R`$U_2$，各有限级共用临界点`, search: 'U2 n-huge 同一个基数', focus: 3500,
-        body: R`把 [$U_1$](#huge-u1) 的两个量词交换次序，就得到 $U_2$ 加在 ZFC 上的公理。
+    cardinal('huge-u2', 9.90, 3, R`同一个基数对所有正整数 $n$ 都是 $n$-huge`,
+        R`\exists\kappa\,\forall n\;n\text{-}\mathrm{huge}(\kappa)`,
+        R`把[前一条公理](#huge-u1)的量词交换次序。现在要先选定一个基数 $\kappa$，再要求它对每个正整数 $n$ 都是 $n$-huge。
 
-$$\exists\kappa\ \forall n\in\omega_{>0}\ H(n,\kappa).$$
+$$\exists\kappa\ \forall n\in\omega_{>0}\;n\text{-}\mathrm{huge}(\kappa).$$
 
-同一个 $\kappa$ 满足每个有限级的 huge 性质。不同级数仍然可以用不同的测度见证。$U_2$ 能证明 $U_1$ 的算术反射。再往右的 [$I_3$](#zfc-i3) 给出一个完整秩层上的自嵌入。`,
+各级共用同一个临界点，但仍可用不同的测度见证。Hu 把 ZFC 加上这条公理所得的理论记作 $U_2$，并证明它能推出前一个理论 $U_1$ 的算术反射。再往右的 [$I_3$](#zfc-i3) 给出一个完整秩层上的自嵌入。`, {
+        aliases: ['U_2', 'PTO(U_2)', '∃κ∀n'], search: 'n-huge 同一个基数 共用临界点', focus: 3500,
         links: [...orders, ['Karagila，习题 8.12–13', LC + '#page=48']]
     });
     cardinal('wa', 9.95, 3, 'Wholeness Axiom', R`\mathrm{WA}`, R`在集合论语言中加入一个表示非平凡初等嵌入 $j:V\to V$ 的函数符号。允许含 $j$ 的公式用于分离，替换公理仍然只对原来的集合论语言成立。这个限制至关重要。
@@ -226,7 +227,7 @@ $$\exists\kappa\ \forall n\in\omega_{>0}\ H(n,\kappa).$$
     // ---------- 秩嵌入 ----------
     cardinal('zfc-i3', 10, 0, R`$I_3$，秩层的初等自嵌入`, 'I_3', R`存在一个非平凡的初等嵌入 $j:V_\lambda\to V_\lambda$。从临界点 $\kappa$ 出发，反复取像得到 $\kappa,j(\kappa),j^2(\kappa),\ldots$，这里取 $\lambda$ 为这一列的上确界。
 
-[$T_H$](#huge)、[$U_1$](#huge-u1)、[$U_2$](#huge-u2) 和 [WA](#wa) 都画在这一格内。它们对有限级、临界点和嵌入的要求各有区别。这段距离只为方便放大查看。
+这一格内依次画出了 [ZFC + $n$-huge](#huge)、[各级分别存在基数](#huge-u1)、[各级共用一个基数](#huge-u2) 和 [WA](#wa)。这段距离只为方便放大查看。
 
 Laver 从 $I_3$ 推出了[首行周期无界](#laver-table)。再要求嵌入经反复迭代后仍给出良基模型，就进入[可迭代性层级](#i3-iterable)。`, {
         aliases: ['I3'], focus: 1400, links: [['Andretta–Dimonte，可迭代性层级', ITER + '#page=2'], ['Hu，Laver 表与反射', HU]]

@@ -20,7 +20,7 @@ $\PTO(T)$ 是理论 $T$ 能证明为良序的可计算线性序的序型上确�
 
 [$Z_\omega$](#z-omega) 到 [ZFC](#zfc) 两格，中点是[幂集 KP](#kp-power)。放大前一格能看到 $Z$ 加不同长度的幂集迭代，[$S_d$](#z-rank) 表示迭代到 $V_{\omega\cdot d}$。下方的 [ω-Free Return](#free-return-omega) 用这些理论作参照。后一格的 [$T_n$](#collection-1) 表示 $Z$ 加 $\Pi_n$ 收集。
 
-ZFC 到 [$I_3$](#zfc-i3) 也是两格，中点是 [Woodin 基数](#woodin)。搜索 [3-huge](#huge-3) 或 [$q(5)$](#q5) 能放大查看相邻的有限表端点。[Laver Table](#laver-table) 对齐到 [$T_H$](#huge)，对应的是一个反射定理。
+ZFC 到 [$I_3$](#zfc-i3) 也是两格，中点是 [Woodin 基数](#woodin)。搜索 [3-huge](#huge-3) 或 [$q(5)$](#q5) 能放大查看相邻的有限表端点。[Laver Table](#laver-table) 对齐到 [ZFC + $n$-huge](#huge)，这里对每个正整数 $n$ 各加一条存在公理。对齐的依据是首行周期无界与算术反射的等价定理。
 
 [$I_0$](#zfc-i0) 之后既有 ZFC 上的加强，也有无选择公理背景下的 [Reinhardt](#reinhardt) 和 [Berkeley](#berkeley)。大基数地标参考公理之间的蕴含、模型构造或一致性强度。相邻位置本身不给出 PTO 的严格不等式。
 

@@ -96,6 +96,19 @@ test('common notation labels stand out and share a position with their PTO', () 
     assert.ok(byId.get('free-return').facts.some(([status]) => status === 'paper'));
 });
 
+test('huge landmarks distinguish the scheme and both quantifier orders', () => {
+    for (const [id, prefix, alias] of [
+        ['huge', '', 'T_H'],
+        ['huge-u1', 'forallnexistskappa', 'U_1'],
+        ['huge-u2', 'existskappaforalln', 'U_2']
+    ]) {
+        const e = byId.get(id);
+        const label = markup.plain(e.label).replace(/[\s,;]/g, '');
+        assert.equal(label, 'PTO(ZFC+' + prefix + 'n-huge' + (prefix ? '(kappa)' : '') + ')');
+        assert.ok(e.aliases.includes(alias), id);
+    }
+});
+
 test('high theory landmarks, aligned applications and ordered finite endpoints', () => {
     const x = id => byId.get(id).x;
     const high = ['z-omega', 'kp-power', 'zfc', 'woodin', 'zfc-i3', 'zfc-i0', 'berkeley'];

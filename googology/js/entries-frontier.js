@@ -558,8 +558,8 @@ $u_3$ 首次非零在第 5 阶，此时值为 16。以后各阶投影到这阶�
         facts: [
             ['proved', R`首行周期第一次达到 $1,2,4,8,16$ 时，表阶依次为 $0,2,3,5,9$。`],
             ['cond', R`在 $I_3$ 下，首行周期无界，所以对每个自然数 $n$，都有一张表的首行周期达到 $2^n$（Laver）。`],
-            ['lean', R`在 PA 中，首行周期无界（LT）等价于 [$T_H$](#huge) 的统一算术 $\Sigma^0_1$ 反射。`],
-            ['lean', R`在 PA 加 LT 中，$q(k)$ 最终支配每一个在 $T_H$ 中可证全的一元数值程序。`]
+            ['lean', R`在 PA 中，首行周期无界（LT）等价于 [ZFC + $n$-huge](#huge) 的统一算术 $\Sigma^0_1$ 反射。`],
+            ['lean', R`在 PA 加 LT 中，$q(k)$ 最终支配每一个在 ZFC + $n$-huge 中可证全的一元数值程序。`]
         ],
         body: R`第 $k$ 阶 Laver 表有 $2^k$ 个元素，编号从 1 到 $2^k$。记表中的运算为 $\star$，下列规则唯一确定全部表项。
 
@@ -573,11 +573,11 @@ $$a\star(b+1)=(a\star b)\star(a+1)\quad(a,b<2^k).$$
 
 ## 统一周期命题有多强
 
-令 $T_H$ 为 ZFC 加上每个正整数 $n$ 各一条“存在 $n$-huge 基数”公理。Boyang Hu 的工作给出
+这里的 [ZFC + $n$-huge](#huge) 对每个固定的正整数 $n$ 各加一条公理“存在一个 $n$-huge 基数”。Boyang Hu 把这个理论记作 $T_H$，并证明了
 
 $\mathrm{PA}\vdash \mathrm{LT}\ \longleftrightarrow\ \mathrm{RFN}^{\mathrm{arith}}_{\Sigma^0_1}(T_H).$
 
-如果 $T_H$ 一致，它就无法证明首行周期无界。另一方面，[$I_3$](#zfc-i3) 足以证明该命题。依据这个反射定理，图上把 Laver 表和 [$T_H$](#huge) 对齐。它没有给出 $q$ 的精确 FGH 下标，也不能直接推出固定输入 [$q(5)$](#q5) 的大小或 [LTY](#lty) 的序型。`,
+如果 $T_H$ 一致，它就无法证明首行周期无界。另一方面，[$I_3$](#zfc-i3) 足以证明该命题。依据这个反射定理，图上把 Laver 表和 [ZFC + $n$-huge](#huge) 对齐。它没有给出 $q$ 的精确 FGH 下标，也不能直接推出固定输入 [$q(5)$](#q5) 的大小或 [LTY](#lty) 的序型。`,
         code: ['laver'],
         links: [['Hu 的论文', 'https://hexagonmath.org/2612.03816v1'], ['反射等价', LT + 'Equivalence.lean'], ['增长定理', LT + 'Growth.lean'],
             ['首行周期与第 16 列', LAVER + '/blob/main/q5/README.zh-CN.md'], ['Laver Table 结果总览', LAVER], ['Dougherty，Critical points…II', 'https://arxiv.org/abs/math/9503204'], ['Biane，Laver tables and combinatorics', 'https://arxiv.org/abs/1810.00548']]
