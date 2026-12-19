@@ -79,6 +79,11 @@ a { color: var(--accent); text-underline-offset: 3px; }
 #results .empty { margin: 8px 10px; color: var(--muted); font-size: 13px; }
 .ghost { height: 36px; padding: 0 13px; border: 1px solid var(--line-strong); border-radius: 9px; background: none; font-size: 13.5px; white-space: nowrap; }
 .ghost:hover { background: var(--hover); }
+.orientation { flex: none; display: flex; gap: 2px; padding: 3px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 9px; }
+.orientation button { display: flex; align-items: center; justify-content: center; gap: 5px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); height: 28px; padding: 0 9px; font-size: 13px; }
+.orientation button:hover { background: var(--hover); }
+.orientation button[aria-pressed=true] { background: var(--accent-soft); color: var(--ax-b); font-weight: 650; }
+.orientation svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6px; stroke-linecap: round; stroke-linejoin: round; }
 
 /* 导航条：整条主轴的缩略图 */
 #minimap { position: relative; height: 64px; margin: 0 22px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); overflow: hidden; user-select: none; cursor: pointer; touch-action: none; flex: none; }
@@ -97,6 +102,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
     background-image: radial-gradient(color-mix(in srgb, var(--line-strong) 55%, transparent) .7px, transparent .7px); background-size: 22px 22px; }
 #stage.drag { cursor: grabbing; }
 #gfx { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#stage.vertical #gfx { overflow: hidden; }
 #labels { position: absolute; inset: 0; pointer-events: none; }
 
 .axis { fill: none; stroke-width: 5; stroke-linecap: round; }
@@ -155,6 +161,27 @@ button.pair > .lb.sel { box-shadow: none; }
 button.pair:hover, .pair > button.lb:hover { box-shadow: 0 3px 12px #1b3b5a33; }
 button.pair > .lb:hover { box-shadow: none; }
 
+/* 竖排只交换轴和引线的方向，文字始终正读。 */
+#labels > * { transform-origin: top left; }
+.pair.stacked { flex-direction: column; }
+.pair.stacked > .lb { width: 100%; height: 26px; }
+.pair.stacked > .lb:first-child { border-radius: 8px 8px 0 0; }
+.pair.stacked > .lb:last-child { border-radius: 0 0 8px 8px; border: 1px solid color-mix(in srgb, var(--ink) 45%, var(--surface)); border-top: 0; }
+#stage.dense .lb { display: inline-flex; align-items: center; justify-content: center; height: 20px; padding-inline: 6px; line-height: 18px; font-size: 12px; box-shadow: none; }
+#stage.dense .pair { box-shadow: none; }
+.lb:is(.t2,.t3,.t4):not(.sub,.emphasis,.sel,.related) {
+    border-color: color-mix(in srgb, var(--ink) 14%, var(--page));
+    background: color-mix(in srgb, var(--surface) 54%, var(--page));
+}
+.lb.related:not(.t0,.sel), .lb.sub.related:not(.sel) {
+    border-color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 12%, var(--surface));
+}
+.lb.related:not(.sel) { box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 25%, transparent); }
+.pair:has(.related) { z-index: 5; }
+.stem.related { stroke: var(--ink); stroke-width: 2.3; }
+.mk.related { stroke: var(--text); stroke-width: 2.5; }
+
 .legend { position: absolute; left: 18px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 4px 16px; max-width: calc(100% - 190px); padding: 7px 12px; border: 1px solid var(--line); border-radius: 9px; background: color-mix(in srgb, var(--surface) 92%, transparent); color: var(--muted); font-size: 12px; pointer-events: none; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .lg { display: inline-block; flex: none; }
@@ -210,9 +237,14 @@ details.code pre { margin: 0; padding: 14px; overflow: auto; max-height: 60vh; b
 .sources { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 .sources a { display: inline-block; margin-right: 12px; }
 
+@media (max-width: 950px) {
+    .brand p { display: none; }
+}
 @media (max-width: 760px) {
     .top { padding: 10px 12px; gap: 10px; }
-    .brand p { display: none; }
+    .orientation button { padding: 0 6px; }
+    .orientation span { display: none; }
+    .search { flex: 1; min-width: 0; }
     .brand h1 { font-size: 17px; }
     .search kbd { display: none; }
     #minimap { margin: 0 12px; height: 48px; }
@@ -242,6 +274,7 @@ details.code pre { margin: 0; padding: 14px; overflow: auto; max-height: 60vh; b
     .search { flex: 1; min-width: 0; }
     .search input { padding: 0 8px; font-size: 16px; }
     .ghost { padding: 0 8px; }
+    .ghost span { display: none; }
     .reps { grid-template-columns: minmax(0, 1fr); }
     .reps dt { padding: 3px 10px; }
     .reps dd { padding: 6px 10px; }

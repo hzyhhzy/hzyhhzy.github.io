@@ -3,26 +3,27 @@ window.GOOG = window.GOOG || {};
 
 GOOG.axis = {
     min: -0.3,
-    max: 14.45,
-    theoryStart: 4.25,
-    gap: [12.14, 12.82],
-    end: 14.2,
+    max: 15.45,
+    theoryStart: 5,
+    gap: [13.14, 13.82],
+    end: 15.2,
     stages: [
         { from: 0, to: 1, name: '日常数与超运算' },
         { from: 1, to: 2, name: '快速增长层级' },
         { from: 2, to: 3, name: 'Veblen 与坍缩' },
         { from: 3, to: 4, name: '多行 BMS' },
-        { from: 4, to: 5, name: 'Y 与三阶算术' },
-        { from: 5, to: 6, name: '高阶算术' },
-        { from: 6, to: 8, name: '集合论' },
-        { from: 8, to: 10, name: '大基数与 Laver 表' },
-        { from: 10, to: 12.14, name: '秩嵌入与更强公理' },
-        { from: 12.82, to: 14.2, name: '不可计算' }
+        { from: 4, to: 5, name: '山脉记号' },
+        { from: 5, to: 6, name: '三阶算术' },
+        { from: 6, to: 7, name: '高阶算术' },
+        { from: 7, to: 9, name: '集合论' },
+        { from: 9, to: 11, name: '大基数与 Laver 表' },
+        { from: 11, to: 13.14, name: '秩嵌入与更强公理' },
+        { from: 13.82, to: 15.2, name: '不可计算' }
     ],
     // 缩略图和画布共用地标。窄屏只写 PTO 的理论名。
     marks: [
         ['one', '1'], ['omega', 'ω'], ['epsilon0', 'PA'], ['bo', 'Π¹₁'], ['bms-limit', 'Z₂'],
-        ['z3', 'Z₃'], ['z-omega', 'Zω'], ['kp-power', 'KP𝒫'], ['zfc', 'ZFC'], ['woodin', 'W'],
+        ['kp-omega1', 'KPω+∃ω₁'], ['z3', 'Z₃'], ['z-omega', 'Zω'], ['kp-power', 'KP𝒫'], ['zfc', 'ZFC'], ['woodin', 'W'],
         ['zfc-i3', 'I₃'], ['zfc-i0', 'I₀'], ['berkeley', 'B'], ['bb', 'BB'], ['rayo', 'Rayo']
     ],
     kinds: {

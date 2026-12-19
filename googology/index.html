@@ -10,7 +10,7 @@
     <title>大数阶梯 — Googology Scale</title>
     <link rel="stylesheet" href="lib/katex/katex.min.css">
     <link rel="stylesheet" href="lib/atom-one-dark.min.css">
-    <link rel="stylesheet" href="styles.css?v=20261220j">
+    <link rel="stylesheet" href="styles.css?v=20261220k">
 </head>
 <body>
     <header class="top">
@@ -25,7 +25,15 @@
             <kbd aria-hidden="true">/</kbd>
             <div id="results" role="listbox" hidden></div>
         </div>
-        <button id="btn-guide" class="ghost" type="button">读图说明</button>
+        <div class="orientation" role="group" aria-label="数轴方向">
+            <button type="button" data-mode="horizontal" aria-label="横排" title="横排">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-4-4 4 4-4 4M5 7v6M9 7v6"/></svg><span>横排</span>
+            </button>
+            <button type="button" data-mode="vertical" aria-label="竖排" title="竖排">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16m-4-4 4 4 4-4M7 5h6M7 9h6"/></svg><span>竖排</span>
+            </button>
+        </div>
+        <button id="btn-guide" class="ghost" type="button" aria-label="读图说明"><span>读图</span>说明</button>
     </header>
 
     <nav id="minimap" aria-label="主轴导航"></nav>
@@ -64,12 +72,12 @@
     <script src="lib/katex/katex.min.js"></script>
     <script src="lib/highlight.min.js"></script>
     <script src="js/markup.js?v=20261220d"></script>
-    <script src="js/data-axis.js?v=20261220j"></script>
+    <script src="js/data-axis.js?v=20261220k"></script>
     <script src="js/entries-classic.js?v=20261220j"></script>
-    <script src="js/entries-frontier.js?v=20261220j"></script>
-    <script src="js/entries-theory.js?v=20261220j"></script>
-    <script src="js/guide.js?v=20261220j"></script>
+    <script src="js/entries-frontier.js?v=20261220k"></script>
+    <script src="js/entries-theory.js?v=20261220k"></script>
+    <script src="js/guide.js?v=20261220k"></script>
     <script src="js/data-code.js?v=20261220d"></script>
-    <script src="js/app.js?v=20261220j"></script>
+    <script src="js/app.js?v=20261220k"></script>
 </body>
 </html>

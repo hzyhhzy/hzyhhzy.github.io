@@ -51,7 +51,7 @@ Goucher 的等号分两个方向。给定 $Z_2$ 中一个递归线序的良序�
     });
 
     // ---------- 4 → 5：山脉记号 ----------
-    A('tbms', 4.025, 'down', 3, 'notation', 'TBMS', {
+    A('tbms', 4.1, 'down', 3, 'notation', 'TBMS', {
         old: [123], pos: 'guess', title: 'TBMS：行高也用记号表示的 BMS', search: '134258a 13425810 134258 TBMS Limit',
         reps: [
             ['普通 Y 中的截点（有条件）', R`$\lim(\mathrm{TBMS})=|Y(1,3,4,2,5,8,10)|$`],
@@ -91,7 +91,7 @@ $S_{\mathcal T}(100n+100)<F_{\mathcal T}(n)\qquad(n\ge6).$
         ['BTBMS 候选', R`$()(1^{(2,1)})(2)$`]
     ];
     var lrpoSource = ['Googology Wiki 的 LRPO 词条', 'https://wiki.googology.top/index.php/LRPO'];
-    A('srd', 4.04, 'down', 2, 'notation', 'SRD', {
+    A('srd', 4.2, 'down', 2, 'notation', 'SRD', {
         old: [124], pos: 'guess', title: 'SRD 父列表记号',
         search: '1,2,4,2 1,1,2,4,2 1,2,4,8,4,2 1,3,4,2,5,8,10,4,9,14,17,9',
         reps: srdComparisons,
@@ -142,9 +142,9 @@ $D(n)<F_S(n)<D(n+3)\qquad(n\ge2).$
             ['SRD 定义', COLB + 'notations/SRPD/definition.zh-CN.md'], ['公共初段的对应', COLB + 'notations/SRPD/correspondence.zh-CN.md'],
             ['SRD 到 BTBMS 星形根的嵌入证明', 'sources/srd-btbms.html'], ['两个 Y 候选与现有界', COLB + 'research/srpd-tbms/continuation/README.zh-CN.md'], ['末段 16,6,9 的条件性下界', COLB + 'research/srpd-tbms/continuation/papers/output/srpd-limit-y-lower-20261001/FINITE-STRUCTURAL-GRADE-CARRIER.zh-CN.md']]
     });
-    A('weak-tr', 4.04, 'up', 2, 'theory', R`$\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)$`, {
+    A('weak-tr', 4.2, 'up', 2, 'theory', R`$\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)$`, {
         title: R`弱 $\Pi^2_0\text{-}\mathrm{TR}_0$ 与可数良序上的递归`,
-        aliases: ['weak Π²₀-TR₀', '弱递归'], search: '两块开放 截断 SRD transfinite recursion',
+        prio: 1, aliases: ['weak Π²₀-TR₀', '弱递归'], search: '两块开放 截断 SRD transfinite recursion',
         reps: srdComparisons,
         facts: [
             ['lean', R`这个理论的证明论序数严格高于 [TBMS 极限](#tbms)，严格低于 [$Y(1,4)$ 的秩](#y-14)。`],
@@ -164,7 +164,7 @@ $D(n)<F_S(n)<D(n+3)\qquad(n\ge2).$
 
 $$\lim(\mathrm{SRD})\le\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)<|Y(1,4)|.$$
 
-左侧是待复核的纸面论证，右侧是已形式化的严格上界。图上把 SRD 放在这个刻度下方，方便比较。
+左侧是待复核的纸面论证，右侧是已形式化的严格上界。图上把 SRD 和这个理论放在同一刻度，方便比较。
 
 中文 Googology Wiki 在 [LRPO](#lrpo) 条目中列出了十二项 Y 式、BTBMS 三列式和弱递归理论。zball 的形式化在用到十二项式与弱递归的等号时，将它列为假设。`,
         links: [['可数良序递归的定义与开放截断', IBLP + 'gap-next/weak.md'],
@@ -173,7 +173,7 @@ $$\lim(\mathrm{SRD})\le\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)<|Y(1,4)|.$
             ['Bare Gap 的局部和整体截断', YPTO + 'OneYTruth/BareGap/Exact.lean#L31'],
             ['弱递归的已证下界', IBLP + 'gap-next/five.md'], ['等号作为前提的用法', IBLP + 'lean/dependencies/Weak/Anchor.lean#L43'], lrpoSource]
     });
-    A('lrpo', 4.04, 'up', 2, 'ordinal', 'LRPO / S🎄O', {
+    A('lrpo', 4.2, 'up', 2, 'ordinal', 'LRPO / S🎄O', {
         nameFor: 'weak-tr', pos: 'guess',
         aliases: ['LRPO', 'S🎄O', '圣诞树', 'Large Right Projection Ordinal'],
         definition: R`**LRPO**（Large Right Projection Ordinal）在中文 Googology Wiki 中对应[弱 $\Pi^2_0\text{-}\mathrm{TR}_0$ 的证明论序数](#weak-tr)。
@@ -181,13 +181,13 @@ $$\lim(\mathrm{SRD})\le\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)<|Y(1,4)|.$
 **S🎄O**（圣诞树）指 [SRD 的极限](#srd)。两者是否相等仍待证明。`,
         links: [lrpoSource]
     });
-    A('y-1343', 4.055, 'down', 4, 'ordinal', R`$Y(1,3,4,3)$`, {
+    A('y-1343', 4.26, 'down', 4, 'ordinal', R`$Y(1,3,4,3)$`, {
         old: [125],
         facts: [['proved', R`$|Y(1,3,4,2,5,8,10)|<|Y(1,3,4,3)|<|Y(1,4)|$`]],
         body: R`普通 Y 的标准式按数字字典序排列。比较前两个 Y 式时，前三列 $(1,3,4)$ 相同，第四列分别是 2 和 3，足以决定严格次序。第一个式子与 [TBMS 极限](#tbms) 的对应还用到了另外的比较引理。`,
         links: [['普通 Y 的字典序定理', YLEAN], ['七项种子的嵌入', COLB + 'research/srpd-tbms/continuation/README.zh-CN.md']]
     });
-    A('y-14', 4.07, 'down', 3, 'ordinal', R`$Y(1,4)$`, {
+    A('y-14', 4.32, 'down', 3, 'ordinal', R`$Y(1,4)$`, {
         old: [107], search: '普通 1-Y Bare Gap 两块', title: R`普通 Y 的种子 $Y(1,4)$`,
         facts: [
             ['lean', R`$|Y(1,4)|=R(022)<|Y(1,5)|=R(023)<\lim(Y)$。`],
@@ -198,7 +198,7 @@ $$\lim(\mathrm{SRD})\le\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)<|Y(1,4)|.$
 一般地，对 $n\ge2$，有 $|Y(1,n+2)|=R(02[n])$。依次令 $n=2,3,\ldots$ 就得到一串在 [普通 Y 极限](#y-limit) 以下共尾的点。换成[弱 $\omega$-Y](#omega-y)，同样写成 $(1,4)$ 的种子已经达到整个普通 Y 的极限。`,
         links: [['Bare Gap 整数点定理', YPTO + 'OneYTruth/BareGap/Exact.lean#L31'], ['iBLP 整数点对应', IBLP + 'lean/JointNext/Integer.lean'], ['普通 Y 的字典序', YLEAN]]
     });
-    A('y-15', 4.09, 'down', 4, 'ordinal', R`$Y(1,5)$`, {
+    A('y-15', 4.4, 'down', 4, 'ordinal', R`$Y(1,5)$`, {
         search: '普通 1-Y Bare Gap 三块',
         facts: [
             ['lean', R`$|Y(1,5)|=R(023)$。`],
@@ -207,7 +207,7 @@ $$\lim(\mathrm{SRD})\le\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)<|Y(1,4)|.$
         body: R`从原版 [iBLP](#iblp) 的起始图依次取 $[0][2][3]$，严格在所得图之前的标准图，与普通 Y 中严格在 $(1,5)$ 之前的标准式有相同的序型。前一个整数点是 [$Y(1,4)$](#y-14)，后面还有 $(1,6),(1,7),\ldots$。`,
         links: [['Bare Gap 整数点定理', YPTO + 'OneYTruth/BareGap/Exact.lean#L31'], ['iBLP 整数点对应', IBLP + 'lean/JointNext/Integer.lean']]
     });
-    A('y-limit', 4.12, 'up', 2, 'notation', R`$\PTO(\Pi^2_0\text{-}\mathrm{TR}_0\text{ on }(\mathrm{WO},<_{\mathrm{ot}}))$`, {
+    A('y-limit', 4.52, 'up', 2, 'notation', R`$\PTO(\Pi^2_0\text{-}\mathrm{TR}_0\text{ on }(\mathrm{WO},<_{\mathrm{ot}}))$`, {
         old: [108], sub: 'Y 序列', subSide: 'down', search: 'lim(Y) 1-Y Yukito Y极限 RPD 固定时钟 Bare Gap Thin Gap 全体可数序数递归 可数良序编码 simultaneous recursion on well-order codes Π²₀-TR₀',
         title: '普通 Y 序列与全部可数良序编码上的同时递归',
         reps: [
@@ -255,7 +255,7 @@ $\kappa_r<|\mathrm{RPD}(1,r+2)|<\kappa_{r+1}.$
             ['BMS 与 Y(1,3) 的参照约定', COLB + 'research/ordinal-comparisons-20260914/README.zh-CN.md'],
             ['弱集合论内的良序证明', COLB + 'proofs/paper/well-ordering.zh-CN.md']]
     });
-    A('omega-y', 4.16, 'down', 2, 'notation', R`$\omega$-Y`, {
+    A('omega-y', 4.68, 'down', 2, 'notation', R`$\omega$-Y`, {
         old: [109], title: R`$\omega$-Y（weak magma）的极限`, search: 'wY omega_Y_weak CWY2 弱 ω-Y',
         facts: [
             ['lean', R`记 $W$ 为弱版的极限。$R(030111)\le W\le \PTO(\Pi^2_1\CA)$，同时 $W\le\PTO(KP_\omega+\exists\omega_1)$。`],
@@ -273,7 +273,7 @@ $\lim(Y)<\PTO(\text{Thin Gap}_1)<W=\sup_{k\ge1}\PTO(\text{Thin Gap}_k).$
             ['CWY2 逐项等价及所用的 ω-Y 引理', COLB + 'proofs/paper/cwy2-equivalence.zh-CN.md'],
             ['普通 ε₀MN 中的目标及严格后代证明', COLB + 'research/order-comparisons/proofs/cwy2-e0mn-cover-20260917/CWY2-wY-le-e0MN.zh-CN.md']]
     });
-    A('e0mn', 4.2, 'down', 2, 'notation', R`$\varepsilon_0\mathrm{MN}$`, {
+    A('e0mn', 4.84, 'down', 2, 'notation', R`$\varepsilon_0\mathrm{MN}$`, {
         old: [126], search: 'e0MN mountain notation M13 RPD ARD ARD2 IPD', title: R`普通 $\varepsilon_0$ 山脉记号`,
         facts: [
             ['proved', R`普通版和搬运隐含系数 1 的 strong 版可以双向保序嵌入，$\lim(\mathrm{strong}\text{-}\varepsilon_0\mathrm{MN})=\lim(\varepsilon_0\mathrm{MN})$。`],
@@ -298,8 +298,8 @@ $\lim(Y)<\PTO(\text{Thin Gap}_1)<W=\sup_{k\ge1}\PTO(\text{Thin Gap}_k).$
         links: [['各嵌入的源域、目标与证明', COLB + 'research/order-comparisons/README.zh-CN.md'],
             ['SRD 公共初段的双向对应', COLB + 'notations/SRPD/correspondence.zh-CN.md'], ['两种 e0MN 的作者与实现', COLB + 'external/README.zh-CN.md']]
     });
-    A('kp-omega1', 4.25, 'up', 2, 'theory', R`$\PTO(\mathrm{KP}_\omega+\exists\omega_1)$`, {
-        old: [127], prio: 2, aliases: ['PTO(KPω+ω₁)', 'KPω+∃ω₁'], search: 'KP Kripke Platek KP+w1 KP+ω₁', title: R`$\mathrm{KP}_\omega$ 加上不可数序数的存在性`,
+    A('kp-omega1', 5, 'up', 0, 'theory', R`$\PTO(\mathrm{KP}_\omega+\exists\omega_1)$`, {
+        old: [127], aliases: ['KP+w1', 'KPw1', 'PTO(KPω+ω₁)', 'KPω+∃ω₁'], search: 'KP Kripke Platek KP+ω₁', title: R`$\mathrm{KP}_\omega$ 加上不可数序数的存在性`,
         facts: [
             ['lean', R`弱 $\omega$-Y 的极限 $W$ 满足 $R(02)<W\le\PTO(\mathrm{KP}_\omega+\exists\omega_1)$。`],
             ['open', '能证明各系统良序的最弱理论仍待确定。']
@@ -313,7 +313,7 @@ $\lim(Y)<\PTO(\text{Thin Gap}_1)<W=\sup_{k\ge1}\PTO(\text{Thin Gap}_k).$
 还有一条独立的上界。允许沿任意已有实数子域上的良序作低型递归，所得理论的证明论序数也至少为 $W$，且不超过 $\PTO(\Pi^2_1\CA)$。它和 $\mathrm{KP}_\omega+\exists\omega_1$ 的相对位置仍未确定。`,
         links: [['KP 和实数域递归的界', IBLP + 'lean/KPLevels/Location.lean'], ['公理约定', IBLP + 'z3-next/kp.md'], ['弱集合论里的良序证明', COLB + 'proofs/paper/well-ordering.zh-CN.md']]
     });
-    A('pi21-ca0', 4.5, 'up', 2, 'theory', R`$\PTO(\Pi^2_1\CA)$`, {
+    A('pi21-ca0', 5.34, 'up', 2, 'theory', R`$\PTO(\Pi^2_1\CA)$`, {
         old: [132], prio: 1, search: 'Π²₁-CA₀ Pi21 三阶概括',
         title: R`$\PTO(\Pi^2_1\CA)$ 与三阶全称概括`,
         body: R`$\Pi^2_1$ 公式以一个全称的第三阶量词块开头，随后只量化数与实数。$\Pi^2_1\CA$ 对这类公式给出概括。作为对照，$\Pi^1_2$ 的交替量词量化的是实数，属于二阶算术。
@@ -321,7 +321,7 @@ $\lim(Y)<\PTO(\text{Thin Gap}_1)<W=\sup_{k\ge1}\PTO(\text{Thin Gap}_k).$
 这个理论的证明论序数给出了[弱 $\omega$-Y](#omega-y) 的上界。能否在这一理论中证明整个 [BLBMS](#blbms) 良序仍未解决。图中两种矩阵记号共用的色带横跨此处。`,
         links: [['三阶概括的等号', IBLP + 'lean/ZThree/Equality.lean'], ['弱 ω-Y 的上界', IBLP + 'lean/KPLevels/Location.lean']]
     });
-    A('pi22-ca0', 4.75, 'up', 2, 'theory', R`$\PTO(\Pi^2_2\CA)$`, {
+    A('pi22-ca0', 5.68, 'up', 2, 'theory', R`$\PTO(\Pi^2_2\CA)$`, {
         search: 'Π²₂-CA₀ Pi22 三阶概括',
         title: R`$\PTO(\Pi^2_2\CA)$ 与三阶量词交替`,
         body: R`在第三阶全称量词块之后再允许一个第三阶存在量词块，就得到这里的概括片段。
@@ -329,7 +329,7 @@ $\lim(Y)<\PTO(\text{Thin Gap}_1)<W=\sup_{k\ge1}\PTO(\text{Thin Gap}_k).$
 [BLBMS v2](#blbms) 的全域良序证明用到了这一层。结合 [BTBMS](#btbms) 的截点定理，两个系统的极限都严格低于这个地标。这个上界仍可能改进。`,
         links: [['三阶概括的等号', IBLP + 'lean/ZThree/Equality.lean'], ['BLBMS 三阶上界', COLB + 'research/blbms/well-ordering.zh-CN.md']]
     });
-    A('z3', 5, 'up', 0, 'theory', R`$\PTO(Z_3)$`, {
+    A('z3', 6, 'up', 0, 'theory', R`$\PTO(Z_3)$`, {
         old: [115], search: 'Z₃ 三阶算术', title: R`$\PTO(Z_3)$ 与三阶算术`,
         facts: [['lean', R`$\PTO(Z_3)=R(030)$，即 [iBLP (030)](#iblp) 的严格初段序型。`]],
         body: R`$Z_3$ 的三类对象是自然数、自然数集和自然数集的集合。三阶算术对其语言的所有公式采用概括公理。这里允许三类参数，基底中有归纳与外延性，无额外的选择公理。
@@ -337,11 +337,11 @@ $\lim(Y)<\PTO(\text{Thin Gap}_1)<W=\sup_{k\ge1}\PTO(\text{Thin Gap}_k).$
 每份证明只涉及有限层的概括，因此 $\PTO(Z_3)=\sup_{n\ge1}\PTO(\Pi^2_n\CA)$。`,
         links: [['三阶等号', IBLP + 'lean/ZThree/Equality.lean'], ['全部有限层', IBLP + 'lean/ZThree/AllLevels.lean']]
     });
-    A('z-omega', 6, 'up', 0, 'theory', R`$\PTO(Z_\omega)$`, {
+    A('z-omega', 7, 'up', 0, 'theory', R`$\PTO(Z_\omega)$`, {
         old: [116], aliases: ['Zw', 'Zomega'], title: R`$\PTO(Z_\omega)$ 与全部有限阶算术`,
         body: R`$Z_\omega$ 是所有有限阶算术 $Z_n$ 的并。每份证明只用到有限多阶，因此 $\PTO(Z_\omega)=\sup_{1\le n<\omega}\PTO(Z_n)$。`
     });
-    A('dqdn', 6, 'down', 4, 'notation', 'DQDN', {
+    A('dqdn', 7, 'down', 4, 'notation', 'DQDN', {
         old: [129], pos: 'guess', title: 'DQDN：按需查询图列记号',
         facts: [
             ['proved', R`标准域按字典序良序，且 $\lim(\mathrm{DQDN})\ge\PTO(Z_\omega)$。`],
@@ -357,7 +357,7 @@ $\lim(Y)<\PTO(\text{Thin Gap}_1)<W=\sup_{k\ge1}\PTO(\text{Thin Gap}_k).$
         links: [['定义与字典序', COLB + 'notations/DQDN/definition.zh-CN.md'], ['标准域良序证明', COLB + 'proofs/paper/dqdn-well-ordering.zh-CN.md'],
             ['Z_ω 下界', COLB + 'research/dqdn/girard-oracle-bridge.zh-CN.md'], ['小序数的列数', COLB + 'research/dqdn/small-ordinals.zh-CN.md']]
     });
-    A('loader', 6, 'down', 1, 'number', 'Loader 数', {
+    A('loader', 7, 'down', 1, 'number', 'Loader 数', {
         old: [117], prio: 1, pos: 'guess', title: R`Loader 数 $D^5(99)$`,
         body: R`$D$ 是 Ralph Loader 在 2001 年 Bignum Bakeoff 获奖 C 程序中的函数。$D^5(99)$ 是比赛使用的记法，表示以 99 为初始参数嵌套调用五次。函数还会读取全局变量。
 
@@ -366,7 +366,7 @@ $\lim(Y)<\PTO(\text{Thin Gap}_1)<W=\sup_{k\ge1}\PTO(\text{Thin Gap}_k).$
 页面以有类型程序作参照，把它与 [$Z_\omega$](#z-omega) 和 [DQDN](#dqdn) 对齐。比赛给出的是一个确定的有限整数，没有由此算出 D 在快速增长层级中的精确下标。`,
         links: [['Bignum Bakeoff 结果与 loader.c', 'https://djm.cc/bignum-results.txt']]
     });
-    A('zermelo', 6.08, 'up', 2, 'theory', R`$\PTO(Z)$`, {
+    A('zermelo', 7.08, 'up', 2, 'theory', R`$\PTO(Z)$`, {
         title: R`$\PTO(Z)$ 与 Zermelo 集合论`, search: 'Zermelo 策梅洛 Z集合论',
         body: R`这里的 $Z$ 指有完整分离和正则公理的 Zermelo 集合论，不加替换和选择公理。它和 $Z_2$、$Z_3$、$Z_\omega$ 的下标记法容易混淆，后面三者是不同阶的算术。
 
@@ -377,7 +377,7 @@ $Z$ 能为每个自然数 $n$ 构造自然数集的第 $n$ 次幂集。把这些
     });
     var FR0 = COLB + 'research/zw-design/07-related/free-return/';
     var FR = COLB + 'research/free-return/';
-    A('free-return', 6, 'down', 2, 'notation', 'Free Return', {
+    A('free-return', 7, 'down', 2, 'notation', 'Free Return', {
         title: R`Free Return 与 $Z_\omega$`, aliases: ['Free Return Zw', 'Free Return Zω', 'Free Return Zω版'],
         search: '自由返回 原版 物理高度 有限阶算术',
         facts: [
@@ -401,7 +401,7 @@ $Z$ 能为每个自然数 $n$ 构造自然数集的第 $n$ 次幂集。把这些
         links: [['原版规则与各层对应', FR0 + 'README.zh-CN.md'], ['自由返回树的设计沿革', COLB + 'research/zw-design/history.zh-CN.md'], ['序数版程序', FR0 + 'children.py'],
             ['序型推导', FR0 + 'exact.zh-CN.md'], ['数值版的增长', FR0 + 'growth.zh-CN.md']]
     });
-    A('free-return-omega', 6.55, 'down', 2, 'notation', 'ω-Free Return', {
+    A('free-return-omega', 7.55, 'down', 2, 'notation', 'ω-Free Return', {
         title: 'ω-Free Return 的对角线', pos: 'guess', aliases: ['Free Return 对角线版', 'Wω', 'W_omega', 'F(n,n)', 'diagonal', 'Free Return ω'],
         search: '自由返回 批内编号 对角线 Zermelo',
         facts: [
@@ -430,12 +430,12 @@ $Z$ 能为每个自然数 $n$ 构造自然数集的第 $n$ 次幂集。把这些
     });
 
     // ---------- 不可计算段 ----------
-    A('bb', 13, 'down', 0, 'func', R`$\BB(n)$`, {
+    A('bb', 14, 'down', 0, 'func', R`$\BB(n)$`, {
         old: [121], title: R`忙碌海狸 $\BB(n)$`,
         body: R`从全空纸带开始，考虑所有恰有 $n$ 个非停机状态、使用两种符号的确定型图灵机。在最终停机的机器中，取停机前运行步数的最大值，就是 $\BB(n)$。每个值都是有限的，整个函数不可计算。`,
         links: [['Champions：各状态数的纪录机器与已知步数', 'https://wiki.bbchallenge.org/wiki/Champions']]
     });
-    A('golf', 13, 'down', 3, 'topic', '大数高尔夫', {
+    A('golf', 14, 'down', 3, 'topic', '大数高尔夫', {
         old: [131], title: '大数高尔夫：有限长度的程序最多能输出多大',
         body: R`用尽可能短的程序输出尽可能大的数。2001 年的 Bignum Bakeoff 把 C 程序限制在 512 个非空白字符内，[Loader 数](#loader)就出自那场比赛。
 
@@ -444,7 +444,7 @@ $Z$ 能为每个自然数 $n$ 构造自然数集的第 $n$ 次幂集。把这些
 现实里的高尔夫比的是在可计算的范围内能走多远。本页收了一个例子：[SRD](#srd) 词条里的 226 字符程序。`,
         links: [['Bignum Bakeoff 档案', 'https://www.djm.cc/dmoews.html'], ['Busy beavers and Kolmogorov complexity', 'https://arxiv.org/abs/1703.05170']]
     });
-    A('rayo', 14, 'down', 0, 'func', R`$\mathrm{Rayo}(n)$`, {
+    A('rayo', 15, 'down', 0, 'func', R`$\mathrm{Rayo}(n)$`, {
         old: [122], title: R`拉约函数 $\mathrm{Rayo}(n)$`,
         body: R`固定一阶集合论的语言和符号计数。考虑使用少于 $n$ 个符号、只有一个自由变量、且在预定解释中恰好定义一个自然数的公式。比这些自然数都大的最小自然数，便是这个约定下的 $\mathrm{Rayo}(n)$。
 
@@ -453,7 +453,7 @@ Rayo 在 2007 年“大数对决”的最终定义取 $n=10^{100}$，用外部�
     });
 
     // ---------- 矩阵记号 ----------
-    A('btbms', 4.36, 'down', 2, 'notation', 'BTBMS', {
+    A('btbms', 5.16, 'down', 2, 'notation', 'BTBMS', {
         old: [128], pos: 'guess', band: ['e0mn', 'pi22-ca0'], search: 'Bubby3 BTBM Asheep233 Mahlo TR0 TR₀ SRD ()(1^(2,1))(2)',
         title: 'BTBMS 的标准域与公理上界',
         reps: [
@@ -479,7 +479,7 @@ Rayo 在 2007 年“大数对决”的最终定义取 $n=10^{100}$，用外部�
         links: [['BTBMS 标准域、定理与 Lean 依赖', 'https://github.com/zball-bz/btbms-formalization'], ['域内 SRD 候选的已证方向', 'sources/srd-btbms.html'], ['BTBMS 极限在 BLBMS 的位置', COLB + 'research/blbms/btbms-cut.zh-CN.md'],
             ['NER 默认展开规则', 'https://github.com/SmileLee-lyx/ne-rewritten/blob/master/src/notations/BM-like/BTBM.ts']]
     });
-    A('blbms', 4.61, 'down', 2, 'notation', 'BLBMS', {
+    A('blbms', 5.5, 'down', 2, 'notation', 'BLBMS', {
         old: [133], pos: 'guess', band: ['e0mn', 'pi22-ca0'],
         title: 'BLBMS v2 的极限与良序上界', search: '142857cs Asheep233 BTBMS ()(1^(2))(2)',
         facts: [
@@ -502,7 +502,7 @@ $\lim(\mathrm{BTBMS})=\left|()(1^{(2)})(2)\right|_{\mathrm{BLBMS}}$。右侧是�
     });
 
     // ---------- iBLP 与 Laver 表 ----------
-    A('iblp', 5, 'down', 1, 'notation', 'iBLP (030)', {
+    A('iblp', 6, 'down', 1, 'notation', 'iBLP (030)', {
         old: [111], emphasis: true, prio: 3, search: 'BLP basic laver pattern DEN2',
         title: 'iBLP (030) 与三阶算术',
         facts: [
@@ -540,7 +540,7 @@ $\lim(\mathrm{BTBMS})=\left|()(1^{(2)})(2)\right|_{\mathrm{BLBMS}}$。右侧是�
     var comparison = R`固定一个 [$I_3$](#zfc-i3) 嵌入 $j$。把生成的临界点从 $\gamma_0$ 开始递增编号，记 $\kappa_i=j^i(\gamma_0)$，$J_1=j$，$J_{a+1}=J_a(j)$。嵌入之间的括号表示作用运算。
 
 若 $J_a(\gamma_t)=\gamma_s$，则第 $a$ 行周期首次达到 $2^{t+1}$ 的表阶为 $s+1$。图中比较的是这些有限下标和表阶。它们在 2-huge 与 3-huge 之间的位置是估计。`;
-    A('blp-25', 9.725, 'down', 4, 'number', R`$(J_{11}(J_3))(J_7)(\kappa_2)$`, {
+    A('blp-25', 10.725, 'down', 4, 'number', R`$(J_{11}(J_3))(J_7)(\kappa_2)$`, {
         pos: 'guess', focus: 12500, title: '25 行基本 Laver 模式的端点', search: 'BLP 25 J11 J3 J7 κ2 γ2 kappa2',
         body: R`先把 $J_{11}$ 作用于 $J_3$，再把所得嵌入作用于 $J_7$，最后求 $\kappa_2=\gamma_2$ 的像。写 $(J_{11}(J_3))(J_7)(\kappa_2)=\gamma_r$。在这个端点能实现一份 25 行的基本 Laver 模式 $P_{25}$。用 Qi 的递归函数 $f$ 表示，就有
 
@@ -551,7 +551,7 @@ $$r\ge 2^{f(P_{25},8)}.$$
 ` + comparison,
         links: [['25 行模式与下标', LAVER + '/blob/main/laver_table_lower_bounds/lower_endpoints/blp.zh-CN.md'], ['端点次序', endpoints]]
     });
-    A('blp-tower', 9.731, 'down', 4, 'number', R`$(J_{11}(J_3))(J_7)(\gamma_3)$`, {
+    A('blp-tower', 10.731, 'down', 4, 'number', R`$(J_{11}(J_3))(J_7)(\gamma_3)$`, {
         pos: 'guess', focus: 12500, title: 'BMS 指数塔下界的端点', search: 'BLP BMS 塔 J11 J3 J7 γ3 gamma3',
         body: R`把 [$\kappa_2$ 处的端点](#blp-25) 的最后一个参数换成 $\gamma_3$。写 $(J_{11}(J_3))(J_7)(\gamma_3)=\gamma_s$，则按下界证明中的基本列有
 
@@ -562,7 +562,7 @@ $$s>F_{\varepsilon_{\lim(\mathrm{BMS})+1}}(6).$$
 ` + comparison,
         links: [['塔下界证明', LAVER + '/blob/main/laver_table_lower_bounds/lower_endpoints/bms.zh-CN.md'], ['端点次序', endpoints]]
     });
-    A('j13-gamma16', 9.737, 'down', 3, 'number', R`$J_{13}(\gamma_{16})$`, {
+    A('j13-gamma16', 10.737, 'down', 3, 'number', R`$J_{13}(\gamma_{16})$`, {
         pos: 'guess', focus: 11000, title: R`$J_{13}(\gamma_{16})$ 的临界点下标`, aliases: ['q(13,17)', 'j13y16'],
         facts: [
             ['cond', R`在 $I_3$ 下写 $J_{13}(\gamma_{16})=\gamma_h$，则 $h=q(13,17)-1$。这个下标大于 [$(J_{11}(J_3))(J_7)(\gamma_3)$](#blp-tower) 的下标，小于 [$J_{11}(\kappa_3)$](#j11-kappa3) 的下标。`]
@@ -572,7 +572,7 @@ $$s>F_{\varepsilon_{\lim(\mathrm{BMS})+1}}(6).$$
 ` + comparison,
         links: [['端点次序', endpoints], ['共同入口，式 (4)', LAVER + '/blob/main/laver_table_lower_bounds/lower_endpoints/endpoints.zh-CN.md']]
     });
-    A('j11-kappa3', 9.743, 'down', 4, 'number', R`$J_{11}(\kappa_3)$`, {
+    A('j11-kappa3', 10.743, 'down', 4, 'number', R`$J_{11}(\kappa_3)$`, {
         pos: 'guess', focus: 12500, title: R`$J_{11}(\kappa_3)$ 与第 11 行第 16 列`, aliases: ['q(11,5)'],
         body: R`$\kappa_3=\gamma_4$，所以这个端点的下标为 $q(11,5)-1$。在 $I_3$ 下，它介于 [$J_{13}(\gamma_{16})$](#j13-gamma16) 和 $J_6(\kappa_2)$ 的下标之间。
 
@@ -581,7 +581,7 @@ $$s>F_{\varepsilon_{\lim(\mathrm{BMS})+1}}(6).$$
 ` + comparison,
         links: [['第 11 行第 8 列', LAVER + '/blob/main/exact-values/j11-gamma3/README.md'], ['Dougherty 的次序表', 'https://arxiv.org/pdf/math/9205202#page=24']]
     });
-    A('q63', 9.749, 'down', 3, 'number', R`$q(6,3)$`, {
+    A('q63', 10.749, 'down', 3, 'number', R`$q(6,3)$`, {
         pos: 'guess', focus: 10500, title: '第 6 行周期首次达到 8 的表阶', aliases: ['J6(k2)', 'J6(κ2)'],
         body: R`第 6 行第 4 列首次非零时，表阶正好是 $q(6,3)$。在 $I_3$ 下，写 $J_6(\kappa_2)=\gamma_f$，则 $q(6,3)=f+1$。
 
@@ -594,14 +594,14 @@ $$q(6,3)<q(6,4)=q(5,3)<q(5).$$
 ` + comparison,
         links: [['第 6 行与第 13 行的下标比较', LAVER + '/blob/main/busy-beaver/row6-25x2/proof.zh-CN.md'], ['高段的端点比较', endpoints], ['逐级结论', dj]]
     });
-    A('q53', 9.755, 'down', 4, 'number', R`$q(5,3)$`, {
+    A('q53', 10.755, 'down', 4, 'number', R`$q(5,3)$`, {
         pos: 'guess', focus: 11000, title: '第 5 行周期首次达到 8 的表阶', aliases: ['J5(k2)', 'J5(κ2)'],
         body: R`第 5 行的周期首次达到 8 时，第 6 行的周期恰好首次达到 16。在 $I_3$ 下，$J_5(\kappa_2)$ 的下标就是 $q(5,3)-1$。第 5 行再翻倍到周期 16 时，就到了首行周期为 32 的 [$q(5)$](#q5)。
 
 ` + comparison,
         links: [['第 5 行与首行的关系', endpoints], ['临界点次序', 'https://arxiv.org/pdf/math/9205202#page=24']]
     });
-    A('q5', 9.765, 'down', 2, 'number', R`$q(5)$`, {
+    A('q5', 10.765, 'down', 2, 'number', R`$q(5)$`, {
         old: [112], focus: 8400, prio: 3, pos: 'guess', title: R`$q(5)$ 与首行周期 32`,
         facts: [
             ['cond', R`ZFC 加上存在 [4-huge 基数](#huge-4) 就能证明 $q(5)$ 存在。`],
@@ -632,7 +632,7 @@ $u_3$ 首次非零在第 5 阶，此时值为 16。以后各阶投影到这阶�
 对第 $m$ 阶表，把表项编号为模 $2^m$ 的余数。如果第 11 行第 16 列非零，它的二进赋值严格介于 $F_{\lim(\mathrm{BMS})+1}(120)$ 与 $m$ 之间。二进赋值指这个整数能被 2 连续整除多少次。这个界也已形式化。`,
         links: [['Dougherty–Jech，第 9 节', dj], ['证明编码与符号预算', 'https://github.com/apgoucher/q5_bounds'], ['见证下界定理', 'https://github.com/apgoucher/q5_bounds/blob/4997b0cf25f2ae8cf2633c07cab80b379aacd09c/Q5Bounds.lean'], ['有限表证明', LAVER + '/blob/main/q5/README.md']]
     });
-    A('laver-table', 9.82, 'down', 1, 'func', 'Laver Table', {
+    A('laver-table', 10.82, 'down', 1, 'func', 'Laver Table', {
         old: [113], focus: 3200, search: 'Laver表 有限表 LT 反射 q(n) WHOLENESS WA0', pos: 'guess', title: 'Laver Table 与首行周期',
         facts: [
             ['proved', R`首行周期第一次达到 $1,2,4,8,16$ 时，表阶依次为 $0,2,3,5,9$。`],
@@ -663,7 +663,7 @@ $\mathrm{PA}\vdash \mathrm{LT}\ \longleftrightarrow\ \mathrm{RFN}^{\mathrm{arith
         links: [['Hu 的论文', 'https://hexagonmath.org/2612.03816v1'], ['反射等价', LT + 'Equivalence.lean'], ['增长定理', LT + 'Growth.lean'],
             ['首行周期与第 16 列', LAVER + '/blob/main/q5/README.zh-CN.md'], ['Laver Table 结果总览', LAVER], ['Dougherty，Critical points…II', 'https://arxiv.org/abs/math/9503204'], ['Biane，Laver tables and combinatorics', 'https://arxiv.org/abs/1810.00548']]
     });
-    A('lty-1', 9.98, 'down', 4, 'notation', R`$\mathrm{LTY}_1$`, {
+    A('lty-1', 10.98, 'down', 4, 'notation', R`$\mathrm{LTY}_1$`, {
         aliases: ['LTY1'], search: '洛天依 Laver Table yarn', pos: 'guess', focus: 4300,
         title: R`$\mathrm{LTY}_1$ 与嵌入序列`,
         facts: [
@@ -680,7 +680,7 @@ $\mathrm{PA}\vdash \mathrm{LT}\ \longleftrightarrow\ \mathrm{RFN}^{\mathrm{arith
 [一般的 LTY](#lty) 还要递归构造多层序列。`,
         links: [['Andretta–Dimonte，第一次直极限', 'https://arxiv.org/pdf/1712.03877#page=9'], ['Qi，命题 4.8 与定义 4.13', 'https://arxiv.org/html/2501.06733v5#S4']]
     });
-    A('lty', 10.02, 'down', 4, 'notation', R`$\mathrm{LTY}_n$`, {
+    A('lty', 11.02, 'down', 4, 'notation', R`$\mathrm{LTY}_n$`, {
         old: [114], aliases: ['LTY', 'LTYn'], pos: 'guess', focus: 4300, search: '洛天依 Laver Table yarn', title: 'LTY 与多个 Laver 表的临界点',
         body: R`Renrui Qi 的 Laver Table Yarn 把不同嵌入产生的临界点放在一起。《Notes on Laver Tables》定理 4.3 证明，对于每条满足文中可计算性条件的递增嵌入序列，临界点并集的序型是可计算序数。
 

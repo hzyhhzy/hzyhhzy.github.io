@@ -1,4 +1,4 @@
-// 大数阶梯：可横向缩放的主轴画布、标签自动排布、导航条、详情抽屉与搜索。
+// 大数阶梯：横竖两种主轴、标签自动排布、导航条、详情抽屉与搜索。
 (function () {
     'use strict';
 
@@ -20,11 +20,16 @@
     const drawer = $('#drawer'), dBody = $('#d-body'), minimap = $('#minimap');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const ROW = 38, ROW0 = 14, LH = 30, GAP = 8, PAD = 30, K_MAX = 24000;
+    const ROW = 38, ROW0 = 14, LH = 30, GAP = 8, K_MAX = 24000;
     // 各档词条开始显示所需的缩放（像素／格）。0 是主轴地标，1 是特别有名的几个，
     // 较宽的视图会提前显示第二档的 PTO 标签。
     const TIER_K = [0, 0, 260, 620, 1400];
-    const view = { k: 100, ox: 0, W: 0, H: 0, mainY: 200, sel: null, open: false };
+    const modeKey = 'googology-axis-mode';
+    const narrow = () => window.innerWidth <= 760;
+    let preference;
+    try { preference = localStorage.getItem(modeKey); } catch { /* 仍可在本页切换 */ }
+    const autoVertical = () => preference ? preference === 'vertical' : narrow() && innerHeight > innerWidth;
+    const view = { k: 100, ox: 0, length: 0, width: 0, height: 0, mainY: 200, sel: null, open: false, vertical: autoVertical() };
 
     // ---------- 数据准备 ----------
     entries.forEach(e => {
@@ -47,6 +52,7 @@
             el.title = '位置示意，查看词条中的比较依据';
         }
         el.dataset.id = e.id;
+        el.dataset.at = e.x;
         return el;
     }
 
@@ -75,7 +81,19 @@
         (a.tier === 0 ? a.e.x % 2 - b.e.x % 2 : 0));
 
     function measureLabels() {
-        items.forEach(it => { it.w = it.el.offsetWidth; });
+        for (const it of items) {
+            if (it.name) { it.el.classList.remove('stacked'); }
+        }
+        for (const it of items) { it.natural = it.el.offsetWidth; }
+        if (view.vertical) {
+            for (const it of items) {
+                if (it.name && it.natural > view.mainY - ROW0 - GAP) { it.el.classList.add('stacked'); }
+            }
+        }
+        for (const it of items) {
+            it.w = it.el.offsetWidth;
+            it.h = it.el.offsetHeight;
+        }
     }
 
     (function checkData() {
@@ -88,36 +106,75 @@
         });
     }());
 
-    // ---------- 坐标 ----------
+    // ---------- 坐标。X 沿主轴，mainY 是垂直于主轴的偏移。 ----------
     const X = u => view.ox + u * view.k;
     const U = px => (px - view.ox) / view.k;
-    const narrow = () => window.innerWidth <= 760;
-    const effW = () => view.W - (view.open && !narrow() ? drawer.offsetWidth : 0);
-    const fitK = () => (view.W - 2 * PAD) / (AX.max - AX.min);
+    const padding = () => view.vertical ? 18 : 30;
+    const fitK = () => Math.max(1, (view.length - 2 * padding()) / (AX.max - AX.min));
+    const density = () => view.vertical ? 2 : 1;
     function measureStage() {
-        view.W = stage.clientWidth;
-        view.H = stage.clientHeight;
+        const sheet = narrow() && view.open;
+        const width = stage.clientWidth - (view.open && !sheet ? drawer.offsetWidth : 0);
+        const remeasure = width !== view.width || stage.classList.contains('vertical') !== view.vertical;
+        view.width = width;
+        view.height = stage.clientHeight - (sheet ? drawer.offsetHeight + 6 : 64);
+        view.length = view.vertical ? view.height : width;
+        gfx.style.height = view.vertical ? view.length + 'px' : '';
+        view.mainY = Math.round(view.vertical ? width * (width < 540 ? 0.54 : 0.5) : (view.height + 4) / 2);
+        stage.classList.toggle('vertical', view.vertical);
+        document.querySelectorAll('[data-mode]').forEach(b => {
+            b.setAttribute('aria-pressed', String((b.dataset.mode === 'vertical') === view.vertical));
+        });
+        if (remeasure) { measureLabels(); }
     }
 
     function clampView() {
         view.k = clamp(view.k, fitK(), K_MAX);
-        const w = effW(), lo = w - PAD - AX.max * view.k, hi = PAD - AX.min * view.k;
+        const w = view.length, lo = w - padding() - AX.max * view.k, hi = padding() - AX.min * view.k;
         view.ox = lo > hi ? (lo + hi) / 2 : clamp(view.ox, lo, hi);
     }
 
     // ---------- 标签排布 ----------
+    // left、span 沿轴，top、depth 垂直于主轴。竖排时文字始终正读。
+    function placeVertical(it, px, column) {
+        const leftSide = it.side === 'up';
+        const space = (leftSide ? view.mainY : view.width - view.mainY) - GAP;
+        const scale = Math.min(1, (space - ROW0) / it.w);
+        const depth = it.w * scale, span = it.h * scale;
+        const start = clamp(px - span / 2, 4, view.length - 4 - span);
+        // 优先贴近中轴，允许小幅上下错位。宽屏还可向外排。
+        const spacing = view.dense ? 2 : 5;
+        const gaps = view.k < 50 && it.tier ? [] : column.map(b => b.gap + b.depth + GAP).sort((a, b) => a - b);
+        for (const gap of [ROW0, ...gaps]) {
+            if (gap + depth > space + 0.1) { break; }
+            for (const shift of [0, -9, 9, -18, 18]) {
+                const left = start + shift;
+                if (left < 3 || left + span > view.length - 3) { continue; }
+                if (column.some(b => left < b.left + b.span + spacing && left + span + spacing > b.left &&
+                    gap < b.gap + b.depth + GAP && gap + depth + GAP > b.gap)) { continue; }
+                const top = leftSide ? view.mainY - gap - depth : view.mainY + gap;
+                Object.assign(it, { left, span, top, depth, scale, gap, row: 1 });
+                column.push(it);
+                return;
+            }
+        }
+    }
+
     function layout() {
-        const width = effW();
-        const sheet = narrow() && view.open;
-        const height = view.H - (sheet ? drawer.offsetHeight : 0);
-        const bottom = height - (sheet ? 6 : 64);
-        view.mainY = Math.round((bottom + 4) / 2);
+        const dense = view.vertical && view.k < 35;
+        if (view.dense !== dense) {
+            view.dense = dense;
+            stage.classList.toggle('dense', dense);
+            measureLabels();
+        }
+        const width = view.length, bottom = view.height;
         const rows = { up: [], down: [] };
-        const maxRows = view.k < 100 ? 3 : view.k < TIER_K[2] ? 4 : Infinity;
+        const zoom = view.k * density();
+        const maxRows = zoom < 100 ? 3 : zoom < TIER_K[2] ? 4 : Infinity;
         const placed = [];
         // 窄屏优先保留选中标签和同刻度的对照项，包括双色标签的任一半。
         const selected = byId.get(view.sel);
-        const base = view.k < 60 ? compactItems : items;
+        const base = zoom < 60 ? compactItems : items;
         const order = selected ? [
             selected.item,
             ...base.filter(it => it !== selected.item && it.e.x === selected.x),
@@ -125,12 +182,18 @@
         ] : base;
         for (const it of order) {
             it.row = 0;
-            const showTheory = it.tier === 2 && !it.e.focus && it.e.label.includes('\\PTO') && view.k >= 100 && bottom > 440;
-            if (!showTheory && it !== selected?.item && it.e !== selected && view.k < TIER_K[it.tier]) { continue; }
+            const showTheory = it.tier === 2 && !it.e.focus && it.e.label.includes('\\PTO') && zoom >= 100 && bottom > 440;
+            if (!showTheory && it !== selected?.item && it.e !== selected && zoom < TIER_K[it.tier]) { continue; }
             const px = X(it.e.x);
             if (px < 0 || px > width) { continue; }
             // 同刻度可以上下对照。异侧的引线互不遮挡，可以排得更近。
-            if (it.tier && placed.some(p => p.x !== px && Math.abs(px - p.x) < (p.side === it.side ? 14 : 8))) { continue; }
+            const across = view.vertical ? 3 : 8;
+            if (it.tier && placed.some(p => p.x !== px && Math.abs(px - p.x) < (p.side === it.side ? 14 : across))) { continue; }
+            if (view.vertical) {
+                placeVertical(it, px, rows[it.side]);
+                if (it.row) { placed.push({ x: px, side: it.side }); }
+                continue;
+            }
             const left = clamp(px - it.w / 2, GAP, width - it.w - GAP);
             const right = left + it.w;
             for (let row = 0; row < maxRows; row++) {
@@ -142,6 +205,7 @@
                 occupied.push({ left, right });
                 placed.push({ x: px, side: it.side });
                 it.row = row + 1; it.left = left; it.top = top;
+                it.span = it.w; it.depth = LH; it.scale = 1;
                 break;
             }
         }
@@ -153,7 +217,8 @@
                 if (!it.hidden) { it.parts.forEach(p => p.classList.add('off')); it.hidden = true; }
                 return;
             }
-            it.el.style.transform = 'translate(' + Math.round(it.left) + 'px,' + Math.round(it.top) + 'px)';
+            const x = view.vertical ? it.top : it.left, y = view.vertical ? it.left : it.top;
+            it.el.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px) scale(' + it.scale + ')';
             for (const p of it.parts) {
                 if (it.hidden) { p.classList.remove('off'); }
                 p.classList.toggle('sel', p.dataset.id === view.sel);
@@ -166,7 +231,7 @@
     const f1 = v => Math.round(v * 10) / 10;
 
     function draw() {
-        const W = view.W, y0 = view.mainY, fx = X(AX.theoryStart), s = [];
+        const W = view.length, y0 = view.mainY, fx = X(AX.theoryStart), s = [];
         const x0 = X(0), gapA = X(AX.gap[0]), gapB = X(AX.gap[1]), xEnd = X(AX.end);
 
         s.push('<defs><linearGradient id="axg" gradientUnits="userSpaceOnUse" x1="' + f1(x0) + '" x2="' + f1(fx) +
@@ -202,30 +267,34 @@
             const y = y0, sel = e.id === view.sel || e.item.name?.id === view.sel;
             [e.item, e.subItem].forEach(it => {
                 if (!it || !it.row) { return; }
-                const up = it.side === 'up', lx = clamp(px, it.left + 10, it.left + it.w - 10);
-                stems.push('<line class="stem type-' + G.labelType(e, it.sub) + (sel ? ' sel' : '') + (e.tier === 0 ? ' lm' : '') + '" x1="' + f1(px) + '" y1="' + f1(y + (up ? -4 : 4)) +
-                    '" x2="' + f1(lx) + '" y2="' + f1(up ? it.top + LH : it.top) + '"/>');
+                const up = it.side === 'up', lx = view.vertical ? it.left + it.span / 2 : clamp(px, it.left + 10, it.left + it.span - 10);
+                stems.push('<line data-at="' + e.x + '" class="stem type-' + G.labelType(e, it.sub) + (sel ? ' sel' : '') + (e.tier === 0 ? ' lm' : '') + '" x1="' + f1(px) + '" y1="' + f1(y + (up ? -4 : 4)) +
+                    '" x2="' + f1(lx) + '" y2="' + f1(up ? it.top + it.depth : it.top) + '"/>');
             });
             // 同坐标只画一个刻度。点归上方可见的 PTO，选中下方对照时也保留理论刻度。
-            const primary = e.item.row && e.label.includes('\\PTO');
+            const primary = (e.item.row || e.tier === 0) && e.label.includes('\\PTO');
             const rank = (primary ? 200 : 0) + (sel ? 100 : 0) + (e.item.row ? 10 : 0) - e.tier;
             if (!points.has(e.x) || rank > points.get(e.x).rank) { points.set(e.x, { e, rank }); }
         });
         const pins = [];
         for (const { e } of points.values()) {
             const px = X(e.x), y = y0, sel = e.x === selectedX;
+            // 副刻度太靠近整数格时保留引线，避免两个圆点叠在一起。
+            if (e.tier && !sel && Math.abs(e.x - Math.round(e.x)) * view.k < 11) { continue; }
             const title = '<title>' + M.esc(e.plain) + '</title>';
             if (e.item.row || (e.subItem && e.subItem.row) || e.tier === 0) {
                 pins.push({ priority: sel ? -1 : e.tier, html: '<circle class="mk hit t' + e.tier + ' type-' + G.labelType(e) + (e.pos === 'guess' ? ' guess' : '') + (sel ? ' sel' : '') + '" data-id="' + e.id +
-                    '" r="' + (e.tier === 0 ? 8.5 : (e.tier === 1 ? 5.5 : 4.5)) + '" cx="' + f1(px) + '" cy="' + f1(y) + '">' + title + '</circle>' });
-            } else if (view.k >= 100 && TIER_K[e.tier] <= view.k * 3) {
+                    '" data-at="' + e.x + '" r="' + (e.tier === 0 ? Math.min(8.5, view.k * 0.33) : (e.tier === 1 ? 5.5 : 4.5)) + '" cx="' + f1(px) + '" cy="' + f1(y) + '">' + title + '</circle>' });
+            } else if (view.k * density() >= 100 && TIER_K[e.tier] <= view.k * density() * 3) {
                 // 只提示再放大一两步就会出现的词条，更深的层级先不画。
                 marks.push('<rect class="hit" data-id="' + e.id + '" x="' + f1(px - 3.5) + '" y="' + f1(y - 10) + '" width="7" height="20">' + title + '</rect>' +
                     '<line class="tick" x1="' + f1(px) + '" x2="' + f1(px) + '" y1="' + f1(y - 5) + '" y2="' + f1(y + 5) + '"/>');
             }
         }
         pins.sort((a, b) => b.priority - a.priority);
-        gfx.innerHTML = s.join('') + stems.join('') + marks.join('') + pins.map(p => p.html).join('');
+        const drawing = s.join('') + stems.join('') + marks.join('') + pins.map(p => p.html).join('');
+        gfx.innerHTML = view.vertical ? '<g transform="matrix(0 1 1 0 0 0)">' + drawing + '</g>' : drawing;
+        highlight();
     }
 
     // ---------- 导航条 ----------
@@ -240,11 +309,12 @@
         AX.stages.forEach(st => parts.push('<div class="mm-stage" style="left:' + f1(mmX(st.from) + 3) + 'px;width:' +
             f1(mmX(st.to) - mmX(st.from) - 6) + 'px">' + st.name + '</div>'));
         seg('a', 0, AX.theoryStart); seg('b', AX.theoryStart, AX.gap[0]); seg('c', AX.gap[1], AX.end);
-        const compact = mm.w < 430 ? { 'kp-power': 'KPᴾ', zfc: 'ZF' } :
+        const compact = mm.w < 430 ? { 'kp-omega1': 'KP', 'kp-power': 'KPᴾ', zfc: 'ZF', rayo: mm.w < 350 ? 'R' : 'Rayo' } :
+            mm.w < 780 ? { 'kp-omega1': 'KP+ω₁' } :
             mm.w >= 920 ? { woodin: 'Woodin', berkeley: 'Berkeley' } : {};
         AX.marks.forEach(([id, short]) => {
             const e = byId.get(id), x = f1(mmX(e.x));
-            const text = mm.w >= 1900 ? M.inline(e.label) : M.esc(compact[id] || short);
+            const text = mm.w >= 2200 ? M.inline(e.label) : M.esc(compact[id] || short);
             parts.push('<div class="mm-mark" style="left:' + x + 'px"></div><div class="mm-label type-' + G.labelType(e) + '" style="left:' +
                 x + 'px">' + text + '</div>');
         });
@@ -254,14 +324,14 @@
     }
 
     function updateMinimap() {
-        const a = clamp(mmX(U(0)), 2, mm.w - 12), b = clamp(mmX(U(effW())), a + 10, mm.w - 2);
+        const a = clamp(mmX(U(0)), 2, mm.w - 12), b = clamp(mmX(U(view.length)), a + 10, mm.w - 2);
         mm.win.style.left = f1(a) + 'px';
         mm.win.style.width = f1(b - a) + 'px';
     }
 
     function minimapGo(ev) {
         const u = mmU(ev.clientX - minimap.getBoundingClientRect().left);
-        view.ox = effW() / 2 - u * view.k;
+        view.ox = view.length / 2 - u * view.k;
         clampView();
         schedule();
     }
@@ -295,7 +365,7 @@
     function flyTo(u, k, px) {
         stopFly();
         k = clamp(k, fitK(), K_MAX);
-        px = px == null ? effW() / 2 : px;
+        px = px == null ? view.length / 2 : px;
         const k0 = view.k, c0 = U(px), t0 = performance.now(), dur = reduced ? 0 : 460;
         const step = now => {
             const t = dur ? Math.min(1, (now - t0) / dur) : 1;
@@ -310,7 +380,7 @@
     }
 
     function overview() {
-        flyTo((AX.min + AX.max) / 2, fitK(), view.W / 2);
+        flyTo((AX.min + AX.max) / 2, fitK(), view.length / 2);
     }
 
     // ---------- 详情抽屉 ----------
@@ -361,6 +431,7 @@
         const wasOpen = view.open;
         view.open = true;
         drawer.hidden = false;
+        measureStage();
         return wasOpen;
     }
 
@@ -371,8 +442,8 @@
         const nb = neighbours(e);
         showDrawer(whereOf(e), entryHtml(e), nb[0], nb[1]);
         if (!quiet) { history.replaceState(null, '', '#' + id); }
-        const px = X(e.x), k = Math.max(view.k, TIER_K[e.tier] * 1.25, e.focus || 0, narrow() ? 155 : 0);
-        if (k > view.k * 1.01 || px < 90 || px > effW() - 90) { flyTo(e.x, k); } else { clampView(); schedule(); }
+        const px = X(e.x), k = Math.max(view.k, TIER_K[e.tier] * 1.25 / density(), (e.focus || 0) / density(), narrow() ? 155 / density() : 0);
+        if (k > view.k * 1.01 || px < 90 || px > view.length - 90) { flyTo(e.x, k); } else { clampView(); schedule(); }
     }
 
     function openGuide() {
@@ -387,6 +458,7 @@
         view.open = false;
         view.sel = null;
         drawer.hidden = true;
+        measureStage();
         history.replaceState(null, '', location.pathname + location.search);
         clampView();
         schedule();
@@ -476,37 +548,63 @@
     document.addEventListener('pointerdown', ev => { if (!ev.target.closest('.search')) { hideSearch(); } });
 
     // ---------- 交互 ----------
+    // 悬停、键盘聚焦和打开详情时，关联同刻度的标签、引线与圆点。
+    let hovered = null, focused = null;
+    function tickOf(node) {
+        const id = node?.closest?.('[data-id]')?.dataset.id;
+        return byId.get(id)?.x ?? null;
+    }
+    function highlight() {
+        const at = hovered ?? focused ?? byId.get(view.sel)?.x;
+        stage.querySelectorAll('.related').forEach(el => el.classList.remove('related'));
+        if (at == null) { return; }
+        stage.querySelectorAll('[data-at="' + at + '"]').forEach(el => el.classList.add('related'));
+    }
+    stage.addEventListener('pointerover', ev => {
+        if (ev.pointerType === 'touch' || ev.buttons) { return; }
+        hovered = tickOf(ev.target);
+        highlight();
+    });
+    stage.addEventListener('pointerleave', () => { hovered = null; highlight(); });
+    stage.addEventListener('focusin', ev => {
+        if (ev.target.matches(':focus-visible')) { focused = tickOf(ev.target); highlight(); }
+    });
+    stage.addEventListener('focusout', () => { focused = null; highlight(); });
+
+    const along = ev => view.vertical ? ev.clientY : ev.clientX;
+    const origin = () => stage.getBoundingClientRect()[view.vertical ? 'top' : 'left'];
+    const distance = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1;
     const ptrs = new Map();
     let dragging = false, suppressClick = false, pinch = 0, startX = 0;
 
     stage.addEventListener('pointerdown', ev => {
         if (ev.target.closest('.zoom') || (ev.pointerType === 'mouse' && ev.button !== 0)) { return; }
         stopFly();
-        ptrs.set(ev.pointerId, ev.clientX);
-        startX = ev.clientX;
+        ptrs.set(ev.pointerId, ev);
+        startX = along(ev);
+        hovered = null;
         dragging = false;
         if (ptrs.size === 2) {
             const xs = Array.from(ptrs.values());
-            pinch = Math.abs(xs[0] - xs[1]) || 1;
+            pinch = distance(xs[0], xs[1]);
             ptrs.forEach((v, id) => stage.setPointerCapture(id));
         }
     });
     stage.addEventListener('pointermove', ev => {
         if (!ptrs.has(ev.pointerId)) { return; }
         const prev = ptrs.get(ev.pointerId);
-        ptrs.set(ev.pointerId, ev.clientX);
-        const left = stage.getBoundingClientRect().left;
+        ptrs.set(ev.pointerId, ev);
         if (ptrs.size === 2) {
-            const xs = Array.from(ptrs.values()), dist = Math.abs(xs[0] - xs[1]) || 1, mid = (xs[0] + xs[1]) / 2 - left;
+            const [a, b] = ptrs.values(), dist = distance(a, b), mid = (along(a) + along(b)) / 2 - origin();
             const u = U(mid);
             view.k = clamp(view.k * dist / pinch, fitK(), K_MAX);
             view.ox = mid - u * view.k;
             pinch = dist;
             dragging = true;
         } else {
-            if (!dragging && Math.abs(ev.clientX - startX) < 5) { return; }
+            if (!dragging && Math.abs(along(ev) - startX) < 5) { return; }
             if (!dragging) { dragging = true; stage.setPointerCapture(ev.pointerId); stage.classList.add('drag'); }
-            view.ox += ev.clientX - prev;
+            view.ox += along(ev) - along(prev);
         }
         clampView();
         schedule();
@@ -524,7 +622,7 @@
         const zoomBtn = ev.target.closest('[data-zoom]');
         if (zoomBtn) {
             const how = zoomBtn.dataset.zoom;
-            if (how === 'fit') { overview(); } else { flyTo(U(effW() / 2), view.k * (how === 'in' ? 1.7 : 1 / 1.7)); }
+            if (how === 'fit') { overview(); } else { flyTo(U(view.length / 2), view.k * (how === 'in' ? 1.7 : 1 / 1.7)); }
             return;
         }
         const hit = ev.target.closest('[data-id]');
@@ -533,7 +631,7 @@
 
     stage.addEventListener('dblclick', ev => {
         if (ev.target.closest('[data-id], .zoom')) { return; }
-        const px = ev.clientX - stage.getBoundingClientRect().left;
+        const px = along(ev) - origin();
         flyTo(U(px), view.k * 2.2, px);
     });
 
@@ -547,7 +645,7 @@
             return;
         }
         const unit = ev.deltaMode === 1 ? 32 : 1;
-        zoomAt(ev.clientX - stage.getBoundingClientRect().left, Math.exp(-ev.deltaY * unit * (ev.ctrlKey ? 0.01 : 0.0017)));
+        zoomAt(along(ev) - origin(), Math.exp(-ev.deltaY * unit * (ev.ctrlKey ? 0.01 : 0.0017)));
     }, { passive: false });
 
     document.addEventListener('keydown', ev => {
@@ -555,15 +653,17 @@
         if (ev.key === '/' && !typing) { ev.preventDefault(); q.focus(); q.select(); return; }
         if (typing) { return; }
         if (ev.key === 'Escape' && view.open) { closeDrawer(); return; }
-        if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+        const arrows = view.vertical ? ['ArrowUp', 'ArrowDown'] : ['ArrowLeft', 'ArrowRight'];
+        if (arrows.includes(ev.key)) {
+            ev.preventDefault();
             stopFly();
-            view.ox += (ev.key === 'ArrowLeft' ? 1 : -1) * effW() * 0.18;
+            view.ox += (ev.key === arrows[0] ? 1 : -1) * view.length * 0.18;
             clampView();
             schedule();
         } else if (ev.key === '+' || ev.key === '=') {
-            zoomAt(effW() / 2, 1.5);
+            zoomAt(view.length / 2, 1.5);
         } else if (ev.key === '-') {
-            zoomAt(effW() / 2, 1 / 1.5);
+            zoomAt(view.length / 2, 1 / 1.5);
         } else if (ev.key === '0') {
             overview();
         }
@@ -571,20 +671,34 @@
 
     // ---------- 启动 ----------
     function resize() {
-        const centre = view.W ? U(effW() / 2) : null;
+        stopFly();
+        const wasFit = view.k <= fitK() + 0.01;
+        const oldLength = view.length;
+        const centre = byId.get(view.sel)?.x ?? U(oldLength / 2);
+        const switchMode = view.vertical !== autoVertical();
+        view.vertical = autoVertical();
+        hovered = focused = null;
         measureStage();
         buildMinimap();
-        if (centre != null) { view.ox = effW() / 2 - centre * view.k; }
+        if (wasFit && !view.sel) { view.k = fitK(); }
+        else if (switchMode) { view.k = clamp(view.k * view.length / oldLength, fitK(), K_MAX); }
+        view.ox = view.length / 2 - centre * view.k;
         clampView();
         render();
     }
 
+    document.querySelectorAll('[data-mode]').forEach(button => {
+        button.addEventListener('click', () => {
+            preference = button.dataset.mode;
+            try { localStorage.setItem(modeKey, preference); } catch { /* 本页仍保留选择 */ }
+            resize();
+        });
+    });
     measureStage();
-    measureLabels();
     buildMinimap();
-    // 宽屏从总览开始；窄屏放不下整条轴，从左端开始。
-    view.k = narrow() ? Math.max(fitK(), 105) : fitK();
-    view.ox = PAD - AX.min * view.k;
+    // 手机上留出足够的行距，点「总览」可随时查看整条轴。
+    view.k = narrow() && (!view.vertical || fitK() < 35) ? (view.vertical ? 76 : 105) : fitK();
+    view.ox = padding() - AX.min * view.k;
     clampView();
     if (!openHash()) { render(); }
     window.addEventListener('resize', resize);

@@ -207,8 +207,10 @@ test('huge landmarks distinguish the scheme and both quantifier orders', () => {
 
 test('high theory landmarks, aligned applications and ordered finite endpoints', () => {
     const x = id => byId.get(id).x;
-    const high = ['z-omega', 'kp-power', 'zfc', 'woodin', 'zfc-i3', 'zfc-i0', 'berkeley'];
-    assert.deepEqual(high.map(x), [6, 7, 8, 9, 10, 11, 12]);
+    const high = ['bms-limit', 'kp-omega1', 'z3', 'z-omega', 'kp-power', 'zfc', 'woodin', 'zfc-i3', 'zfc-i0', 'berkeley'];
+    assert.deepEqual(high.map(x), [4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+    assert.equal(axis.theoryStart, x('kp-omega1'));
+    assert.deepEqual(Array.from(axis.marks, ([id]) => x(id)), Array.from({length: 16}, (_, i) => i));
     for (const id of high) {
         assert.match(byId.get(id).label, /\\PTO\(/, id);
         assert.equal(byId.get(id).tier, 0);
@@ -221,6 +223,8 @@ test('high theory landmarks, aligned applications and ordered finite endpoints',
     function checkOrder(ids) {
         ids.slice(1).forEach((id, i) => assert.ok(x(ids[i]) < x(id), id));
     }
+    checkOrder(['bms-limit', 'tbms', 'srd', 'y-1343', 'y-14', 'y-15', 'y-limit', 'omega-y', 'e0mn',
+        'kp-omega1', 'btbms', 'pi21-ca0', 'blbms', 'pi22-ca0', 'z3']);
     checkOrder(['z-omega', 'zermelo', 'z-rank', 'z-rank-3',
         'z-rank-4', 'z-rank-union', 'z-rank-uniform', 'z-omega-square', 'z-omega-power',
         'kp-power', 'collection-1', 'collection-2', 'collection-3', 'collection-4', 'zfc']);
