@@ -123,6 +123,32 @@ test('upper labels pair PTO with names and keep concrete constructions below', (
     }
 });
 
+test('KP to Z3 reveals both comprehension levels only when they have separate rows', () => {
+    const { placeInColumn } = scope.GOOG;
+    const ids = ['kp-omega1', 'pi21-ca0', 'pi22-ca0', 'z3'];
+    const levels = ids.map(id => byId.get(id));
+    assert.deepEqual(levels.map(e => e.tier), [0, 2, 2, 0]);
+    for (const id of ['y-1343', 'y-14', 'y-15', 'omega-y', 'e0mn']) {
+        assert.ok(byId.get(id).tier > levels[1].tier, id);
+    }
+    const step = axis.tierZoom[2] / 2;
+    const column = [];
+    for (const e of levels) {
+        const anchor = 30 + (e.x - levels[0].x) * step;
+        const item = { span: 30 };
+        assert.ok(placeInColumn(column, item, anchor, step + 60, 6));
+        assert.equal(item.left + item.span / 2, anchor);
+    }
+    // At a smaller zoom two distinct points can be just 22 px apart.
+    const crowded = [];
+    assert.equal(placeInColumn(crowded, { span: 30 }, 10, 200, 6), false);
+    assert.ok(placeInColumn(crowded, { span: 30 }, 70, 200, 6));
+    assert.equal(placeInColumn(crowded, { span: 30 }, 92, 200, 6), false);
+    assert.equal(crowded[0].left, 55);
+    assert.ok(placeInColumn(crowded, { span: 30 }, 70, 200, 6));
+    assert.deepEqual(crowded.map(b => b.left), [37, 73]);
+});
+
 test('named landmarks give definitions and leave programs to their notation entries', () => {
     for (const id of ['googol', 'googolplex', 'epsilon0', 'zeta0', 'gamma0', 'svo', 'lvo', 'bho',
         'bo', 'tfb', 'ebo', 'sso', 'lro', 'tsso', 'sho', 'lrpo']) {

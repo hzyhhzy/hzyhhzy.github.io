@@ -21,9 +21,7 @@
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const ROW = 38, ROW0 = 14, LH = 30, GAP = 8, K_MAX = 24000;
-    // 各档词条开始显示所需的缩放（像素／格）。0 是主轴地标，1 是特别有名的几个，
-    // 较宽的视图会提前显示第二档的 PTO 标签。
-    const TIER_K = [0, 0, 260, 620, 1400];
+    const TIER_K = AX.tierZoom;
     const modeKey = 'googology-axis-mode';
     const narrow = () => window.innerWidth <= 760;
     let preference;
@@ -141,23 +139,10 @@
         const space = (leftSide ? view.mainY : view.width - view.mainY) - GAP;
         const scale = Math.min(1, (space - ROW0) / it.w);
         const depth = it.w * scale, span = it.h * scale;
-        const start = clamp(px - span / 2, 4, view.length - 4 - span);
-        // 优先贴近中轴，允许小幅上下错位。宽屏还可向外排。
-        const spacing = view.dense ? 2 : 5;
-        const gaps = view.k < 50 && it.tier ? [] : column.map(b => b.gap + b.depth + GAP).sort((a, b) => a - b);
-        for (const gap of [ROW0, ...gaps]) {
-            if (gap + depth > space + 0.1) { break; }
-            for (const shift of [0, -9, 9, -18, 18]) {
-                const left = start + shift;
-                if (left < 3 || left + span > view.length - 3) { continue; }
-                if (column.some(b => left < b.left + b.span + spacing && left + span + spacing > b.left &&
-                    gap < b.gap + b.depth + GAP && gap + depth + GAP > b.gap)) { continue; }
-                const top = leftSide ? view.mainY - gap - depth : view.mainY + gap;
-                Object.assign(it, { left, span, top, depth, scale, gap, row: 1 });
-                column.push(it);
-                return;
-            }
-        }
+        it.span = span;
+        if (!G.placeInColumn(column, it, px, view.length, view.dense ? 2 : 6)) { return; }
+        it.top = leftSide ? view.mainY - ROW0 - depth : view.mainY + ROW0;
+        it.depth = depth; it.scale = scale; it.row = 1;
     }
 
     function layout() {
@@ -170,7 +155,7 @@
         const width = view.length, bottom = view.height;
         const rows = { up: [], down: [] };
         const zoom = view.k * density();
-        const maxRows = zoom < 100 ? 3 : zoom < TIER_K[2] ? 4 : Infinity;
+        const maxRows = zoom < TIER_K[2] ? 3 : zoom < TIER_K[3] ? 4 : Infinity;
         const placed = [];
         // 窄屏优先保留选中标签和同刻度的对照项，包括双色标签的任一半。
         const selected = byId.get(view.sel);
@@ -182,8 +167,7 @@
         ] : base;
         for (const it of order) {
             it.row = 0;
-            const showTheory = it.tier === 2 && !it.e.focus && it.e.label.includes('\\PTO') && zoom >= 100 && bottom > 440;
-            if (!showTheory && it !== selected?.item && it.e !== selected && zoom < TIER_K[it.tier]) { continue; }
+            if (it !== selected?.item && it.e !== selected && zoom < TIER_K[it.tier]) { continue; }
             const px = X(it.e.x);
             if (px < 0 || px > width) { continue; }
             // 同刻度可以上下对照。异侧的引线互不遮挡，可以排得更近。
@@ -285,7 +269,7 @@
             if (e.item.row || (e.subItem && e.subItem.row) || e.tier === 0) {
                 pins.push({ priority: sel ? -1 : e.tier, html: '<circle class="mk hit t' + e.tier + ' type-' + G.labelType(e) + (e.pos === 'guess' ? ' guess' : '') + (sel ? ' sel' : '') + '" data-id="' + e.id +
                     '" data-at="' + e.x + '" r="' + (e.tier === 0 ? Math.min(8.5, view.k * 0.33) : (e.tier === 1 ? 5.5 : 4.5)) + '" cx="' + f1(px) + '" cy="' + f1(y) + '">' + title + '</circle>' });
-            } else if (view.k * density() >= 100 && TIER_K[e.tier] <= view.k * density() * 3) {
+            } else if (view.k * density() >= 100 && TIER_K[e.tier] <= view.k * density() * 2) {
                 // 只提示再放大一两步就会出现的词条，更深的层级先不画。
                 marks.push('<rect class="hit" data-id="' + e.id + '" x="' + f1(px - 3.5) + '" y="' + f1(y - 10) + '" width="7" height="20">' + title + '</rect>' +
                     '<line class="tick" x1="' + f1(px) + '" x2="' + f1(px) + '" y1="' + f1(y - 5) + '" y2="' + f1(y + 5) + '"/>');

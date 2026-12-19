@@ -198,7 +198,7 @@ $$\lim(\mathrm{SRD})\le\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)<|Y(1,4)|.$
 一般地，对 $n\ge2$，有 $|Y(1,n+2)|=R(02[n])$。依次令 $n=2,3,\ldots$ 就得到一串在 [普通 Y 极限](#y-limit) 以下共尾的点。换成[弱 $\omega$-Y](#omega-y)，同样写成 $(1,4)$ 的种子已经达到整个普通 Y 的极限。`,
         links: [['Bare Gap 整数点定理', YPTO + 'OneYTruth/BareGap/Exact.lean#L31'], ['iBLP 整数点对应', IBLP + 'lean/JointNext/Integer.lean'], ['普通 Y 的字典序', YLEAN]]
     });
-    A('y-15', 4.4, 'down', 4, 'ordinal', R`$Y(1,5)$`, {
+    A('y-15', 4.4, 'down', 3, 'ordinal', R`$Y(1,5)$`, {
         search: '普通 1-Y Bare Gap 三块',
         facts: [
             ['lean', R`$|Y(1,5)|=R(023)$。`],
@@ -255,7 +255,7 @@ $\kappa_r<|\mathrm{RPD}(1,r+2)|<\kappa_{r+1}.$
             ['BMS 与 Y(1,3) 的参照约定', COLB + 'research/ordinal-comparisons-20260914/README.zh-CN.md'],
             ['弱集合论内的良序证明', COLB + 'proofs/paper/well-ordering.zh-CN.md']]
     });
-    A('omega-y', 4.68, 'down', 2, 'notation', R`$\omega$-Y`, {
+    A('omega-y', 4.68, 'down', 3, 'notation', R`$\omega$-Y`, {
         old: [109], title: R`$\omega$-Y（weak magma）的极限`, search: 'wY omega_Y_weak CWY2 弱 ω-Y',
         facts: [
             ['lean', R`记 $W$ 为弱版的极限。$R(030111)\le W\le \PTO(\Pi^2_1\CA)$，同时 $W\le\PTO(KP_\omega+\exists\omega_1)$。`],
@@ -273,7 +273,7 @@ $\lim(Y)<\PTO(\text{Thin Gap}_1)<W=\sup_{k\ge1}\PTO(\text{Thin Gap}_k).$
             ['CWY2 逐项等价及所用的 ω-Y 引理', COLB + 'proofs/paper/cwy2-equivalence.zh-CN.md'],
             ['普通 ε₀MN 中的目标及严格后代证明', COLB + 'research/order-comparisons/proofs/cwy2-e0mn-cover-20260917/CWY2-wY-le-e0MN.zh-CN.md']]
     });
-    A('e0mn', 4.84, 'down', 2, 'notation', R`$\varepsilon_0\mathrm{MN}$`, {
+    A('e0mn', 4.84, 'down', 3, 'notation', R`$\varepsilon_0\mathrm{MN}$`, {
         old: [126], search: 'e0MN mountain notation M13 RPD ARD ARD2 IPD', title: R`普通 $\varepsilon_0$ 山脉记号`,
         facts: [
             ['proved', R`普通版和搬运隐含系数 1 的 strong 版可以双向保序嵌入，$\lim(\mathrm{strong}\text{-}\varepsilon_0\mathrm{MN})=\lim(\varepsilon_0\mathrm{MN})$。`],

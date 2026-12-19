@@ -2,6 +2,8 @@
 window.GOOG = window.GOOG || {};
 
 GOOG.axis = {
+    // 各档的显示阈值，单位为横排每格的像素数。竖排用一半。
+    tierZoom: [0, 0, 400, 800, 1600],
     min: -0.3,
     max: 15.45,
     theoryStart: 5,
@@ -58,4 +60,22 @@ GOOG.axisLabels = function (entries) {
         if (e.subSide) { labels.push({ e, side: e.subSide, sub: true, name: null }); }
     }
     return labels;
+};
+
+// 竖排每侧只有一列。不同刻度不借用彼此的行，同刻度的多个标签围绕一个点排列。
+GOOG.placeInColumn = function (column, item, anchor, length, spacing) {
+    const group = column.filter(b => b.anchor === anchor);
+    const height = group.reduce((h, b) => h + b.span + spacing, item.span);
+    let start = anchor - height / 2;
+    if (start < 3 || start + height > length - 3) { return false; }
+    if (column.some(b => b.anchor !== anchor && start < b.left + b.span + spacing &&
+        start + height + spacing > b.left)) { return false; }
+    item.anchor = anchor;
+    group.push(item);
+    for (const b of group) {
+        b.left = start;
+        start += b.span + spacing;
+    }
+    column.push(item);
+    return true;
 };
