@@ -190,9 +190,7 @@ $\kappa$ 可以依赖于 $f$。这让一个 Woodin 基数同时控制许多种�
     });
     var orders = [['Hu，命题 17.1', HU + '#page=49']];
     cardinal('huge', 9.82, 1, R`ZFC + $n$-huge，逐级加入公理`, R`n\text{-}\mathrm{huge}`,
-        R`对每个固定的正整数 $n$，给 ZFC 各加一条公理“存在一个 $n$-huge 基数”。每份证明只能用到有限多条公理。比如一份证明用到 [4-huge](#huge-4)，另一份可以用到 5-huge。
-
-图上把 [Laver Table](#laver-table) 对齐到这个刻度。Boyang Hu 证明，在 PA 中，首行周期无界等价于这个理论的统一算术 $\Sigma^0_1$ 反射。通俗地说，若这个理论证明了某个程序停机，就确实存在一次有限的停机计算。
+        R`对每个固定的正整数 $n$，给 ZFC 各加一条公理“存在一个 $n$-huge 基数”。每份证明只能用到有限多条公理。与这个理论对应的反射原理见 [Laver Table](#laver-table)。
 
 接下来的两个刻度各用一条公理。第一个要求[每一级都有相应的基数](#huge-u1)，第二个要求[同一个基数满足所有级](#huge-u2)。`, {
         aliases: ['n-huge', 'ZFC+n-huge', 'T_H', 'PTO(T_H)'], search: 'WA0 Wholeness 反射 Laver 大基数 公理模式', focus: 3200, prio: 2,

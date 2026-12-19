@@ -38,18 +38,16 @@
 - 可观测宇宙约有 $10^{12}$ 个星系，合计约 $10^{80}$ 个原子。`
     });
     A('googol', 0.40, 'up', 1, 'number', R`$10^{100}$`, {
-        old: [9], title: R`Googol：$10^{100}$`,
-        body: R`googology 这个词就来自 googol。可观测宇宙里的原子数只有它的 $10^{-20}$，所以再往右的数没法靠“数东西”来理解，只能靠记号。`
+        old: [9], title: R`Googol（$10^{100}$）`,
+        definition: R`Googol 的十进制写法是 1 后面跟 100 个 0。`
     });
     A('go-positions', 0.46, 'down', 4, 'number', '围棋合法局面数', {
         old: [10], title: R`$19\times19$ 围棋的合法局面数：约 $2.08\times10^{170}$`,
         body: R`棋盘有 361 个交叉点，每个点是黑、白、空三种状态之一，共 $3^{361}\approx10^{172}$ 种摆法。去掉不合法的局面后，剩下约 $2.08\times10^{170}$ 种。`
     });
     A('googolplex', 0.55, 'up', 2, 'number', R`$10^{10^{100}}$`, {
-        old: [11], title: R`Googolplex：$10^{10^{100}}$`,
-        body: R`10 的 googol 次方。把它写成十进制需要 $10^{100}+1$ 位数字，宇宙里的原子不够用来写它。
-
-指数塔再叠几层，写起来就太累了，于是需要下一种记号。`
+        old: [11], title: R`Googolplex（$10^{10^{100}}$）`,
+        definition: R`Googolplex 是 10 的 [googol](#googol) 次方，十进制写法是 1 后面跟 $10^{100}$ 个 0。`
     });
     A('poincare', 0.62, 'down', 3, 'number', '庞加莱回归时间', {
         old: [12], title: '宇宙的庞加莱回归时间',
@@ -220,28 +218,14 @@ Friedman 论文里的 $F(n)$ 把长度限制放宽为 $|S_i|\le i+1$，两者满
     // ---------- ε₀ ----------
     A('epsilon0', 2, 'up', 0, 'ordinal', R`$\PTO(\mathrm{PA})$`, {
         sub: R`$\varepsilon_0$`, old: [57, 58, 59],
-        title: R`$\varepsilon_0$：$\alpha\mapsto\omega^\alpha$ 的第一个不动点`,
+        title: R`$\varepsilon_0$（第一个 $\varepsilon$ 数）`,
         reps: [
-            ['定义', R`$\sup\{\omega,\ \omega^\omega,\ \omega^{\omega^\omega},\ldots\}$`],
             ['Veblen', R`$\varphi(1,0)$`],
             ['BMS', R`$(0,0)(1,1)$`],
             ['证明论', R`$\PTO(\mathrm{PA})=\PTO(\mathrm{ACA}_0)$`]
         ],
-        body: R`大数阶梯上的第一个大节点。它满足 $\omega^{\varepsilon_0}=\varepsilon_0$。后面的词条常直接标出序数 $\alpha$，用它指明快速增长层级 $f_\alpha$ 的下标。要比较具体函数值，还需要选定基本列与迭代约定。
-
-很多看起来毫不相干的构造都汇集在这一层：
-
-- [Goodstein 序列](#goodstein)的长度；
-- [Kirby–Paris 九头蛇](#hydra)的步数；
-- [伪燃烧数](#fusible)的间隙；
-- [PrSS](#prss) 能表示的全部序数；
-- 皮亚诺算术 PA 的证明论序数。
-
-例如，每个固定的 Goodstein 序列都在有限步后结束，而所有初值统一终止的命题超出了 PA 的证明能力。
-
-BMS 用有限自然数矩阵表示序数。本图在从这里到 [BMS 极限](#bms-limit) 的区间给出了许多具体矩阵。Veblen 函数从 $\varphi(0,\alpha)=\omega^\alpha$ 开始，下一层枚举上一层的不动点。因此 $\varphi(1,0)$ 就是 $\omega^\alpha=\alpha$ 的最小解。后面的词条沿用这个记法，一直到 [LVO](#lvo)。`,
-        code: ['prss-hh'],
-        links: [['ε₀', FANDOM + '%CE%95%E2%82%80'], ['Bashicu matrix system', FANDOM + 'Bashicu_matrix_system'], ['Veblen function', FANDOM + 'Veblen_function']]
+        definition: R`$\varepsilon_0$ 是满足 $\omega^\alpha=\alpha$ 的最小序数，也是所有[有限高度的 $\omega$ 塔](#omega-tower)的上确界。`,
+        links: [['ε₀', FANDOM + '%CE%95%E2%82%80'], ['Veblen function', FANDOM + 'Veblen_function']]
     });
     A('prss', 2, 'up', 2, 'notation', 'PrSS', {
         old: [62], title: 'PrSS：原始序列系统',
@@ -264,7 +248,7 @@ BMS 用有限自然数矩阵表示序数。本图在从这里到 [BMS 极限](#b
 例如 $(0,1,2,3,2)[3]=(0,1,2,3,1,2,3,1,2,3)$。
 
 直观上，把 $\omega$ 的指数塔画成一棵树，序列里的每个数就是相应节点的深度。`,
-        code: ['prss'], links: [['Primitive sequence number', FANDOM + 'Primitive_sequence_number'], ['在 NER 里展开', NER]]
+        code: ['prss', 'prss-hh'], links: [['Primitive sequence number', FANDOM + 'Primitive_sequence_number'], ['在 NER 里展开', NER]]
     });
     A('goodstein', 2, 'down', 2, 'func', 'Goodstein 序列', {
         old: [60], reps: [['增长', R`$f_{\varepsilon_0}$`]],
@@ -316,53 +300,41 @@ $$f(x)=\begin{cases}-x,&x<0\\[2pt]\dfrac{f(x-f(x-1))}{2},&x\ge0.\end{cases}$$
 
     A('epsilon1', 2.07, 'up', 4, 'ordinal', R`$\varepsilon_1$`, {
         old: [64, 65, 66, 67, 68], reps: [['Veblen', R`$\varphi(1,1)$`], ['BMS', R`$(0,0)(1,1)(1,1)$`]],
-        body: R`$\omega^\alpha=\alpha$ 的第二个解。从 $\varepsilon_0+1$ 出发，反复取以当前值为指数的 $\omega$ 的幂，所得数列的上确界就是 $\varepsilon_1$。
-
-它比 $\varepsilon_0^{\varepsilon_0}$、$\varepsilon_0^{\varepsilon_0^{\varepsilon_0}}$ 这些都大：对 $\varepsilon_0$ 做任意有限次加、乘、乘方，都到不了 $\varepsilon_1$。`
+        definition: R`$\varepsilon_1$ 是大于 [$\varepsilon_0$](#epsilon0) 且满足 $\omega^\alpha=\alpha$ 的最小序数。`
     });
     A('epsilon-omega', 2.13, 'up', 4, 'ordinal', R`$\varepsilon_\omega$`, {
         old: [69, 70], reps: [['Veblen', R`$\varphi(1,\omega)$`], ['BMS', R`$(0,0)(1,1)(2,0)$`]],
-        body: R`$\varepsilon_0,\varepsilon_1,\varepsilon_2,\ldots$ 的上确界。$\varepsilon$ 的下标可以是任意序数，$\varepsilon_\alpha$ 依次枚举 $\omega^x=x$ 的全部解。`
+        definition: R`按从小到大的顺序，用 $\varepsilon_\alpha$ 枚举 $\omega^x=x$ 的解。$\varepsilon_\omega$ 是 $\varepsilon_0,\varepsilon_1,\varepsilon_2,\ldots$ 的上确界。`
     });
     A('epsilon-epsilon0', 2.17, 'up', 4, 'ordinal', R`$\varepsilon_{\varepsilon_0}$`, {
         old: [71, 72, 73], reps: [['BMS', R`$(0,0)(1,1)(2,0)(3,1)$`]],
-        body: R`下标本身也可以是 $\varepsilon$ 数。继续嵌套：$\varepsilon_{\varepsilon_{\varepsilon_0}}$ 是 $(0,0)(1,1)(2,0)(3,1)(4,0)(5,1)$，每多一层就多一对列。这条嵌套链的极限是 [$\zeta_0$](#zeta0)。`
+        definition: R`取 [$\varepsilon_0$](#epsilon0) 作下标，得到 $\varepsilon_{\varepsilon_0}=\sup_{\alpha<\varepsilon_0}\varepsilon_\alpha$。`
     });
     A('zeta0', 2.23, 'up', 3, 'ordinal', R`$\zeta_0$`, {
-        old: [74, 75, 76, 77, 78, 79, 80], title: R`$\zeta_0$：$\alpha\mapsto\varepsilon_\alpha$ 的第一个不动点`,
+        old: [74, 75, 76, 77, 78, 79, 80],
         reps: [['Veblen', R`$\varphi(2,0)$`], ['BMS', R`$(0,0)(1,1)(2,1)$`]],
-        body: R`$\varepsilon_{\varepsilon_{\varepsilon_{\cdots}}}$ 的极限，满足 $\varepsilon_{\zeta_0}=\zeta_0$。
-
-二元 Veblen 函数把“取不动点”这个动作编了号：$\varphi(0,\alpha)=\omega^\alpha$，$\varphi(\beta+1,\cdot)$ 枚举 $\varphi(\beta,\cdot)$ 的不动点。于是 $\varphi(1,\alpha)=\varepsilon_\alpha$，$\varphi(2,\alpha)=\zeta_\alpha$，$\varphi(3,0)=\eta_0$，后者的 BMS 是 $(0,0)(1,1)(2,1)(2,1)$。`,
+        definition: R`$\zeta_0$ 是满足 $\varepsilon_\alpha=\alpha$ 的最小序数。由 [$\varepsilon_0$](#epsilon0) 出发，反复取 $\alpha\mapsto\varepsilon_\alpha$，所得序列的上确界就是 $\zeta_0$。`,
         links: [['Veblen function', FANDOM + 'Veblen_function']]
     });
     A('phi-omega', 2.37, 'up', 3, 'ordinal', R`$\varphi(\omega,0)$`, {
         old: [81], reps: [['BMS', R`$(0,0)(1,1)(2,1)(3,0)$`]],
-        body: R`$\varphi(1,0),\varphi(2,0),\varphi(3,0),\ldots$ 的上确界。第一个参数是极限序数时，$\varphi(\lambda,\cdot)$ 枚举前面所有 $\varphi(\beta,\cdot)$ 的公共不动点。
-
-让第一个参数继续增大，直到它追上函数值本身，就到了 [$\Gamma_0$](#gamma0)。`
+        definition: R`$\varphi(\omega,0)$ 是所有有限层 Veblen 函数 $\varphi(n,\cdot)$ 的最小公共不动点，等于 $\sup_{n<\omega}\varphi(n,0)$。`
     });
     A('gamma0', 2.5, 'up', 1, 'ordinal', R`$\PTO(\mathrm{ATR}_0)$`, {
-        sub: R`$\Gamma_0$`, old: [82, 83], title: R`$\Gamma_0$：Feferman–Schütte 序数`,
+        sub: R`$\Gamma_0$`, old: [82, 83], title: R`$\Gamma_0$（Feferman–Schütte 序数）`,
         reps: [['Veblen', R`$\varphi(1,0,0)$`], ['BMS', R`$(0,0)(1,1)(2,1)(3,1)$`], ['证明论', R`$\PTO(\mathrm{ATR}_0)$`]],
-        body: R`$\Gamma_0$ 是 $\alpha\mapsto\varphi(\alpha,0)$ 的第一个不动点。从 1 开始反复应用这个函数，所得数列的上确界就是 $\Gamma_0$。二元 Veblen 函数到此用完，需要第三个参数。
-
-它通常被看作“直谓”数学的界限，也是二阶算术子系统 $\mathrm{ATR}_0$ 的证明论序数。
-
-下一个这样的点是 $\Gamma_1=\varphi(1,0,1)$，BMS 为 $(0,0)(1,1)(2,1)(3,1)(1,1)(2,1)(3,1)$。`,
+        definition: R`$\Gamma_0$ 是满足 $\varphi(\alpha,0)=\alpha$ 的最小序数。这里的 $\varphi$ 是二元 Veblen 函数。`,
         links: [['Bufetov、Nivasch、Pakhomov 对 Veblen 记号的整理', 'https://arxiv.org/abs/2205.11017']]
     });
     A('ackermann-ordinal', 2.58, 'up', 3, 'ordinal', R`$\varphi(1,0,0,0)$`, {
-        old: [84], title: R`$\varphi(1,0,0,0)$：Ackermann 序数`,
+        old: [84], title: R`$\varphi(1,0,0,0)$（Ackermann 序数）`,
         reps: [['BMS', R`$(0,0)(1,1)(2,1)(3,1)(3,1)$`]],
-        body: R`三元 Veblen 函数用完之后的第一个点。每多一个参数位置，就把“取公共不动点”再抬高一层。参数个数取遍所有有限值，极限是 [SVO](#svo)。`
+        definition: R`Ackermann 序数是从 $0$ 出发，用加法和至多三元的 Veblen 函数经有限次运算无法得到的最小序数。`
     });
     A('svo', 2.65, 'up', 2, 'ordinal', 'SVO', {
-        old: [85], title: 'SVO：小 Veblen 序数',
+        old: [85], title: 'SVO（小 Veblen 序数）',
         reps: [['坍缩', R`$\vartheta(\Omega^\omega)=\psi_0(\Omega^{\Omega^\omega})$`], ['BMS', R`$(0,0)(1,1)(2,1)(3,1)(4,0)$`]],
-        body: R`从 $0$ 出发，用加法和任意有限元的 Veblen 函数都到不了的最小序数。上表的 $\Omega$ 表示不可数界，$\vartheta$ 和 $\psi_0$ 是两种序数坍缩函数，它们把含有不可数界的表达式送回可数序数。
-
-单色树的 [$\operatorname{tree}(n)$](#tree-weak) 就在这一层。`,
+        definition: R`从 $0$ 出发，允许做加法和应用任意有限元的 Veblen 函数。有限步内得不到的最小序数就是 SVO。`,
         links: [['Small Veblen ordinal', FANDOM + 'Small_Veblen_ordinal'], ['Ordinal collapsing function', FANDOM + 'Ordinal_collapsing_function']]
     });
     A('tree-weak', 2.65, 'down', 3, 'func', R`$\operatorname{tree}(n)$`, {
@@ -400,10 +372,8 @@ $f^{[5]}(8)<f^{[f(f(8))+1]}(8)<\TREE(3).$
     });
     A('phi-omega-at-omega', 2.7, 'up', 4, 'ordinal', R`$\varphi(\omega\mathbin{@}\omega)$`, {
         old: [88], reps: [['坍缩', R`$\vartheta(\Omega^\omega\cdot\omega)=\psi_0(\Omega^{\Omega^\omega\cdot\omega})$`], ['BMS', R`$(0,0)(1,1)(2,1)(3,1)(4,0)(3,0)$`]],
-        body: R`记号 $\alpha\mathbin{@}\beta$ 表示在第 $\beta$ 个参数位置上放 $\alpha$，其余位置为 $0$。这里是在第 $\omega$ 个位置上放 $\omega$，已经超出有限元 Veblen 函数，属于超限元的扩展。
-
-它是 [$\TREE(n)$](#tree-n) 的快速增长层级所用的序数下标。`,
-        links: [['两行 BMS 与 ψ 的对照', PSS], ['有标号树函数的增长层级', HYPCOS]]
+        definition: R`在超限元 Veblen 函数中，$\omega\mathbin{@}\omega$ 表示把第 $\omega$ 个参数设为 $\omega$，其余参数都设为 $0$。`,
+        links: [['两行 BMS 与 ψ 的对照', PSS]]
     });
     A('tree-n', 2.7, 'down', 3, 'func', R`$\TREE(n)$`, {
         old: [89], search: '标号树 TREE(n) Barstein 梅森数', title: R`有标号的树函数 $\TREE(n)$`,
@@ -425,32 +395,23 @@ $\TREE(n)=4b_{h(n)-3}-1,\qquad h(n)\ge b_{250}+3.$
             ['Schmidt、Van der Meeren、Weiermann 关于有标号树的最大序型', TREE_TYPES]]
     });
     A('lvo', 2.75, 'up', 2, 'ordinal', 'LVO', {
-        old: [90], title: 'LVO：大 Veblen 序数',
+        old: [90], title: 'LVO（大 Veblen 序数）',
         reps: [['坍缩', R`$\vartheta(\Omega^\Omega)=\psi_0(\Omega^{\Omega^\Omega})$`], ['BMS', R`$(0,0)(1,1)(2,1)(3,1)(4,1)$`]],
-        body: R`把 Veblen 函数的参数位置推广到任意序数，只要求非零的参数有限多个。LVO 是这种超限元 Veblen 函数的闭包界：令参数的位置数追上函数值本身。
-
-Veblen 这一路记号到这里结束。`,
+        definition: R`把 [SVO](#svo) 定义中的有限元 Veblen 函数推广到任意序数个参数，只允许有限多个非零参数。所得记号系统的闭包序数就是 LVO。`,
         links: [['Large Veblen ordinal', FANDOM + 'Large_Veblen_ordinal']]
     });
     A('bho', 2.85, 'up', 2, 'ordinal', R`$\PTO(\mathrm{KP})$`, {
-        sub: 'BHO', old: [91], title: 'BHO：Bachmann–Howard 序数',
+        sub: 'BHO', old: [91], title: 'BHO（Bachmann–Howard 序数）',
         reps: [['Buchholz', R`$\psi_0(\Omega_2)=\psi_0(\varepsilon_{\Omega+1})$`], ['BMS', R`$(0,0)(1,1)(2,2)$`], ['证明论', R`$\PTO(\mathrm{KP})=\PTO(\mathrm{ID}_1)$`]],
-        body: R`只用一个 $\Omega$ 的坍缩函数能到达的极限：把 $\Omega,\Omega^\Omega,\Omega^{\Omega^\Omega},\ldots$ 的上确界 $\varepsilon_{\Omega+1}$ 坍缩下来。
-
-它是 Kripke–Platek 集合论 KP 的证明论序数。要继续往上，需要第二个、第三个不可数基数 $\Omega_2,\Omega_3,\ldots$，这就是 Buchholz 的 $\psi$ 函数。`,
+        definition: R`令 $\Omega$ 表示第一个不可数序数。将 $\Omega$ 之上的第一个 $\varepsilon$ 数 $\varepsilon_{\Omega+1}$ 用 Buchholz 的 $\psi_0$ 坍缩，得到 BHO。`,
         links: [['Buchholz 1986', BUCHHOLZ]]
     });
 
     // ---------- BO ----------
     A('bo', 3, 'up', 0, 'ordinal', R`$\PTO(\Pi^1_1\CA)$`, {
-        sub: 'BO', old: [92, 93], title: 'BO：Buchholz 序数',
+        sub: 'BO', old: [92, 93], title: 'BO（Buchholz 序数）',
         reps: [['Buchholz', R`$\psi_0(\Omega_\omega)$`], ['BMS', R`$(0,0,0)(1,1,1)$，两行 BMS 的极限`], ['证明论', R`$\PTO(\Pi^1_1\CA)$`]],
-        facts: [['proved', R`$\mathrm{BO}=\psi_0(\Omega_\omega)=\PTO(\Pi^1_1\CA)$，也等于两行 BMS 的极限`]],
-        body: R`在 Buchholz 记号中，$\Omega_\omega$ 是各个有限编号的不可数界 $\Omega_1,\Omega_2,\ldots$ 的上确界。把这些界分别坍缩后再取上确界，就得到 $\mathrm{BO}=\sup_{n\ge1}\psi_0(\Omega_n)$。
-
-它是 $\Pi^1_1\CA$ 的证明论序数，也就是反推数学“五大系统”里最强的那个。
-
-对 BMS 来说这里也是一道坎：两行的矩阵正好用到这里，$(0,0,0)(1,1,1)$ 是第一个需要第三行的矩阵。下一格全是多行 BMS。`,
+        definition: R`BO 是各个 $\psi_0(\Omega_n)$ 的上确界，其中 $\Omega_n$ 是第 $n$ 个不可数基数，$n$ 遍历正整数。`,
         links: [['Buchholz 1986', BUCHHOLZ], ['两行 BMS 等号的 Lean 定理', ROWS]]
     });
 
@@ -469,49 +430,36 @@ $\SCG$ 的精确增长层级尚未确定。图上的区间采用社区估计。�
             ['Friedman，Subcubic Graph Numbers', 'https://fomarchive.ugent.be/2006-April/010305.html']]
     });
     A('tfb', 3.125, 'up', 3, 'ordinal', 'TFB', {
-        old: [94], title: 'TFB：Takeuti–Feferman–Buchholz 序数',
+        old: [94], title: 'TFB（Takeuti–Feferman–Buchholz 序数）',
         reps: [['Buchholz', R`$\psi_0(\varepsilon_{\Omega_\omega+1})$，也写作 $\psi_0(\Omega_{\omega+1})$`], ['BMS', R`$(0,0,0)(1,1,1)(2,1,0)(3,2,0)$`]],
-        body: R`Buchholz 原版 $\psi$ 函数的极限，也是 Buchholz 九头蛇的极限。它与 BO 的关系，就像 BHO 与只用到 $\Omega$ 的那些序数的关系：在 $\Omega_\omega$ 上面再叠一座 $\varepsilon$ 塔，然后整体坍缩。`,
+        definition: R`TFB 是 Buchholz 原版 $\psi$ 记号系统的可数极限。将 $\Omega_\omega$ 之上的第一个 $\varepsilon$ 数用 $\psi_0$ 坍缩，就得到这个序数。`,
         links: [['BMS 分析：BO 到 EBO', 'https://wiki.googology.top/index.php/BMS%E5%88%86%E6%9E%90Part2%EF%BC%9ABO~EBO']]
     });
     A('ebo', 3.25, 'up', 2, 'ordinal', 'EBO', {
-        old: [95, 96], title: 'EBO：扩展 Buchholz 序数',
+        old: [95, 96], title: 'EBO（扩展 Buchholz 序数）',
         reps: [
             ['BMS 精确表示', R`$\mathrm{EBO}=\left|(0,0,0)(1,1,1)(2,1,1)(3,1,0)(2,0,0)\right|_{\mathrm{BMS}}$`]
         ],
-        body: R`扩展 Buchholz 函数允许 $\Omega$ 的下标再含有 $\Omega$。EBO 是这套记号所达的可数极限，恰好等于上面五列矩阵的严格前段序型。
-
-其中一个方向有直接的保序嵌入。先给矩阵的标准真后裔赋标签，再把每个 EBO 正规项映到标签能覆盖它的最小后裔。切口覆盖引理保证这个映射严格保序。`,
+        definition: R`扩展 Buchholz 函数允许 $\Omega$ 的下标本身再含有 $\Omega$。EBO 是这套记号所表示的可数序数的上确界。`,
         links: [['扩展 Buchholz 函数的定义', FANDOM + 'Extended_Buchholz%27s_function'],
             ['BMS 换算表中的五列矩阵', 'https://grangology.fandom.com/wiki/Bashicu_matrix_system']]
     });
     A('sso', 3.5, 'up', 3, 'ordinal', R`$\PTO(\mathrm{KP}_\omega+\Pi_{<\omega}\text{-}\mathrm{Reflection})$`, {
-        old: [97, 98], sub: 'SSO', title: 'SSO 与有限级反射', search: 'Small Stegert ordinal SSO',
+        old: [97, 98], sub: 'SSO', title: 'SSO（Small Stegert Ordinal）', search: '有限级反射',
         aliases: ['PTO(KP_omega+Ref)', 'KPω+Ref', 'Π<ω-Reflection'],
         reps: [['BM4 截点', R`$(0,0,0)(1,1,1)(2,2,0)$`]],
-        facts: [['lean', R`这里的 SSO 恰好等于上面矩阵的严格前段序型。`]],
-        body: R`这里用反射理论定义 Small Stegert ordinal（SSO）。在 $\mathrm{KP}_\omega$ 上，对每个固定的有限级 $n$ 加入允许集合参数的 $\Pi_n$ 反射公理。每份证明只能用到有限多条反射公理，所以有
-
-$$\mathrm{SSO}=\sup_{n<\omega}\PTO(\mathrm{KP}_\omega+\Pi_n\text{-}\mathrm{Reflection}).$$
-
-把矩阵的每一列紧凑地写成三个数字。截点 $(000)(111)(220)$ 的基本列从 $(000)(111)$ 开始，依次追加 $(211)$、$(311)$、$(411)$ 等列，所得各项在截点以下共尾。
-
-这个对应确定了上确界。要把每一级反射单独对应到某个基本列项，还需要另外的论证。历史上 SSO 也有其他用法，比较时请核对定义。`,
+        definition: R`这里的 SSO 是 $\mathrm{KP}_\omega$ 加上所有有限级反射公理的证明论序数。每一级 $\Pi_n$ 反射都允许集合参数。`,
         links: [['反射定义与共尾性', 'https://github.com/zball-bz/small-stegert-bms'], ['等号定理', 'https://github.com/zball-bz/small-stegert-bms/blob/main/SmallStegert.lean']]
     });
     A('lro', 3.75, 'up', 2, 'ordinal', 'LRO', {
-        old: [99, 100], reps: [['BMS', R`$(0,0,0)(1,1,1)(2,2,2)$`]],
-        body: R`社区里沿用的非正式名称，全称 Large Rathjen ordinal。和 SSO 一样，精确指代时请用 BMS 表达式。
-
-这是三行矩阵里很靠后的一个节点：三行都用上了 2。`
+        old: [99, 100], title: 'LRO（Large Rathjen Ordinal）',
+        reps: [['BMS 截点', R`$(0,0,0)(1,1,1)(2,2,2)$`]],
+        definition: R`这里用 LRO 指 [BMS](#bms-limit) 中严格小于下表矩阵的所有标准矩阵的序型。`
     });
     A('tsso', 3.875, 'up', 2, 'ordinal', R`$\PTO(\Pi^1_2\CA)$`, {
-        old: [101, 102], sub: 'TSSO', search: '三行 BMS trio sequence Π¹₂-CA₀ Pi12', title: 'TSSO 与三行 BMS',
-        reps: [['BM4 截点', R`$(0,0,0,0)(1,1,1,1)$`]],
-        facts: [['lean', R`$\mathrm{TSSO}=\PTO(\Pi^1_2\CA)$。`]],
-        body: R`按 BM4 规则生成的标准矩阵中，所有至多三行的矩阵刚好填满上面这个四行种子之前的严格初段。三行是初段内矩阵的行数上限，四行是表示截点本身所需的行数。
-
-有限行定理同时给出两个方向。$\Pi^1_2\CA$ 可证的良序都能嵌入这个初段，而其中每个矩阵的秩都严格小于该理论的证明论序数。取上确界就得到等号。允许行数继续增长，参见 [BMS 极限](#bms-limit)。`,
+        old: [101, 102], sub: 'TSSO', search: 'trio sequence Π¹₂-CA₀ Pi12', title: 'TSSO（三行 BMS 极限）',
+        reps: [['BM4 截点', R`$(0,0,0,0)(1,1,1,1)$`], ['证明论', R`$\PTO(\Pi^1_2\CA)$`]],
+        definition: R`TSSO 是所有行数不超过三的 [BMS](#bms-limit) 标准矩阵所表示的序数的上确界。`,
         links: [['三行等号与一般行数定理', ROWS], ['本原递归版本', 'https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/main/bms-bounds/Primitive.lean']]
     });
 }());

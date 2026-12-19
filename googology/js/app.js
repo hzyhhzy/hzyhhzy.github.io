@@ -31,7 +31,6 @@
     entries.forEach(e => {
         e.plain = M.plain(e.label);
         const names = [e.id, e.plain, M.plain(e.sub), ...(e.aliases || [])];
-        if (e.address) { names.push(e.address, 'R(' + e.address + ')', 'iBLP ' + e.address); }
         e.names = names.filter(Boolean);
         e.keys = e.names.map(searchKey);
         e.key = searchKey([...names, M.plain(e.title), e.search || '',
@@ -70,7 +69,7 @@
             if (seen.has(e.id)) { console.warn('重复的词条 id', e.id); }
             seen.add(e.id);
             (e.code || []).forEach(key => { if (!G.code[key]) { console.warn('缺少程序', e.id, key); } });
-            String(e.body || '').replace(/\]\(#([^)]+)\)/g, (m, id) => { if (!byId.has(id)) { console.warn('内部链接无效', e.id, id); } });
+            [e.definition, e.body].join('\n').replace(/\]\(#([^)]+)\)/g, (m, id) => { if (!byId.has(id)) { console.warn('内部链接无效', e.id, id); } });
         });
     }());
 
@@ -304,8 +303,8 @@
         const chips = ['<span class="chip type-' + G.labelType(e) + '">' + AX.kinds[e.kind] + '</span>'];
         if (e.pos === 'guess') { chips.push('<span class="chip warn">位置示意</span>'); }
         if (e.band) { chips.push('<span class="chip">有上下界</span>'); }
-        if (e.address) { chips.push('<span class="chip">iBLP ' + e.address + '</span>'); }
         let html = '<div class="chips">' + chips.join('') + '</div><h2>' + M.inline(e.title || e.label) + '</h2>';
+        if (e.definition) { html += M.block(e.definition); }
         if (e.reps) {
             html += '<dl class="reps">' + e.reps.map(r => '<dt>' + M.esc(r[0]) + '</dt><dd>' + M.inline(r[1]) + '</dd>').join('') + '</dl>';
         }
@@ -313,7 +312,7 @@
             html += '<ul class="facts">' + e.facts.map(f => '<li><span class="st ' + f[0] + '">' + AX.status[f[0]] +
                 '</span><span>' + M.inline(f[1]) + '</span></li>').join('') + '</ul>';
         }
-        html += M.block(e.body);
+        if (e.body) { html += M.block(e.body); }
         (e.code || []).forEach(key => {
             const c = G.code[key];
             if (!c) { return; }

@@ -43,22 +43,19 @@ test('one axis with ordered landmarks, unique anchors and valid intervals', () =
     assert.deepEqual(byId.get('btbms').band, byId.get('blbms').band);
 });
 
-test('PTO is primary and iBLP addresses identify strict initial segments', () => {
+test('PTO is primary and iBLP is a regular notation entry', () => {
     for (const id of ['epsilon0', 'bo', 'tsso', 'bms-limit', 'pi21-ca0', 'pi22-ca0', 'z3',
         'z-omega', 'zermelo', 'zfc', 'huge', 'zfc-i3', 'zfc-i0']) {
         assert.match(byId.get(id).label, /\\PTO\(/, id);
         assert.equal(byId.get(id).side, 'up');
     }
-    const addresses = entries.filter(e => e.address).sort((a, b) => a.x - b.x);
-    assert.deepEqual(Array.from(addresses, e => e.address), ['01', '022', '023', '02', '030']);
+    assert.ok(entries.every(e => e.address === undefined));
     assert.equal(byId.get('iblp').x, byId.get('z3').x);
-    assert.equal(byId.get('iblp').address, '030');
     assert.equal(byId.get('iblp').label, 'iBLP (030)');
     assert.equal(byId.get('tsso').sub, 'TSSO');
     assert.equal(byId.get('bms-limit').sub, 'BMS 极限');
     for (const id of ['pi21-ca0', 'pi22-ca0']) {
         assert.equal(byId.get(id).sub, undefined);
-        assert.equal(byId.get(id).address, undefined);
     }
 });
 
@@ -96,6 +93,35 @@ test('common notation labels stand out and share a position with their PTO', () 
     assert.ok(byId.get('free-return').facts.some(([status]) => status === 'paper'));
 });
 
+test('named landmarks give definitions and leave programs to their notation entries', () => {
+    for (const id of ['googol', 'googolplex', 'epsilon0', 'zeta0', 'gamma0', 'svo', 'lvo', 'bho',
+        'bo', 'tfb', 'ebo', 'sso', 'lro', 'tsso', 'sho', 'lrpo']) {
+        const e = byId.get(id);
+        assert.ok(e.definition, id);
+        assert.ok(!e.body && !e.code && !e.facts, id);
+    }
+    assert.ok(byId.get('prss').code.includes('prss-hh'));
+});
+
+test('SHO and LRPO / S🎄O have their own entries above their respective marks', () => {
+    for (const [id, anchor] of [['sho', 'bms-limit'], ['lrpo', 'weak-tr']]) {
+        const e = byId.get(id);
+        assert.equal(e.kind, 'ordinal');
+        assert.equal(e.side, 'up');
+        assert.equal(e.x, byId.get(anchor).x);
+        assert.ok(byId.get(anchor).body.includes('](#' + id + ')'));
+        assert.ok(e.definition.includes('](#' + anchor + ')'));
+        assert.ok(!e.reps);
+    }
+    assert.equal(byId.get('sho').label, 'SHO');
+    assert.equal(byId.get('lrpo').label, 'LRPO / S🎄O');
+    assert.equal(byId.get('lrpo').pos, 'guess');
+    for (const alias of ['SHO', 'LRPO', 'S🎄O', '圣诞树']) {
+        const owners = entries.filter(e => e.label === alias || e.aliases?.includes(alias));
+        assert.deepEqual(Array.from(owners, e => e.id), [alias === 'SHO' ? 'sho' : 'lrpo']);
+    }
+});
+
 test('SRD shares its comparison table and mark with weak recursion', () => {
     const srd = byId.get('srd'), theory = byId.get('weak-tr');
     assert.equal(srd.side, 'down');
@@ -104,7 +130,6 @@ test('SRD shares its comparison table and mark with weak recursion', () => {
     assert.equal(theory.side, 'up');
     assert.equal(theory.x, srd.x);
     assert.equal(markup.plain(theory.label), 'PTO(weak Pi^2_0-TR_0)');
-    assert.deepEqual([...srd.aliases], ['S🎄O', 'LRPO']);
     assert.deepEqual(srd.reps, theory.reps);
     assert.equal(srd.reps.length, 4);
     for (const term of ['S🎄O', 'LRPO', 'Y(1,3,4,2,5,8,10,4,9,14,17,10)', '()(1^(2,1))(2)']) {
@@ -197,7 +222,7 @@ test('every label, table, fact, program and guide link renders', () => {
             assert.ok(axis.status[status], e.id);
             parts.push(line);
         }
-        const html = parts.filter(Boolean).map(markup.inline).join('') + markup.block(e.body);
+        const html = parts.filter(Boolean).map(markup.inline).join('') + markup.block(e.definition) + markup.block(e.body);
         assert.doesNotMatch(html, /katex-error|\u0001|\u0003|\]\(#/, e.id);
         for (const [, id] of html.matchAll(/data-goto="([^"]+)"/g)) {
             assert.ok(byId.has(id), e.id + ' → ' + id);

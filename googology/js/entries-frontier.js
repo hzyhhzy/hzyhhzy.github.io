@@ -14,8 +14,7 @@
 
     // ---------- BMS 极限 ----------
     A('bms-limit', 4, 'up', 0, 'ordinal', R`$\PTO(Z_2)$`, {
-        address: '01',
-        old: [103, 105, 130], sub: 'BMS 极限', aliases: ['BMS', 'SHO', 'BM4'], search: 'lim(BMS) Z₂',
+        old: [103, 105, 130], sub: 'BMS 极限', aliases: ['BMS', 'BM4'], search: 'lim(BMS) Z₂',
         title: R`$\PTO(Z_2)$ 与 BMS 极限`,
         reps: [
             ['普通 Y 与 iBLP', R`$|Y(1,3)|=R(01)=\lim(\mathrm{BMS})$`],
@@ -24,7 +23,7 @@
         facts: [
             ['lean', R`Adam P. Goucher 在 Rachel Hunter 的 BMS 良序证明基础上形式化了 BMS 极限等于完全二阶算术 $Z_2$ 的证明论序数。`]
         ],
-        body: R`Bashicu 矩阵系统（BMS）用自然数矩阵表示序数。展开时按各行的父关系找出需要复制的列，复制后再按规则抬高。所有有限高度合起来的极限，在普通 Y 中恰好是严格小于 $(1,3)$ 的标准式的序型。社区里也称这个极限为 SHO。
+        body: R`Bashicu 矩阵系统（BMS）用自然数矩阵表示序数。展开时按各行的父关系找出需要复制的列，复制后再按规则抬高。所有有限高度合起来的极限，在普通 Y 中恰好是严格小于 $(1,3)$ 的标准式的序型。社区里也称这个极限为 [SHO](#sho)。
 
 Goucher 的等号分两个方向。给定 $Z_2$ 中一个递归线序的良序证明，可将该线序嵌入一个有限高度的 BMS 种子以下。反方向上，每个固定高度的种子初段都有 $Z_2$ 可证良序的递归表示。这些种子在 BMS 中共尾。
 
@@ -42,6 +41,13 @@ Goucher 的等号分两个方向。给定 $Z_2$ 中一个递归线序的良序�
         links: [['Goucher 的等号定理', 'https://github.com/apgoucher/z2_eq_bm4/blob/master/Z2BM4/Equality.lean'],
             ['有限行及截点等号', PTO + '/blob/main/bms-bounds/Forest.lean'], ['本原递归版本', PTO + '/blob/main/bms-bounds/Primitive.lean'],
             ['iBLP 01 初段', IBLP + 'lean/JointNext/First.lean'], ['BMS 良序形式化', 'https://github.com/EgoFakeFantasy/BMS-Well-Ordering-Lean'], ['在 NER 里展开', NER]]
+    });
+
+    A('sho', 4, 'up', 1, 'ordinal', 'SHO', {
+        title: 'SHO（Small Hydra Ordinal）',
+        aliases: ['Small Hydra Ordinal'],
+        definition: 'SHO 是 [BMS 的极限](#bms-limit)，即允许任意有限行时，所有标准矩阵所表示的序数的上确界。',
+        links: [['Googology Wiki 的 SHO 词条', 'https://wiki.googology.top/index.php/SHO']]
     });
 
     // ---------- 4 → 5：山脉记号 ----------
@@ -86,7 +92,7 @@ $S_{\mathcal T}(100n+100)<F_{\mathcal T}(n)\qquad(n\ge6).$
     ];
     var lrpoSource = ['Googology Wiki 的 LRPO 词条', 'https://wiki.googology.top/index.php/LRPO'];
     A('srd', 4.04, 'down', 2, 'notation', 'SRD', {
-        old: [124], pos: 'guess', title: 'SRD 父列表记号', aliases: ['S🎄O', 'LRPO'],
+        old: [124], pos: 'guess', title: 'SRD 父列表记号',
         search: '1,2,4,2 1,1,2,4,2 1,2,4,8,4,2 1,3,4,2,5,8,10,4,9,14,17,9',
         reps: srdComparisons,
         facts: [
@@ -95,7 +101,7 @@ $S_{\mathcal T}(100n+100)<F_{\mathcal T}(n)\qquad(n\ge6).$
             ['proved', R`$\lim(\mathrm{TBMS})<\lim(\mathrm{SRD})\le\left|()(1^{(2,1)})(2)\right|_{\mathrm{BTBMS}}$。`],
             ['cond', R`沿用比较档案列明的历史引理，$|Y(1,3,4,2,5,8,10,4,9,14,16,6,9)|\le\lim(\mathrm{SRD})$。`]
         ],
-        body: R`每一列只记一个非增的父地址列表。展开时反射复制、搬运父地址并补层。展开图像一棵越长越高的圣诞树，所以也叫 S🎄O。LRPO 是中文 Googology Wiki 给上表两个候选式所用的序数名。
+        body: R`每一列只记一个非增的父地址列表。展开时反射复制、搬运父地址并补层。展开图像一棵越长越高的圣诞树，所以也叫 [S🎄O](#lrpo)。LRPO 是中文 Googology Wiki 给上表两个候选式所用的序数名。
 
 在 [BTBMS](#btbms) 中，目前最紧的已证上界写作 **()(1^(2,1))(2)**。末尾的 (2) 单独成列。每个 SRD 种子及其所有后续展开，都能在这个端点的某个严格后代中模拟。对所有种子取上确界，便得到上面的非严格上界。若要证明等号，还须反向控制该端点的每个基本列项及其全部后代。旧候选 $()(1^{(2,1)},1)$ 更大，从它依次取 $[2][0]$ 就到达新端点。
 
@@ -160,12 +166,20 @@ $$\lim(\mathrm{SRD})\le\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)<|Y(1,4)|.$
 
 左侧是待复核的纸面论证，右侧是已形式化的严格上界。图上把 SRD 放在这个刻度下方，方便比较。
 
-中文 Googology Wiki 在 LRPO 条目中列出了十二项 Y 式、BTBMS 三列式和弱递归理论。zball 的形式化在用到十二项式与弱递归的等号时，将它列为假设。`,
+中文 Googology Wiki 在 [LRPO](#lrpo) 条目中列出了十二项 Y 式、BTBMS 三列式和弱递归理论。zball 的形式化在用到十二项式与弱递归的等号时，将它列为假设。`,
         links: [['可数良序递归的定义与开放截断', IBLP + 'gap-next/weak.md'],
             ['TBMS 的严格下界比较', IBLP + 'lean/GapNext/DynamicClosure.lean'],
             ['两种递归的严格界，scale', IBLP + 'lean/JointNext/Clocks.lean'], ['普通 Y 的整数点', IBLP + 'lean/JointNext/Integer.lean'],
             ['Bare Gap 的局部和整体截断', YPTO + 'OneYTruth/BareGap/Exact.lean#L31'],
             ['弱递归的已证下界', IBLP + 'gap-next/five.md'], ['等号作为前提的用法', IBLP + 'lean/dependencies/Weak/Anchor.lean#L43'], lrpoSource]
+    });
+    A('lrpo', 4.04, 'up', 2, 'ordinal', 'LRPO / S🎄O', {
+        title: 'LRPO / S🎄O', pos: 'guess',
+        aliases: ['LRPO', 'S🎄O', '圣诞树', 'Large Right Projection Ordinal'],
+        definition: R`**LRPO**（Large Right Projection Ordinal）在中文 Googology Wiki 中对应[弱 $\Pi^2_0\text{-}\mathrm{TR}_0$ 的证明论序数](#weak-tr)。
+
+**S🎄O**（圣诞树）指 [SRD 的极限](#srd)。两者是否相等仍待证明。`,
+        links: [lrpoSource]
     });
     A('y-1343', 4.055, 'up', 4, 'ordinal', R`$Y(1,3,4,3)$`, {
         old: [125],
@@ -174,7 +188,6 @@ $$\lim(\mathrm{SRD})\le\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)<|Y(1,4)|.$
         links: [['普通 Y 的字典序定理', YLEAN], ['七项种子的嵌入', COLB + 'research/srpd-tbms/continuation/README.zh-CN.md']]
     });
     A('y-14', 4.07, 'up', 3, 'ordinal', R`$Y(1,4)$`, {
-        address: '022',
         old: [107], search: '普通 1-Y Bare Gap 两块', title: R`普通 Y 的种子 $Y(1,4)$`,
         facts: [
             ['lean', R`$|Y(1,4)|=R(022)<|Y(1,5)|=R(023)<\lim(Y)$。`],
@@ -186,7 +199,6 @@ $$\lim(\mathrm{SRD})\le\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)<|Y(1,4)|.$
         links: [['Bare Gap 整数点定理', YPTO + 'OneYTruth/BareGap/Exact.lean#L31'], ['iBLP 整数点对应', IBLP + 'lean/JointNext/Integer.lean'], ['普通 Y 的字典序', YLEAN]]
     });
     A('y-15', 4.09, 'up', 4, 'ordinal', R`$Y(1,5)$`, {
-        address: '023',
         search: '普通 1-Y Bare Gap 三块',
         facts: [
             ['lean', R`$|Y(1,5)|=R(023)$。`],
@@ -196,7 +208,6 @@ $$\lim(\mathrm{SRD})\le\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)<|Y(1,4)|.$
         links: [['Bare Gap 整数点定理', YPTO + 'OneYTruth/BareGap/Exact.lean#L31'], ['iBLP 整数点对应', IBLP + 'lean/JointNext/Integer.lean']]
     });
     A('y-limit', 4.12, 'up', 2, 'notation', R`$\PTO(\Pi^2_0\text{-}\mathrm{TR}_0\text{ on }(\mathrm{WO},<_{\mathrm{ot}}))$`, {
-        address: '02',
         old: [108], sub: 'Y 序列', search: 'lim(Y) 1-Y Yukito Y极限 RPD 固定时钟 Bare Gap Thin Gap 全体可数序数递归 可数良序编码 simultaneous recursion on well-order codes Π²₀-TR₀',
         title: '普通 Y 序列与全部可数良序编码上的同时递归',
         reps: [
@@ -245,7 +256,7 @@ $\kappa_r<|\mathrm{RPD}(1,r+2)|<\kappa_{r+1}.$
             ['弱集合论内的良序证明', COLB + 'proofs/paper/well-ordering.zh-CN.md']]
     });
     A('omega-y', 4.16, 'down', 2, 'notation', R`$\omega$-Y`, {
-        old: [109], title: R`$\omega$-Y（weak magma）的极限`, search: 'wY omega_Y_weak CWY2 弱 ω-Y 030111',
+        old: [109], title: R`$\omega$-Y（weak magma）的极限`, search: 'wY omega_Y_weak CWY2 弱 ω-Y',
         facts: [
             ['lean', R`记 $W$ 为弱版的极限。$R(030111)\le W\le \PTO(\Pi^2_1\CA)$，同时 $W\le\PTO(KP_\omega+\exists\omega_1)$。`],
             ['proved', R`在 $KP_\omega+$“存在不可数序数”中，首项为 1 的非空式不能无限展开，标准生成域按字典序良序`],
@@ -319,23 +330,16 @@ $\lim(Y)<\PTO(\text{Thin Gap}_1)<W=\sup_{k\ge1}\PTO(\text{Thin Gap}_k).$
         links: [['三阶概括的等号', IBLP + 'lean/ZThree/Equality.lean'], ['BLBMS 三阶上界', COLB + 'research/blbms/well-ordering.zh-CN.md']]
     });
     A('z3', 5, 'up', 0, 'theory', R`$\PTO(Z_3)$`, {
-        old: [115], search: 'Z₃ R(030) 三阶算术', title: R`$\PTO(Z_3)$ 与三阶算术`,
+        old: [115], search: 'Z₃ 三阶算术', title: R`$\PTO(Z_3)$ 与三阶算术`,
         facts: [['lean', R`$\PTO(Z_3)=R(030)$，即 [iBLP (030)](#iblp) 的严格初段序型。`]],
         body: R`$Z_3$ 的三类对象是自然数、自然数集和自然数集的集合。三阶算术对其语言的所有公式采用概括公理。这里允许三类参数，基底中有归纳与外延性，无额外的选择公理。
 
-令 $D$ 为原版 iBLP 中的 $030$。从第三阶量词块数 $n=1$ 开始，各有限层精确对应 $D$ 的下列操作
-
-$$\PTO(\Pi^2_n\CA)=R(D[n+1]),\qquad n\ge1.$$
-
-每份证明只涉及有限层的概括。所有这些层的证明论序数取上确界，就得到 $R(D)$。`,
+每份证明只涉及有限层的概括，因此 $\PTO(Z_3)=\sup_{n\ge1}\PTO(\Pi^2_n\CA)$。`,
         links: [['三阶等号', IBLP + 'lean/ZThree/Equality.lean'], ['全部有限层', IBLP + 'lean/ZThree/AllLevels.lean']]
     });
     A('z-omega', 6, 'up', 0, 'theory', R`$\PTO(Z_\omega)$`, {
-        old: [116], aliases: ['Zw', 'Zomega'], title: R`$\PTO(Z_\omega)$：全部有限阶算术`,
-        body: R`$Z_\omega$ 把所有有限阶的算术合在一起：类型可以任意高，但每个公式只用到有限多阶。
-
-[DQDN](#dqdn) 的比较证明把有限阶算术的可证良序转成类型程序的查询树，得到整个 DQDN 的序型下界。[Loader 数](#loader) 则是用构造演算写出的一个固定程序的数值。[Free Return 的路径](#free-return) 也放在这个刻度上。DQDN 的等号仍待证明。`,
-        links: [['DQDN 的 Girard／查询桥', COLB + 'research/dqdn/girard-oracle-bridge.zh-CN.md']]
+        old: [116], aliases: ['Zw', 'Zomega'], title: R`$\PTO(Z_\omega)$ 与全部有限阶算术`,
+        body: R`$Z_\omega$ 是所有有限阶算术 $Z_n$ 的并。每份证明只用到有限多阶，因此 $\PTO(Z_\omega)=\sup_{1\le n<\omega}\PTO(Z_n)$。`
     });
     A('dqdn', 6, 'down', 4, 'notation', 'DQDN', {
         old: [129], pos: 'guess', title: 'DQDN：按需查询图列记号',
@@ -499,8 +503,7 @@ $\lim(\mathrm{BTBMS})=\left|()(1^{(2)})(2)\right|_{\mathrm{BLBMS}}$。右侧是�
 
     // ---------- iBLP 与 Laver 表 ----------
     A('iblp', 5, 'down', 1, 'notation', 'iBLP (030)', {
-        address: '030',
-        old: [111], emphasis: true, prio: 3, search: 'BLP basic laver pattern DEN2 IBLP 0301 0304 initial[0][1] I[0][3][0]',
+        old: [111], emphasis: true, prio: 3, search: 'BLP basic laver pattern DEN2',
         title: 'iBLP (030) 与三阶算术',
         facts: [
             ['lean', R`原版 iBLP 的 $030$ 开初段和闭初段都已证明良序，无需假设 $I_3$。开初段的序型恰为 $\PTO(Z_3)$，计入端点后是 $\PTO(Z_3)+1$。`],
@@ -519,7 +522,7 @@ $\lim(\mathrm{BTBMS})=\left|()(1^{(2)})(2)\right|_{\mathrm{BLBMS}}$。右侧是�
 | $02$ | [普通 Y 极限](#y-limit)，也即弱 $\omega$-Y 的 $(1,4)$ 的秩 |
 | $030$ | [$\PTO(Z_3)$](#z3) |
 
-对所有 $n\ge1$，从 $030$ 取第 $n+1$ 号操作就到达 $\PTO(\Pi^2_n\CA)$ 对应的截点。其他展开器的基本列编号可能有偏移。
+对所有 $n\ge1$，从 $030$ 取第 $n+1$ 号操作，就到达[三阶算术](#z3)中相应概括层的截点。按原版编号，$R(030[n+1])=\PTO(\Pi^2_n\CA)$。其他展开器的基本列编号可能有偏移。
 
 ## 超出这个初段会怎样
 
@@ -649,11 +652,13 @@ $$a\star(b+1)=(a\star b)\star(a+1)\quad(a,b<2^k).$$
 
 ## 统一周期命题有多强
 
-这里的 [ZFC + $n$-huge](#huge) 对每个固定的正整数 $n$ 各加一条公理“存在一个 $n$-huge 基数”。Boyang Hu 证明了以下等价关系。
+Boyang Hu 证明了首行周期无界与 [ZFC + $n$-huge](#huge) 的算术反射等价。
 
 $\mathrm{PA}\vdash \mathrm{LT}\ \longleftrightarrow\ \mathrm{RFN}^{\mathrm{arith}}_{\Sigma^0_1}(\mathrm{ZFC}+n\text{-}\mathrm{huge}).$
 
-如果 ZFC + $n$-huge 一致，它就无法证明首行周期无界。另一方面，[$I_3$](#zfc-i3) 足以证明该命题。依据这个反射定理，图上把 Laver 表和 [ZFC + $n$-huge](#huge) 对齐。它没有给出 $q$ 的精确 FGH 下标，也不能直接推出固定输入 [$q(5)$](#q5) 的大小或 [LTY](#lty) 的序型。`,
+这里的反射原理说，若该理论证明了某个程序停机，就确实存在一次有限的停机计算。如果 ZFC + $n$-huge 一致，它就无法证明首行周期无界。
+
+图上依据这个反射定理把 Laver 表和 [ZFC + $n$-huge](#huge) 对齐。定理没有给出 $q$ 的精确 FGH 下标，也不能直接推出固定输入 [$q(5)$](#q5) 的大小或 [LTY](#lty) 的序型。`,
         code: ['laver'],
         links: [['Hu 的论文', 'https://hexagonmath.org/2612.03816v1'], ['反射等价', LT + 'Equivalence.lean'], ['增长定理', LT + 'Growth.lean'],
             ['首行周期与第 16 列', LAVER + '/blob/main/q5/README.zh-CN.md'], ['Laver Table 结果总览', LAVER], ['Dougherty，Critical points…II', 'https://arxiv.org/abs/math/9503204'], ['Biane，Laver tables and combinatorics', 'https://arxiv.org/abs/1810.00548']]
