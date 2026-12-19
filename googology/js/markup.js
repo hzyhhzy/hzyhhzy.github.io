@@ -87,6 +87,7 @@
         return String(src || '')
             .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
             .replace(/\\(?:mathrm|operatorname|text|mathbf|boldsymbol)\b/g, '')
+            .replace(/\\CA\b/g, '-CA0')
             .replace(/\\up(?:arrow)?\b/g, '↑')
             .replace(/\\([a-zA-Z]+)/g, '$1')
             .replace(/[${}*\\]/g, '')

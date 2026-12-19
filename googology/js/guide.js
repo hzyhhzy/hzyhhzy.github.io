@@ -1,71 +1,49 @@
 // “读图说明”抽屉里的内容。
 GOOG.guide = {
-    title: '怎么读这张图',
-    body: String.raw`这是一条从 1 出发、一路向右的轴。越往右越大，但轴上摆的不全是数，所以先说清楚在比什么。
+    title: '沿着证明论序数读图',
+    body: String.raw`从 1 出发，沿轴向右拖动，可以依次看到日常数字、快速增长函数、序数记号和证明它们性质所需的理论。省略号右侧是不可计算函数。
 
-## 在比什么
+## 先看轴上方的 PTO
 
-- **自然数**直接比大小，例如 $10^{100}<10^{10^{100}}$。
-- **增长速度**用快速增长层级（FGH）当尺子：说一个函数“在 $\alpha$”，是指它和 $f_\alpha$ 增长得差不多快。
-- **序数记号**用有限的表达式表示可数序数。一个记号系统的“极限”是它能表示的全部序数的上确界。
-- 一个理论的**证明论序数**（PTO）是它能证明良序的可计算线性序的序型的上确界。例如 $\PTO(Z_2)$ 是完全二阶算术的证明论序数。
+$\PTO(T)$ 是理论 $T$ 能证明为良序的可计算线性序的序型上确界。本图采用这种可证良序的定义。主标签给出理论，轴下方保留常用名或与它对应的记号。
 
-这四样东西通过 FGH 放到同一条轴上：一个序数 $\alpha$ 的位置，也就是函数 $f_\alpha$ 的位置。
+| 理论的证明论序数 | 对应的地标 |
+| $\PTO(\mathrm{PA})$ | [$\varepsilon_0$](#epsilon0) |
+| $\PTO(\Pi^1_1\CA)$ | [BO](#bo)，两行 BMS 极限 |
+| $\PTO(\Pi^1_2\CA)$ | [TSSO](#tsso)，三行 BMS 极限 |
+| $\PTO(Z_2)$ | [BMS 极限](#bms-limit)，iBLP 01 |
+| $\PTO(Z_3)$ | [iBLP 030](#iblp) |
 
-## 横轴
+以 $030$ 为例，从初始图依次取 $[0][3][0]$。只有严格小于所得图的标准图计入这里的序型。点击 [iBLP](#iblp) 还能查看普通 Y 和三阶算术各片段的地址。
 
-$1$、$\omega$、$\varepsilon_0$、BO、BMS 极限、$\PTO(Z_3)$、$\PTO(Z_\omega)$、$\PTO(\mathrm{ZFC})$、$\PTO(\mathrm{ZFC}+I_0)$ 这九个地标等距排列，之后经过省略号进入不可计算的函数。
+## 怎样比较两个词条
 
-等距是为了看得清，不代表“差得一样多”。同一格内的先后也表达强弱判断；两点之间的距离没有固定换算比例。
+轴的主要地标等距排列，格内距离只为方便阅读。灰紫色区段从 [$KP_\omega+\exists\omega_1$](#kp-omega1) 附近开始，涵盖高阶算术、集合论与大基数。上下两侧共用同一刻度。读图时可以区分四种关系。
 
-## 上面和下面
+- **同一序型**　[三阶算术](#z3) 和 iBLP 030 的严格初段有精确等式。
+- **只有界**　[DQDN](#dqdn) 的极限至少达到 $\PTO(Z_\omega)$，能否取等号仍未知。
+- **最终支配**　[Free Return](#free-return) 的研究稿给出了它对 Zermelo 集合论中可证全程序的增长下界。每个程序都有自己的起始阈值。
+- **固定输入**　[$q(5)$](#q5) 和 [$\TREE(3)$](#tree3) 各指一个自然数。要比较它们的数值，需要针对这些输入的证明。
 
-分叉点左边，轴的上方是序数和记号，下方是函数、具体的数和理论。同一横坐标用来对齐相应的层级，比如 $\varepsilon_0$ 的正下方是 PA 的证明论序数和 Goodstein 序列。
+## 标记和证据
 
-分叉点右边，主轴主要用理论的证明论序数作参照。DQDN 与 $Z_\omega$ 同列，已证关系是前者的极限至少达到后者的证明论序数。
+实心点标出地标和已知对应。空心点的横坐标仅供参照，不能从左右位置推出严格的大小关系。细刻度表示附近有可放大查看的词条。
 
-## 分叉和支线
+放大 [BTBMS](#btbms) 和 [BLBMS](#blbms) 所在区域，会看到两者共用的色带。两端标出已知上下界。严格号、所用的基本列和额外假设请看词条。
 
-主轴在 $\PTO(KP_\omega+\omega_1)$ 稍左的地方分叉。分叉之后，主轴与支线仍共用同一横坐标：
-
-- **主轴**变成灰紫色，主要标理论的强度；
-- **前沿记号**是还在分析中的序数记号；
-- **Laver 支线**是从 Laver Table 和初等嵌入里长出来的数和记号，它们大多要靠大基数公理 $I_3$；
-- **其他**暂时只有一个词条。
-
-支线上的横坐标只是示意，暗示它们可能落在主轴的哪一带，不是定论。
-
-## 标记
-
-- 实心圆点：位置是确定的。
-- 空心圆点：位置是估计或暂定的。
-- 色带：图上采用的范围估计。比较定理给出的端点、严格号或非严格号请见相应词条。
-- 细刻度：这里有词条，再放大一点就显示名字。
-
-缩到最小时，仍能看见 BO、BMS 极限等主轴地标和橙色的 Laver Table 地标。越放大，出现的词条越多，先出现的是更知名的。
-
-## 证明到什么程度
-
-记号词条开头给出整个系统的极限。有高度疑似的对应时先列 $\overset{?}{=}$，再给已证的界。该系统内部的分界点放在正文。普通等号表示已经确定的对应。例如 $|Y(1,3)|=\lim(\mathrm{BMS})$，竖线表示严格小于这个 Y 式的标准项的序型。整个 Y 的极限还在它右侧。
-
-有标记的结论按以下方式阅读：
-
-- **Lean 形式化**：有机器检查过的证明；
-- **已证明**：有纸面证明；
-- **条件成立**：在某个额外假设下成立，通常是 $I_3$；
-- **估计**、**猜测**：有依据，但还没有证明；
-- **未知**：目前没有答案。
+“Lean 形式化”表示有可查的形式化证明，具体前提和计算方式以链接中的定理为准。“已证明”表示有纸面论证。“研究稿”保留尚待复核的结果。“条件成立”会列出所需假设。位置是否确定和证明采用的方式分别标记。
 
 ## 操作
 
-拖动平移，滚轮或双指缩放，双击放大。键盘：左右方向键平移，加减号缩放，0 回到总览，斜杠键搜索，Esc 关闭详情。也可以直接在上方的导航条上点或拖。
+拖动平移，滚轮或双指缩放，双击放大。上方导航条可以点击或拖动。键盘左右方向键平移，加减号缩放，0 回到总览，斜杠键搜索，Esc 关闭详情。搜索也能找到当前缩放下隐藏的词条，试试 TSSO、0303 或 Free Return。
 
-## 资料
+## 核对资料
 
-- [column-ordinal-notations-hzy](https://github.com/hzyhhzy/column-ordinal-notations-hzy)：列式记号的定义、良序证明和比较档案，包括 DQDN、SRD、TBMS、Y 和 iBLP。
-- [proof-theoretic-ordinal-results](https://github.com/hzyhhzy/proof-theoretic-ordinal-results)：有限行 BMS 与二阶算术片段的上下界。
-- [laver-table-results](https://github.com/hzyhhzy/laver-table-results)：Laver 有限表、临界点比较、不可证性和忙碌海狸机器。
-- [z2_eq_bm4](https://github.com/apgoucher/z2_eq_bm4)：BMS 极限等于 $\PTO(Z_2)$ 的 Lean 证明。
-- [1Y-Well-Ordering-Lean](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean)：Y 序列良序的形式化。
-- [Notation Explorer Rewritten](https://smilelee-lyx.github.io/ne-rewritten/)：各种记号的展开器和转换工具。`
+- [有限行 BMS 与二阶算术](https://github.com/hzyhhzy/proof-theoretic-ordinal-results)
+- [iBLP、普通 Y 与三阶算术的等号](https://github.com/zball-bz/IBLP-PTO-Lean)
+- [Y 系列和理论间的比较](https://github.com/Phyrion1343/WO-PTO-Lean)
+- [列式记号的定义、良序证明与比较](https://github.com/hzyhhzy/column-ordinal-notations-hzy)
+- [有限 Laver 表与临界点](https://github.com/hzyhhzy/laver-table-results)
+- [Laver 表与反射原理](https://github.com/Rogerhu12/laver-reflection)
+- [Notation Explorer Rewritten 展开器](https://smilelee-lyx.github.io/ne-rewritten/)`
 };

@@ -5,7 +5,6 @@
     const G = window.GOOG, AX = G.axis, M = G.markup;
     const entries = G.entries.slice().sort((a, b) => a.x - b.x);
     const byId = new Map(entries.map(e => [e.id, e]));
-    const lanes = new Map(AX.lanes.map(l => [l.id, l]));
     const legacy = new Map([['srpd', 'srd']]);
 
     const $ = (sel, root) => (root || document).querySelector(sel);
@@ -23,45 +22,45 @@
 
     const ROW = 38, ROW0 = 14, LH = 30, GAP = 8, PAD = 30, K_MAX = 9000;
     // 各档词条开始显示所需的缩放（像素／格）。0 是主轴地标，1 是特别有名的几个，
-    // 其余按“整度”（有多标志性）分到 2–4 档。
+    // 较宽的视图会提前显示第二档的 PTO 标签。
     const TIER_K = [0, 0, 260, 620, 1400];
-    const view = { k: 100, ox: 0, W: 0, H: 0, S: 120, mainY: 200, upRows: 4, lastRows: 2, sel: null, open: false, dy: 0 };
+    const view = { k: 100, ox: 0, W: 0, H: 0, mainY: 200, sel: null, open: false };
 
     // ---------- 数据准备 ----------
     const items = [];
     entries.forEach(e => {
-        e.laneObj = lanes.get(e.lane) || null;
         e.plain = M.plain(e.label);
-        e.text = [e.id, e.plain, M.plain(e.title || ''), e.search || '',
-            (e.reps || []).map(r => M.plain(r[1])).join(' ')].join(' ').toLowerCase();
+        const names = [e.id, e.plain, M.plain(e.sub), ...(e.aliases || [])];
+        if (e.address) { names.push(e.address, 'R(' + e.address + ')', 'iBLP ' + e.address); }
+        e.names = names.filter(Boolean);
+        e.keys = e.names.map(searchKey);
+        e.key = searchKey([...names, M.plain(e.title), e.search || '',
+            ...(e.reps || []).map(r => M.plain(r[1]))].join(' '));
         (e.old || []).forEach(n => legacy.set('item-' + String(n).padStart(3, '0'), e.id));
         addItem(e, false);
         if (e.sub) { addItem(e, true); }
     });
 
     function addItem(e, sub) {
-        const cls = 'lb off t' + e.tier + ' z-' + zoneClass(e) + (sub ? ' sub' : '') + (e.laneObj ? ' ln-' + e.lane : '');
+        const cls = 'lb off t' + e.tier + ' z-' + zoneClass(e) + (sub ? ' sub' : '');
         const el = node('button', cls, M.inline(sub ? e.sub : e.label));
         el.type = 'button';
+        if (e.pos === 'guess') {
+            el.classList.add('estimate');
+            el.title = '位置示意，查看词条中的比较依据';
+        }
         el.dataset.id = e.id;
         labelsEl.appendChild(el);
         const side = sub ? (e.side === 'up' ? 'down' : 'up') : e.side;
-        const it = { e, sub, el, side, tier: e.tier, w: 0, row: 0, used: side, left: 0, top: 0, hidden: true };
+        const it = { e, sub, el, side, tier: e.tier, w: 0, row: 0, left: 0, top: 0, hidden: true };
         items.push(it);
         if (!sub) { e.item = it; } else { e.subItem = it; }
     }
     // 同一档里，prio 高的先占位置。
     items.sort((a, b) => a.tier - b.tier || (b.e.prio || 0) - (a.e.prio || 0) || (a.sub - b.sub) || a.e.x - b.e.x);
 
-    const laneNames = AX.lanes.map(l => {
-        const el = node('span', 'lane-name ' + l.id, M.esc(l.name));
-        labelsEl.appendChild(el);
-        return { lane: l, el };
-    });
-
     function measureLabels() {
         items.forEach(it => { it.w = it.el.offsetWidth; });
-        laneNames.forEach(o => { o.w = o.el.offsetWidth; });
     }
 
     (function checkData() {
@@ -80,25 +79,9 @@
     const narrow = () => window.innerWidth <= 760;
     const effW = () => view.W - (view.open && !narrow() ? drawer.offsetWidth : 0);
     const fitK = () => (view.W - 2 * PAD) / (AX.max - AX.min);
-    const forkW = lane => clamp(0.22 * view.k, 16, 52) * (1 + 0.25 * (lane.n - 1));
-    const laneY = lane => lane ? view.mainY + lane.n * view.S : view.mainY;
-
-    // 支线在分叉处沿一条平滑的 S 形曲线下降；标记点和色带都贴着这条曲线。
-    function pathY(lane, px) {
-        if (!lane) { return view.mainY; }
-        const t = clamp((px - X(AX.fork)) / forkW(lane), 0, 1);
-        return view.mainY + lane.n * view.S * t * t * (3 - 2 * t);
-    }
-
     function measureStage() {
         view.W = stage.clientWidth;
         view.H = stage.clientHeight;
-        const roomy = view.H >= 600;
-        view.upRows = roomy ? 4 : 3;
-        view.lastRows = roomy ? 2 : 1;
-        const top = 22 + ROW0 + view.upRows * ROW, bottom = ROW0 + view.lastRows * ROW + 14;
-        view.S = clamp((view.H - top - bottom) / 3, 88, 120);
-        view.mainY = Math.round(top + Math.max(0, view.H - top - bottom - 3 * view.S) * 0.45);
     }
 
     function clampView() {
@@ -108,59 +91,34 @@
     }
 
     // ---------- 标签排布 ----------
-    // 曲线单调，因此只需比较标签左右两端处的高度，就能判断标签是否会遮住轴线。
-    function coversLine(left, right, top, bottom) {
-        const margin = 4, fx = X(AX.fork);
-        if (right >= X(0) && left <= X(AX.end) &&
-            top <= view.mainY + margin && bottom >= view.mainY - margin) { return true; }
-        return AX.lanes.some(lane => {
-            const start = Math.max(left, fx);
-            const end = Math.min(right, Math.max(fx + forkW(lane), X(lane.to + lane.tail)));
-            return start <= end && top <= pathY(lane, end) + margin && bottom >= pathY(lane, start) - margin;
-        });
-    }
-
     function layout() {
-        const occupied = laneNames.map(o => {
-            o.left = Math.max(X(o.lane.to + o.lane.tail), X(AX.fork) + forkW(o.lane)) + 8;
-            o.top = laneY(o.lane) - 9;
-            return { left: o.left, right: o.left + o.w, top: o.top, bottom: o.top + 18 };
-        });
         const width = effW();
+        const sheet = narrow() && view.open;
+        const height = view.H - (sheet ? drawer.offsetHeight : 0);
+        const bottom = height - (sheet ? 6 : 64);
+        view.mainY = Math.round((bottom + 4) / 2);
+        const rows = { up: [], down: [] };
+        // 优先放选中项和主地标，次级标签只在本侧向外排。
         const order = view.sel
             ? items.filter(it => it.e.id === view.sel).concat(items.filter(it => it.e.id !== view.sel))
             : items;
-
         for (const it of order) {
             it.row = 0;
-            if (it.e.id !== view.sel && view.k < TIER_K[it.tier]) { continue; }
-            const lane = it.e.laneObj, px = X(it.e.x);
-            if (px < -it.w || px > width + it.w) { continue; }
-            const y = pathY(lane, px), centered = px - it.w / 2;
-            const sides = lane ? [it.side, it.side === 'up' ? 'down' : 'up'] : [it.side];
-            // 先以标记点为中心，其次才尝试贴着标记的两边。连接线的水平跨度始终很短。
-            const offsets = lane ? [0, it.w / 4, -it.w / 4, it.w / 2 + GAP, -it.w / 2 - GAP] : [0];
-            const rows = lane ? 2 : view.upRows;
-            findSpace:
-            for (let row = 1; row <= rows; row++) {
-                const gap = ROW0 + (row - 1) * ROW;
-                for (const offset of offsets) {
-                    let left = centered + offset;
-                    if (px >= 0 && px <= width && it.w + 2 * GAP <= width) {
-                        left = clamp(left, GAP, width - it.w - GAP);
-                    }
-                    const right = left + it.w;
-                    for (const side of sides) {
-                        const top = side === 'up' ? y - gap - LH : y + gap;
-                        const bottom = top + LH;
-                        if (top < 2 || bottom > view.H - 2 || coversLine(left, right, top, bottom)) { continue; }
-                        if (occupied.some(b => left < b.right + GAP && right > b.left - GAP &&
-                            top < b.bottom + 4 && bottom > b.top - 4)) { continue; }
-                        occupied.push({ left, right, top, bottom });
-                        it.row = row; it.used = side; it.left = left; it.top = top;
-                        break findSpace;
-                    }
-                }
+            const showTheory = it.tier === 2 && it.e.label.includes('\\PTO') && view.k >= 100 && bottom > 440;
+            if (!showTheory && it.e.id !== view.sel && view.k < TIER_K[it.tier]) { continue; }
+            const px = X(it.e.x);
+            if (px < 0 || px > width) { continue; }
+            const left = clamp(px - it.w / 2, GAP, width - it.w - GAP);
+            const right = left + it.w;
+            for (let row = 0; ; row++) {
+                const gap = ROW0 + row * ROW;
+                const top = view.mainY + (it.side === 'up' ? -gap - LH : gap);
+                if (top < 4 || top + LH > bottom) { break; }
+                const occupied = rows[it.side][row] || (rows[it.side][row] = []);
+                if (occupied.some(b => left < b.right + GAP && right > b.left - GAP)) { continue; }
+                occupied.push({ left, right });
+                it.row = row + 1; it.left = left; it.top = top;
+                break;
             }
         }
     }
@@ -175,48 +133,34 @@
             if (it.hidden) { it.el.classList.remove('off'); it.hidden = false; }
             it.el.classList.toggle('sel', it.e.id === view.sel);
         });
-        laneNames.forEach(o => {
-            o.el.style.transform = 'translate(' + Math.round(o.left) + 'px,' + Math.round(o.top) + 'px)';
-        });
     }
 
     // ---------- 绘制 ----------
     const f1 = v => Math.round(v * 10) / 10;
 
     function zoneClass(e) {
-        if (e.laneObj) { return e.lane; }
-        return e.x < AX.fork ? 'main' : (e.x <= AX.gap[0] ? 'theory' : 'beyond');
+        return e.x < AX.theoryStart ? 'main' : (e.x <= AX.gap[0] ? 'theory' : 'beyond');
     }
 
     function draw() {
-        const W = view.W, y0 = view.mainY, fx = X(AX.fork), s = [];
+        const W = view.W, y0 = view.mainY, fx = X(AX.theoryStart), s = [];
         const x0 = X(0), gapA = X(AX.gap[0]), gapB = X(AX.gap[1]), xEnd = X(AX.end);
 
         s.push('<defs><linearGradient id="axg" gradientUnits="userSpaceOnUse" x1="' + f1(x0) + '" x2="' + f1(fx) +
             '" y1="0" y2="0"><stop offset="0" class="ga"/><stop offset="1" class="gb"/></linearGradient></defs>');
 
-        // 支线：先画外侧，分叉处的三条曲线由同一点出发，依次展开。
-        AX.lanes.slice().reverse().forEach(l => {
-            const w = forkW(l), y1 = laneY(l), xc = fx + w, xe = Math.max(X(l.to), xc), xt = Math.max(X(l.to + l.tail), xc);
-            s.push('<path class="lane ln-' + l.id + '" d="M' + f1(fx) + ' ' + y0 + 'C' + f1(fx + w / 3) + ' ' + y0 + ' ' +
-                f1(fx + 2 * w / 3) + ' ' + f1(y1) + ' ' + f1(xc) + ' ' + f1(y1) + 'L' + f1(xe) + ' ' + f1(y1) + '"/>');
-            s.push('<line class="lane tail ln-' + l.id + '" x1="' + f1(xe + 7) + '" x2="' + f1(xt) + '" y1="' + f1(y1) + '" y2="' + f1(y1) + '"/>');
-        });
-
-        // 色带：沿支线画出已证明的界，封口的一端是确定的界。
+        // 同一组界只画一次，端点跟随词条。刻度之间不作线性插值。
+        const bands = new Set();
         entries.forEach(e => {
-            if (!e.band) { return; }
-            const a = Math.max(X(e.band[0]), -20), b = Math.min(X(e.band[1]), W + 20);
-            if (b <= a) { return; }
-            const pts = [];
-            for (let px = a; px < b; px += 6) { pts.push(f1(px) + ',' + f1(pathY(e.laneObj, px))); }
-            pts.push(f1(b) + ',' + f1(pathY(e.laneObj, b)));
-            s.push('<polyline class="band ln-' + e.lane + '" points="' + pts.join(' ') + '"/>');
-            const cx = X(e.band[1]), cy = pathY(e.laneObj, cx);
-            s.push('<line class="cap ln-' + e.lane + '" x1="' + f1(cx) + '" x2="' + f1(cx) + '" y1="' + f1(cy - 10) + '" y2="' + f1(cy + 10) + '"/>');
+            if (!e.band || !e.item.row || bands.has(e.band.join())) { return; }
+            bands.add(e.band.join());
+            const [a, b] = e.band.map(id => f1(X(byId.get(id).x)));
+            s.push('<line class="bound" x1="' + a + '" x2="' + b + '" y1="' + y0 + '" y2="' + y0 + '"/>');
+            for (const x of [a, b]) {
+                s.push('<line class="cap" x1="' + x + '" x2="' + x + '" y1="' + (y0 - 10) + '" y2="' + (y0 + 10) + '"/>');
+            }
         });
 
-        // 主轴：分叉点之前有记号到达，之后只有理论强度，省略号之后是不可计算段。
         s.push('<line class="axis" stroke="url(#axg)" x1="' + f1(x0) + '" x2="' + f1(fx) + '" y1="' + y0 + '" y2="' + y0 + '"/>');
         s.push('<line class="axis theory" x1="' + f1(fx) + '" x2="' + f1(gapA) + '" y1="' + y0 + '" y2="' + y0 + '"/>');
         for (let i = 1; i <= 3; i++) {
@@ -224,31 +168,38 @@
         }
         s.push('<line class="axis beyond" x1="' + f1(gapB) + '" x2="' + f1(xEnd) + '" y1="' + y0 + '" y2="' + y0 + '"/>');
         s.push('<path class="axis-head" d="M' + f1(xEnd + 16) + ' ' + y0 + 'l-14 -8v16z"/>');
-        s.push('<circle class="forkdot" r="5.5" cx="' + f1(fx) + '" cy="' + y0 + '"/>');
 
         // 标记：显示了标签的词条画成圆点，收起的词条画成刻度。
-        const stems = [], marks = [];
+        const stems = [], marks = [], points = new Map();
         entries.forEach(e => {
             const px = X(e.x);
             if (px < -40 || px > W + 40) { return; }
-            const y = pathY(e.laneObj, px), sel = e.id === view.sel, zc = zoneClass(e);
+            const y = y0, sel = e.id === view.sel, zc = zoneClass(e);
             [e.item, e.subItem].forEach(it => {
                 if (!it || !it.row) { return; }
-                const up = it.used === 'up', lx = clamp(px, it.left + 10, it.left + it.w - 10);
+                const up = it.side === 'up', lx = clamp(px, it.left + 10, it.left + it.w - 10);
                 stems.push('<line class="stem' + (sel ? ' sel' : '') + (e.tier === 0 && !it.sub ? ' lm ' + zc : '') + '" x1="' + f1(px) + '" y1="' + f1(y + (up ? -4 : 4)) +
                     '" x2="' + f1(lx) + '" y2="' + f1(up ? it.top + LH : it.top) + '"/>');
             });
+            // 同坐标的词条共用一个刻度。选中项优先，其次是可见的主地标。
+            const rank = (sel ? 100 : 0) + (e.item.row ? 10 : 0) - e.tier;
+            if (!points.has(e.x) || rank > points.get(e.x).rank) { points.set(e.x, { e, rank }); }
+        });
+        const pins = [];
+        for (const { e } of points.values()) {
+            const px = X(e.x), y = y0, sel = e.id === view.sel, zc = zoneClass(e);
             const title = '<title>' + M.esc(e.plain) + '</title>';
-            if (e.item.row || e.tier === 0) {
-                marks.push('<circle class="mk hit t' + e.tier + ' ' + zc + (e.pos === 'guess' ? ' guess' : '') + (sel ? ' sel' : '') + '" data-id="' + e.id +
-                    '" r="' + (e.tier === 0 ? 8.5 : (e.tier === 1 ? 5.5 : 4.5)) + '" cx="' + f1(px) + '" cy="' + f1(y) + '">' + title + '</circle>');
+            if (e.item.row || (e.subItem && e.subItem.row) || e.tier === 0) {
+                pins.push({ priority: sel ? -1 : e.tier, html: '<circle class="mk hit t' + e.tier + ' ' + zc + (e.pos === 'guess' ? ' guess' : '') + (sel ? ' sel' : '') + '" data-id="' + e.id +
+                    '" r="' + (e.tier === 0 ? 8.5 : (e.tier === 1 ? 5.5 : 4.5)) + '" cx="' + f1(px) + '" cy="' + f1(y) + '">' + title + '</circle>' });
             } else if (TIER_K[e.tier] <= view.k * 3) {
                 // 只提示再放大一两步就会出现的词条，更深的层级先不画。
                 marks.push('<rect class="hit" data-id="' + e.id + '" x="' + f1(px - 3.5) + '" y="' + f1(y - 10) + '" width="7" height="20">' + title + '</rect>' +
                     '<line class="tick" x1="' + f1(px) + '" x2="' + f1(px) + '" y1="' + f1(y - 5) + '" y2="' + f1(y + 5) + '"/>');
             }
-        });
-        gfx.innerHTML = s.join('') + stems.join('') + marks.join('');
+        }
+        pins.sort((a, b) => b.priority - a.priority);
+        gfx.innerHTML = s.join('') + stems.join('') + marks.join('') + pins.map(p => p.html).join('');
     }
 
     // ---------- 导航条 ----------
@@ -262,13 +213,12 @@
         const seg = (cls, a, b) => parts.push('<div class="mm-seg ' + cls + '" style="left:' + f1(mmX(a)) + 'px;width:' + f1(mmX(b) - mmX(a)) + 'px"></div>');
         AX.stages.forEach(st => parts.push('<div class="mm-stage" style="left:' + f1(mmX(st.from) + 3) + 'px;width:' +
             f1(mmX(st.to) - mmX(st.from) - 6) + 'px">' + st.name + '</div>'));
-        seg('a', 0, AX.fork); seg('b', AX.fork, AX.gap[0]); seg('c', AX.gap[1], AX.end);
-        AX.lanes.forEach(l => seg(l.id, AX.fork + 0.05, l.to + l.tail));
-        AX.marks.forEach(m => parts.push('<div class="mm-mark" style="left:' + f1(mmX(m.x)) + 'px"></div><div class="mm-label" style="left:' +
-            f1(mmX(m.x)) + 'px">' + m.t + '</div>'));
-        entries.filter(e => e.laneObj && e.tier === 0).forEach(e => {
-            const left = ' style="left:' + f1(mmX(e.x)) + 'px"';
-            parts.push('<div class="mm-dot ' + e.lane + '"' + left + '></div><div class="mm-label branch ' + e.lane + '"' + left + '>' + M.esc(e.plain) + '</div>');
+        seg('a', 0, AX.theoryStart); seg('b', AX.theoryStart, AX.gap[0]); seg('c', AX.gap[1], AX.end);
+        AX.marks.forEach(([id, short]) => {
+            const e = byId.get(id), x = f1(mmX(e.x));
+            const text = mm.w >= 1030 ? M.inline(e.label) : M.esc(short);
+            parts.push('<div class="mm-mark" style="left:' + x + 'px"></div><div class="mm-label" style="left:' +
+                x + 'px">' + text + '</div>');
         });
         parts.push('<div class="mm-win"></div>');
         minimap.innerHTML = parts.join('');
@@ -298,16 +248,6 @@
         placeLabels();
         draw();
         updateMinimap();
-        // 窄屏上抽屉从底部升起，把选中的词条所在的那条线抬到抽屉上方。
-        let dy = 0;
-        if (view.open && view.sel && narrow()) {
-            const selected = byId.get(view.sel);
-            dy = Math.min(0, (view.H - drawer.offsetHeight) * 0.6 - pathY(selected.laneObj, X(selected.x)));
-        }
-        if (dy !== view.dy) {
-            view.dy = dy;
-            gfx.style.transform = labelsEl.style.transform = dy ? 'translateY(' + Math.round(dy) + 'px)' : '';
-        }
     }
     function schedule() {
         if (!pending) { pending = true; requestAnimationFrame(render); }
@@ -347,20 +287,20 @@
 
     // ---------- 详情抽屉 ----------
     function whereOf(e) {
-        if (e.laneObj) { return e.laneObj.name; }
         const st = AX.stages.find(sg => e.x >= sg.from && e.x < sg.to) || AX.stages[AX.stages.length - 1];
         return '主轴 · ' + st.name;
     }
 
     function neighbours(e) {
-        const list = entries.filter(o => o.lane === e.lane);
-        const i = list.indexOf(e);
-        return [list[i - 1], list[i + 1]];
+        const i = entries.indexOf(e);
+        return [entries[i - 1], entries[i + 1]];
     }
 
     function entryHtml(e) {
         const chips = ['<span class="chip">' + AX.kinds[e.kind] + '</span>'];
-        if (e.pos === 'guess') { chips.push('<span class="chip warn">横坐标是猜测</span>'); }
+        if (e.pos === 'guess') { chips.push('<span class="chip warn">位置示意</span>'); }
+        if (e.band) { chips.push('<span class="chip">有上下界</span>'); }
+        if (e.address) { chips.push('<span class="chip">iBLP ' + e.address + '</span>'); }
         let html = '<div class="chips">' + chips.join('') + '</div><h2>' + M.inline(e.title || e.label) + '</h2>';
         if (e.reps) {
             html += '<dl class="reps">' + e.reps.map(r => '<dt>' + M.esc(r[0]) + '</dt><dd>' + M.inline(r[1]) + '</dd>').join('') + '</dl>';
@@ -403,7 +343,7 @@
         const nb = neighbours(e);
         showDrawer(whereOf(e), entryHtml(e), nb[0], nb[1]);
         if (!quiet) { history.replaceState(null, '', '#' + id); }
-        const px = X(e.x), k = Math.max(view.k, TIER_K[e.tier] * 1.25);
+        const px = X(e.x), k = Math.max(view.k, TIER_K[e.tier] * 1.25, narrow() ? 155 : 0);
         if (k > view.k * 1.01 || px < 90 || px > effW() - 90) { flyTo(e.x, k); } else { clampView(); schedule(); }
     }
 
@@ -452,22 +392,38 @@
     const q = $('#q'), results = $('#results');
     let cur = 0, found = [];
 
+    function searchKey(text) {
+        return text.normalize('NFKC').toLowerCase().replace(/varepsilon/g, 'epsilon').replace(/[ωεπγ]/g, c =>
+            ({ 'ω': 'omega', 'ε': 'epsilon', 'π': 'pi', 'γ': 'gamma' })[c])
+            .replace(/[\s_^\\()[\],.\-]/g, '');
+    }
+
     function search() {
-        const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const raw = q.value.trim(), key = searchKey(raw);
+        const terms = raw.split(/\s+/).map(searchKey).filter(Boolean);
+        // 精确名称优先，保留 tree(3) 与 TREE(3) 的大小写区别。
+        const rank = e => e.names.includes(raw) ? 0 : e.keys.includes(key) ? 1 :
+            e.keys.some(k => k.startsWith(key)) ? 2 : 3;
         found = terms.length
-            ? entries.filter(e => terms.every(t => e.text.includes(t))).sort((a, b) => a.tier - b.tier || a.x - b.x).slice(0, 14)
+            ? entries.filter(e => terms.every(t => e.key.includes(t)))
+                .sort((a, b) => rank(a) - rank(b) || a.tier - b.tier || a.x - b.x).slice(0, 14)
             : [];
         cur = 0;
         results.hidden = !terms.length;
         q.setAttribute('aria-expanded', String(!results.hidden));
         results.innerHTML = found.length
             ? found.map((e, i) => '<button type="button" role="option" data-id="' + e.id + '"' + (i ? '' : ' class="cur"') + '><span>' +
-                M.inline(e.label) + '</span><small>' + M.esc(whereOf(e)) + '</small></button>').join('')
+                M.inline(e.label) + (e.sub ? ' · ' + M.inline(e.sub) : '') + '</span><small>' + M.esc(whereOf(e)) + '</small></button>').join('')
             : '<p class="empty">没有找到匹配的词条。</p>';
     }
 
-    function pick(id) {
+    function hideSearch() {
         results.hidden = true;
+        q.setAttribute('aria-expanded', 'false');
+    }
+
+    function pick(id) {
+        hideSearch();
         q.blur();
         openEntry(id);
     }
@@ -475,7 +431,7 @@
     q.addEventListener('input', search);
     q.addEventListener('focus', () => { if (q.value.trim()) { search(); } });
     q.addEventListener('keydown', ev => {
-        if (ev.key === 'Escape') { results.hidden = true; q.blur(); return; }
+        if (ev.key === 'Escape') { hideSearch(); q.blur(); return; }
         if (!found.length) { return; }
         if (ev.key === 'Enter') { pick(found[cur].id); return; }
         if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') { return; }
@@ -488,7 +444,7 @@
         const b = ev.target.closest('button[data-id]');
         if (b) { pick(b.dataset.id); }
     });
-    document.addEventListener('pointerdown', ev => { if (!ev.target.closest('.search')) { results.hidden = true; } });
+    document.addEventListener('pointerdown', ev => { if (!ev.target.closest('.search')) { hideSearch(); } });
 
     // ---------- 交互 ----------
     const ptrs = new Map();
@@ -598,7 +554,7 @@
     measureLabels();
     buildMinimap();
     // 宽屏从总览开始；窄屏放不下整条轴，从左端开始。
-    view.k = Math.max(fitK(), 105);
+    view.k = narrow() ? Math.max(fitK(), 105) : fitK();
     view.ox = PAD - AX.min * view.k;
     clampView();
     if (!openHash()) { render(); }

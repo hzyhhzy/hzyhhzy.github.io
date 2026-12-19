@@ -1,44 +1,37 @@
-// 主轴与支线的几何。横坐标单位是“格”：1、ω、ε₀、BO、BMS、Z₃、Z_ω、ZFC、ZFC+I₀
-// 依次落在 0…8，之后经省略号进入不可计算段。格内摆位表达相对强弱判断。
+// 以整数格标出主地标。格内的距离只用于排版，精确等式和界见各词条。
 window.GOOG = window.GOOG || {};
 
 GOOG.axis = {
     min: -0.3,
     max: 10.45,
-    fork: 4.225,            // 唯一的分叉点，在 KP+ω₁ 稍左
-    gap: [8.14, 8.86],      // 省略号所在的断口
+    theoryStart: 4.25,
+    gap: [8.14, 8.86],
     end: 10.2,
     stages: [
         { from: 0, to: 1, name: '日常数与超运算' },
-        { from: 1, to: 2, name: 'FGH 与 ε₀ 以下' },
-        { from: 2, to: 3, name: 'Veblen 与序数坍缩' },
+        { from: 1, to: 2, name: '快速增长层级' },
+        { from: 2, to: 3, name: 'Veblen 与坍缩' },
         { from: 3, to: 4, name: '多行 BMS' },
-        { from: 4, to: 5, name: '山脉记号与前沿' },
-        { from: 5, to: 8.14, name: '高阶算术与集合论' },
+        { from: 4, to: 5, name: 'Y 与三阶算术' },
+        { from: 5, to: 7, name: '高阶算术与集合论' },
+        { from: 7, to: 8.14, name: '大基数与 Laver 表' },
         { from: 8.86, to: 10.2, name: '不可计算' }
     ],
+    // 缩略图和画布共用地标。窄屏只写 PTO 的理论名。
     marks: [
-        { x: 0, t: '1' }, { x: 1, t: 'ω' }, { x: 2, t: 'ε₀' }, { x: 3, t: 'BO' }, { x: 4, t: 'BMS' },
-        { x: 5, t: 'Z₃' }, { x: 6, t: 'Z<sub>ω</sub>' }, { x: 7, t: 'ZFC' }, { x: 8, t: 'ZFC+I₀' },
-        { x: 9.15, t: 'BB' }, { x: 9.95, t: 'Rayo' }
-    ],
-    // 支线从分叉点依次向下排开。它们的横坐标只是示意，暗示可能落在主轴的哪一带。
-    lanes: [
-        { id: 'frontier', name: '前沿记号', n: 1, to: 5, tail: 0.3 },
-        { id: 'laver', name: 'Laver 支线', n: 2, to: 7.8, tail: 0.25 },
-        { id: 'other', name: '其他', n: 3, to: 7.8, tail: 0.25 }
+        ['one', '1'], ['omega', 'ω'], ['epsilon0', 'PA'], ['bo', 'Π¹₁'], ['bms-limit', 'Z₂'],
+        ['z3', 'Z₃'], ['z-omega', 'Zω'], ['zfc', 'ZFC'], ['zfc-i0', 'I₀'], ['bb', 'BB'], ['rayo', 'Rayo']
     ],
     kinds: {
         number: '数', func: '函数', ordinal: '序数', notation: '记号', theory: '理论', topic: '专题'
     },
     status: {
-        lean: 'Lean 形式化', proved: '已证明', cond: '条件成立', conj: '猜测', est: '估计', open: '未知'
+        lean: 'Lean 形式化', proved: '已证明', paper: '研究稿', cond: '条件成立', conj: '猜测', est: '估计', open: '未知'
     }
 };
 
-// 词条登记。side 是标签所在一侧（up / down），tier 是显示档位：0 是主轴地标，1 是最有名的几个，
-// 两者在最小缩放下就显示；2 到 4 按知名度依次在放大后出现。
 GOOG.entries = [];
+// tier 控制开始显示的缩放级别。sub 是同一词条在轴另一侧的别名。
 GOOG.add = function (id, x, side, tier, kind, label, more) {
-    GOOG.entries.push(Object.assign({ id: id, x: x, side: side, tier: tier, kind: kind, label: label, lane: 'main' }, more));
+    GOOG.entries.push(Object.assign({ id, x, side, tier, kind, label }, more));
 };

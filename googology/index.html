@@ -6,11 +6,11 @@
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#f1f7fd" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#14202c" media="(prefers-color-scheme: dark)">
-    <meta name="description" content="大数阶梯：把日常数字、序数记号、证明论序数和不可计算函数排在同一条可缩放的轴上。">
+    <meta name="description" content="大数阶梯：以证明论序数（PTO）为地标，在一条可缩放的轴上探索大数、序数记号与增长函数。">
     <title>大数阶梯 — Googology Scale</title>
     <link rel="stylesheet" href="lib/katex/katex.min.css">
     <link rel="stylesheet" href="lib/atom-one-dark.min.css">
-    <link rel="stylesheet" href="styles.css?v=20261208b">
+    <link rel="stylesheet" href="styles.css?v=20261220a">
 </head>
 <body>
     <header class="top">
@@ -21,7 +21,7 @@
         </div>
         <div class="search">
             <input id="q" type="search" autocomplete="off" spellcheck="false"
-                placeholder="搜索词条、记号" aria-label="搜索词条" aria-controls="results" aria-expanded="false">
+                placeholder="搜索词条、PTO 或 iBLP 地址" aria-label="搜索词条" aria-controls="results" aria-expanded="false">
             <kbd aria-hidden="true">/</kbd>
             <div id="results" role="listbox" hidden></div>
         </div>
@@ -35,9 +35,9 @@
             <svg id="gfx" aria-hidden="true"></svg>
             <div id="labels"></div>
             <div class="legend" aria-label="图例">
-                <span><i class="lg dot"></i>位置已确定</span>
-                <span><i class="lg dot guess"></i>位置是猜测</span>
-                <span><i class="lg band"></i>目前所知的范围</span>
+                <span><i class="lg dot"></i>地标与已知对应</span>
+                <span><i class="lg dot guess"></i>位置示意</span>
+                <span><i class="lg band"></i>已知上下界</span>
                 <span><i class="lg tick"></i>放大后展开</span>
             </div>
             <div class="zoom" role="group" aria-label="缩放">
@@ -61,12 +61,12 @@
 
     <script src="lib/katex/katex.min.js"></script>
     <script src="lib/highlight.min.js"></script>
-    <script src="js/markup.js?v=20261207a"></script>
-    <script src="js/data-axis.js?v=20261208a"></script>
-    <script src="js/entries-classic.js?v=20261208b"></script>
-    <script src="js/entries-frontier.js?v=20261208c"></script>
-    <script src="js/guide.js?v=20261208b"></script>
-    <script src="js/data-code.js?v=20261208c"></script>
-    <script src="js/app.js?v=20261208b"></script>
+    <script src="js/markup.js?v=20261220a"></script>
+    <script src="js/data-axis.js?v=20261220a"></script>
+    <script src="js/entries-classic.js?v=20261220a"></script>
+    <script src="js/entries-frontier.js?v=20261220a"></script>
+    <script src="js/guide.js?v=20261220a"></script>
+    <script src="js/data-code.js?v=20261220a"></script>
+    <script src="js/app.js?v=20261220a"></script>
 </body>
 </html>

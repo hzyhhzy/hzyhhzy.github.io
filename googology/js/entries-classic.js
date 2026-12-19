@@ -3,6 +3,8 @@
     'use strict';
     var A = GOOG.add, R = String.raw;
     var FANDOM = 'https://googology.fandom.com/wiki/';
+    var ROWS = 'https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/main/bms-bounds/Forest.lean';
+    var TREES = 'https://github.com/donutdan4114/tree-3/blob/8d79ef800828522596742e569c6e87e3220b287f/';
     var HYPCOS = 'https://googology.fandom.com/wiki/User_blog:Hyp_cos/tree_function_and_TREE%283%29';
     var PSS = 'https://sites.google.com/view/dshamlin-bms-analysis/home/pss-ii';
     var TREE_TYPES = 'https://doi.org/10.1007/978-3-030-49424-7_14';
@@ -216,8 +218,8 @@ Friedman 论文里的 $F(n)$ 把长度限制放宽为 $|S_i|\le i+1$，两者满
     });
 
     // ---------- ε₀ ----------
-    A('epsilon0', 2, 'up', 0, 'ordinal', R`$\varepsilon_0$`, {
-        old: [57, 58, 59], sub: R`$\PTO(\mathrm{PA})$`,
+    A('epsilon0', 2, 'up', 0, 'ordinal', R`$\PTO(\mathrm{PA})$`, {
+        sub: R`$\varepsilon_0$`, old: [57, 58, 59],
         title: R`$\varepsilon_0$：$\alpha\mapsto\omega^\alpha$ 的第一个不动点`,
         reps: [
             ['定义', R`$\sup\{\omega,\ \omega^\omega,\ \omega^{\omega^\omega},\ldots\}$`],
@@ -285,23 +287,33 @@ $$\operatorname{Goodstein}(4)=H_{\omega^\omega}(3)-3=f_3(3)-3=3\cdot2^{402653211
 “第 $n$ 步复制 $n$ 份”和 Hardy 层级的递推几乎一样，PrSS 的数字也正好对应节点的层数。`,
         links: [['Kirby、Paris 原论文', 'https://doi.org/10.1112/blms/14.4.285']]
     });
-    A('fusible', 2.028, 'down', 3, 'func', '伪燃烧数', {
-        old: [61], title: R`伪燃烧数：最短的 $\varepsilon_0$ 级程序`,
-        reps: [['增长', R`到下一个伪燃烧数的距离记作 $f(n)$，其倒数在快速增长层级 $f_{\varepsilon_0}$。`]],
+    A('fusible', 2.028, 'down', 3, 'func', '燃烧数与伪燃烧数', {
+        old: [61], search: 'fusible tame meek ENX 间隙', title: '燃烧数与伪燃烧数的间隙',
         facts: [
-            ['proved', R`$f(1)=2^{-3}$，$f(2)=2^{-10}$，$f(3)=2^{-1541023937}$`],
-            ['est', R`$f(4)\approx10^{-10^{10^{1.05\times10^{28}}}}$，$\ 1/f(5)\approx f_\omega\!\left(10^{10^{1.05\times10^{28}}}\right)$`]
+            ['lean', R`全体燃烧数中，记 $g(x)$ 为从 $x$ 到右侧第一个燃烧数的距离。$g(11/4)=2^{-48804}$，$g(3)=2^{-D}$，其中 $D>2\up^{9}16$。`],
+            ['proved', R`只取伪燃烧数时，间隙为 $f(1)=2^{-3}$、$f(2)=2^{-10}$、$f(3)=2^{-1541023937}$。`]
         ],
-        body: R`燃烧数来自一个谜题：有若干根恰好烧一小时的绳子，能量出哪些时间？这里用的是它的一个子集，论文里叫 tame fusible numbers，序型同样是 $\varepsilon_0$。
+        body: R`从 0 出发，若 $|a-b|<1$，就能把已有的两个数合成 $(a+b+1)/2$。想象一根烧完需一小时的绳子，在时刻 $a,b$ 分别点燃两端，合成的数就是两火相遇的时刻。所有能这样得到的数按大小排成序型为 [$\varepsilon_0$](#epsilon0) 的良序。
 
-$$f(x)=\begin{cases}-x,&x<0\\[2pt]\dfrac{f(x-f(x-1))}{2},&x\ge0\end{cases}$$
+## 全体燃烧数
 
-这个递归计算的是到下一个伪燃烧数的距离。距离缩小得极快，倒数随之增大。整个定义只有一行递归，是已知最短的 $\varepsilon_0$ 级构造。程序用有理数计算，避免浮点误差改变递归路径。`,
+Alon Amit 给出了按二进制位判断成员资格的多项式时间算法，并证明了 Erickson、Nivasch、Xu 的猜想 7.1，即每个燃烧数都是 meek。对每个整数 $n\ge3$，从 $n$ 起的最大间隙就是第一道间隙。采用这三位作者的基本列，有
+
+$$F_{\varepsilon_0}(n-2)<1/g(n)<F_{\varepsilon_0}(n-1).$$
+
+## 一行递归得到的子集
+
+伪燃烧数（tame fusible numbers）也有序型 $\varepsilon_0$。下方程序用有理数计算这个子集的间隙
+
+$$f(x)=\begin{cases}-x,&x<0\\[2pt]\dfrac{f(x-f(x-1))}{2},&x\ge0.\end{cases}$$
+
+同样从 3 出发，加入更多燃烧数后，右侧最近的一点就近得多。这也解释了为什么不能把程序算出的 $f(3)$ 当成 $g(3)$。`,
         code: ['fusible'],
-        links: [['Erickson、Nivasch、Xu，Fusible numbers and Peano Arithmetic', 'https://arxiv.org/abs/2003.14342'], ['知乎上的介绍', 'https://www.zhihu.com/question/36464952/answer/2912411355']]
+        links: [['ENX 的原论文', 'https://arxiv.org/abs/2003.14342'], ['Amit，On Fusible Numbers', 'https://hexagonmath.org/2612.02813v2'],
+            ['间隙与成员判定的 Lean 定理', 'https://github.com/alonamit1729/fusible-numbers/blob/main/docs/theorems.md'],
+            ['11/4 和 3 的间隙', 'https://github.com/lpha-z/lean-fusible-numbers/blob/main/FusibleNumber/Examples.lean']]
     });
 
-    // ---------- 2 → 3：Veblen 与序数坍缩 ----------
     A('epsilon1', 2.07, 'up', 4, 'ordinal', R`$\varepsilon_1$`, {
         old: [64, 65, 66, 67, 68], reps: [['Veblen', R`$\varphi(1,1)$`], ['BMS', R`$(0,0)(1,1)(1,1)$`]],
         body: R`$\omega^\alpha=\alpha$ 的第二个解。从 $\varepsilon_0+1$ 出发，反复取以当前值为指数的 $\omega$ 的幂，所得数列的上确界就是 $\varepsilon_1$。
@@ -330,8 +342,8 @@ $$f(x)=\begin{cases}-x,&x<0\\[2pt]\dfrac{f(x-f(x-1))}{2},&x\ge0\end{cases}$$
 
 让第一个参数继续增大，直到它追上函数值本身，就到了 [$\Gamma_0$](#gamma0)。`
     });
-    A('gamma0', 2.5, 'up', 1, 'ordinal', R`$\Gamma_0$`, {
-        old: [82, 83], title: R`$\Gamma_0$：Feferman–Schütte 序数`,
+    A('gamma0', 2.5, 'up', 1, 'ordinal', R`$\PTO(\mathrm{ATR}_0)$`, {
+        sub: R`$\Gamma_0$`, old: [82, 83], title: R`$\Gamma_0$：Feferman–Schütte 序数`,
         reps: [['Veblen', R`$\varphi(1,0,0)$`], ['BMS', R`$(0,0)(1,1)(2,1)(3,1)$`], ['证明论', R`$\PTO(\mathrm{ATR}_0)$`]],
         body: R`$\Gamma_0$ 是 $\alpha\mapsto\varphi(\alpha,0)$ 的第一个不动点。从 1 开始反复应用这个函数，所得数列的上确界就是 $\Gamma_0$。二元 Veblen 函数到此用完，需要第三个参数。
 
@@ -354,17 +366,21 @@ $$f(x)=\begin{cases}-x,&x<0\\[2pt]\dfrac{f(x-f(x-1))}{2},&x\ge0\end{cases}$$
         links: [['Small Veblen ordinal', FANDOM + 'Small_Veblen_ordinal'], ['Ordinal collapsing function', FANDOM + 'Ordinal_collapsing_function']]
     });
     A('tree-weak', 2.65, 'down', 3, 'func', R`$\operatorname{tree}(n)$`, {
-        old: [86], title: R`弱树函数 $\operatorname{tree}(n)$`,
+        old: [86], aliases: ['tree(3)'], search: '弱树 单色树 844424930131960', title: R`弱树函数 $\operatorname{tree}(n)$`,
         reps: [['增长层级的 BMS', R`$(0,0)(1,1)(2,1)(3,1)(4,0)$`],
             ['同一层级的坍缩表示', R`$\mathrm{SVO}=\vartheta(\Omega^\omega)$`]],
+        facts: [['lean', R`$\operatorname{tree}(3)=3\cdot 2^{48}-8=844\,424\,930\,131\,960$。`]],
         body: R`用不带标号的有限有根树。第 $i$ 棵树最多有 $n+i$ 个顶点（$i$ 从 1 开始），前面的树都不能嵌入后面的树。$\operatorname{tree}(n)$ 是这种序列的最大长度。
 
+嵌入须保持最近公共祖先，允许源树的根落在目标树的非根顶点。取 $n=3$ 时，头三棵树的顶点上限为 4、5、6。Giroux 给出了下界，Dstty 的修订证明得到同样的上界，其中有限计算使用 Lean 的 native_decide。换成三种标号、顶点上限从 1 开始，就得到大得多的 [$\TREE(3)$](#tree3)。
+
 Kruskal 树定理和有限分叉性保证最大长度存在。在上述嵌入下，树的最大序型是小 Veblen 序数 SVO。表中的矩阵就是这个序数的两行 BMS 表示。允许标号数随输入增长得到另一函数 [$\TREE(n)$](#tree-n)。`,
-        links: [['无序有根树的最大序型', TREE_TYPES], ['两行 BMS 与坍缩函数对照表', PSS], ['HypCos 对两种树函数的分析', HYPCOS]]
+        links: [['Giroux 的下界', 'https://arxiv.org/abs/2601.19658'], ['精确值及核验范围', 'https://github.com/Dstty/weak-tree3'], ['无序有根树的最大序型', TREE_TYPES], ['两行 BMS 与坍缩函数对照表', PSS], ['HypCos 对两种树函数的分析', HYPCOS]]
     });
     A('tree3', 2.664, 'down', 1, 'number', R`$\TREE(3)$`, {
-        old: [87], reps: [['图上量级', '位于 SVO 右侧，介于弱树函数与 TREE(n) 的层级标记之间']],
-        facts: [['proved', R`$\TREE(1)=1$，$\TREE(2)=3$，$\TREE(3)$ 有限（Kruskal 树定理）`]],
+        old: [87], pos: 'guess', aliases: ['TREE(3)'], search: '三标号 末20位', reps: [['图上量级', '位于 SVO 右侧，介于弱树函数与 TREE(n) 的层级标记之间']],
+        facts: [['proved', R`$\TREE(1)=1$，$\TREE(2)=3$，$\TREE(3)$ 有限（Kruskal 树定理）。`],
+            ['lean', R`$\TREE(3)$ 的末 20 位为 **94460301413731794943**，完整数值仍未知。`]],
         body: R`考虑顶点带标号 $\{1,2,3\}$ 的有根树，兄弟节点不分先后。$\TREE(3)$ 是满足下面两个条件的序列 $T_1,\ldots,T_m$ 的最大长度：
 
 - $T_i$ 最多有 $i$ 个顶点；
@@ -372,9 +388,15 @@ Kruskal 树定理和有限分叉性保证最大长度存在。在上述嵌入下
 
 它一定有限。每个位置上可选的树只有有限多棵，所以所有合格的前缀构成一棵有限分叉的树。如果合格序列可以任意长，König 引理就给出一条无限的序列，这与 Kruskal 树定理矛盾。下面的穷举程序因此一定会停，只是现实里不可能跑完。
 
+## 用单色树构造下界
+
+记 $w(x)=\operatorname{tree}(x)$，$f(m)=w^{[m]}(7)$，方括号上标表示反复迭代。先把蓝色顶点限制在深度 2，随后改到深度 1，前一阶段的树就无法嵌入后一阶段。这让我们能用更大的顶点预算再做一次构造。形式化的下界改进了 Goucher 的五次迭代界
+
+$f^{[5]}(8)<f^{[f(f(8))+1]}(8)<\TREE(3).$
+
 用小写的 [$\operatorname{tree}$](#tree-weak) 表示单色树函数，HypCos 给出的具体下界是 $\TREE(3)>f_{\vartheta(\Omega^\omega+3)+\vartheta(\Omega^\omega)}(\operatorname{tree}(\operatorname{tree}(3)))$。三标号时的最大长度远超[葛立恒数](#graham)。当标号数随输入增长时，整个函数的层级及其 BMS 表示见 [$\TREE(n)$](#tree-n)。`,
         code: ['tree3'],
-        links: [['Friedman 的原始定义', 'https://fomarchive.ugent.be/2006-March/010279.html'], ['HypCos 的分析', HYPCOS]]
+        links: [['迭代下界与算术上界', TREES + 'Results.md'], ['末 20 位的 Lean 证明', TREES + 'src/TREEn.lean'], ['Friedman 的原始定义', 'https://fomarchive.ugent.be/2006-March/010279.html'], ['HypCos 的分析', HYPCOS]]
     });
     A('phi-omega-at-omega', 2.7, 'up', 4, 'ordinal', R`$\varphi(\omega\mathbin{@}\omega)$`, {
         old: [88], reps: [['坍缩', R`$\vartheta(\Omega^\omega\cdot\omega)=\psi_0(\Omega^{\Omega^\omega\cdot\omega})$`], ['BMS', R`$(0,0)(1,1)(2,1)(3,1)(4,0)(3,0)$`]],
@@ -384,13 +406,22 @@ Kruskal 树定理和有限分叉性保证最大长度存在。在上述嵌入下
         links: [['两行 BMS 与 ψ 的对照', PSS], ['有标号树函数的增长层级', HYPCOS]]
     });
     A('tree-n', 2.7, 'down', 3, 'func', R`$\TREE(n)$`, {
-        old: [89], title: R`有标号的树函数 $\TREE(n)$`,
+        old: [89], search: '标号树 TREE(n) Barstein 梅森数', title: R`有标号的树函数 $\TREE(n)$`,
         reps: [['增长层级的 BMS', R`$(0,0)(1,1)(2,1)(3,1)(4,0)(3,0)$`],
             ['同一层级的序数', R`$\vartheta(\Omega^\omega\cdot\omega)=\psi_0(\Omega^{\Omega^\omega\cdot\omega})=\varphi(\omega\mathbin{@}\omega)$`]],
+        facts: [['lean', R`对所有 $n\ge3$，$\TREE(n)$ 都是能被 3 整除的合成梅森数，末 20 位相同。`]],
         body: R`让允许的标号数 $n$ 随输入增长，考察最长坏树列的长度。HypCos 用有标号树的序型分析得到 $\TREE(n)$ 的快速增长层级，其下标就是上表的序数。两行 BMS 对照表直接给出 $\psi_0(\Omega^{\Omega^\omega\cdot\omega})$ 的六列矩阵。
 
+## 为什么能知道末尾的数字
+
+令 $b_0=2$、$b_{j+1}=2^{b_j}$。Barstein 的研究稿把最长坏序列最后几个阶段的长度归结为一个塔高参数 $h(n)$。对 $n\ge3$ 有
+
+$\TREE(n)=4b_{h(n)-3}-1,\qquad h(n)\ge b_{250}+3.$
+
+塔高已经足以让这个表达式模 $10^{20}$ 的余数稳定下来。即使还不知道 $h(3)$ 的具体值，也能推出 [$\TREE(3)$](#tree3) 的末位。文稿附有 Lean 形式化，仍待独立人工复核。
+
 [弱树函数](#tree-weak)只用一种标号，其层级矩阵止于第五列 $(4,0)$。固定输入 [$\TREE(3)$](#tree3) 时得到一个自然数，词条中另列具体的数值下界。`,
-        links: [['HypCos 的 TREE(m,n) 与 TREE(n) 分析', HYPCOS], ['BMS 与 ψ 的逐项对照', PSS],
+        links: [['Barstein 的论文', 'https://hexagonmath.org/2612.03285v1'], ['塔式与同余定理', TREES + 'src/TREEn.lean'], ['HypCos 的 TREE(m,n) 与 TREE(n) 分析', HYPCOS], ['BMS 与 ψ 的逐项对照', PSS],
             ['Schmidt、Van der Meeren、Weiermann 关于有标号树的最大序型', TREE_TYPES]]
     });
     A('lvo', 2.75, 'up', 2, 'ordinal', 'LVO', {
@@ -401,8 +432,8 @@ Kruskal 树定理和有限分叉性保证最大长度存在。在上述嵌入下
 Veblen 这一路记号到这里结束。`,
         links: [['Large Veblen ordinal', FANDOM + 'Large_Veblen_ordinal']]
     });
-    A('bho', 2.85, 'up', 2, 'ordinal', 'BHO', {
-        old: [91], title: 'BHO：Bachmann–Howard 序数',
+    A('bho', 2.85, 'up', 2, 'ordinal', R`$\PTO(\mathrm{KP})$`, {
+        sub: 'BHO', old: [91], title: 'BHO：Bachmann–Howard 序数',
         reps: [['Buchholz', R`$\psi_0(\Omega_2)=\psi_0(\varepsilon_{\Omega+1})$`], ['BMS', R`$(0,0)(1,1)(2,2)$`], ['证明论', R`$\PTO(\mathrm{KP})=\PTO(\mathrm{ID}_1)$`]],
         body: R`只用一个 $\Omega$ 的坍缩函数能到达的极限：把 $\Omega,\Omega^\Omega,\Omega^{\Omega^\Omega},\ldots$ 的上确界 $\varepsilon_{\Omega+1}$ 坍缩下来。
 
@@ -411,8 +442,8 @@ Veblen 这一路记号到这里结束。`,
     });
 
     // ---------- BO ----------
-    A('bo', 3, 'up', 0, 'ordinal', 'BO', {
-        old: [92, 93], sub: R`$\PTO(\Pi^1_1\CA)$`, title: 'BO：Buchholz 序数',
+    A('bo', 3, 'up', 0, 'ordinal', R`$\PTO(\Pi^1_1\CA)$`, {
+        sub: 'BO', old: [92, 93], title: 'BO：Buchholz 序数',
         reps: [['Buchholz', R`$\psi_0(\Omega_\omega)$`], ['BMS', R`$(0,0,0)(1,1,1)$，两行 BMS 的极限`], ['证明论', R`$\PTO(\Pi^1_1\CA)$`]],
         facts: [['proved', R`$\mathrm{BO}=\psi_0(\Omega_\omega)=\PTO(\Pi^1_1\CA)$，也等于两行 BMS 的极限`]],
         body: R`在 Buchholz 记号中，$\Omega_\omega$ 是各个有限编号的不可数界 $\Omega_1,\Omega_2,\ldots$ 的上确界。把这些界分别坍缩后再取上确界，就得到 $\mathrm{BO}=\sup_{n\ge1}\psi_0(\Omega_n)$。
@@ -420,18 +451,18 @@ Veblen 这一路记号到这里结束。`,
 它是 $\Pi^1_1\CA$ 的证明论序数，也就是反推数学“五大系统”里最强的那个。
 
 对 BMS 来说这里也是一道坎：两行的矩阵正好用到这里，$(0,0,0)(1,1,1)$ 是第一个需要第三行的矩阵。下一格全是多行 BMS。`,
-        links: [['Buchholz 1986', BUCHHOLZ]]
+        links: [['Buchholz 1986', BUCHHOLZ], ['两行 BMS 等号的 Lean 定理', ROWS]]
     });
 
     // ---------- 3 → 4：多行 BMS ----------
     A('scg', 3.03, 'down', 1, 'func', R`$\SCG(n)$`, {
         old: [106], pos: 'guess', title: R`次立方图数 $\SCG(n)$`,
         reps: [['社区估计的函数层级', R`$\psi_0(\Omega_\omega\cdot\omega)$ 与 $\psi_0(\Omega_\omega^\omega)$ 之间`], ['图上 BMS 下端', R`$(0,0,0)(1,1,1)$`], ['图上 BMS 上端', R`$(0,0,0)(1,1,1)(2,1,0)(3,0,0)(4,0,0)$`]],
-        body: R`次立方图是每个顶点的度数都不超过 3 的有限图。考虑图的序列 $G_1,\ldots,G_N$：$G_i$ 最多有 $i+k$ 个顶点，并且前面的图都不能同胚嵌入后面的图。$\SCG(k)$ 是这种序列的最大长度。只允许简单图时得到 $\operatorname{SSCG}(k)$，所以 $\operatorname{SSCG}(k)\le\SCG(k)$。
+        body: R`次立方图是每个顶点的度数都不超过 3 的有限图。考虑图的序列 $G_1,\ldots,G_N$：$G_i$ 最多有 $i+k$ 个顶点，并且前面的图都不能同胚嵌入后面的图。$\SCG(k)$ 是这种序列的最大长度。
 
 它有限，是因为次立方图在同胚嵌入下是良拟序，这是 Robertson–Seymour 图小元定理的一个特例。
 
-$\SCG$ 的精确增长层级尚未确定。关于证明长度，Friedman 证明了一个具体下界。取任意一台空带图灵机，若在 $\Pi^1_1\CA$ 中可以用不超过 $2\up\up2000$ 个符号证明它停机，那么它的运行时间小于 $\operatorname{SSCG}(13)$。这里 $2\up\up2000$ 是由 2000 个 2 叠成的指数塔。
+$\SCG$ 的精确增长层级尚未确定。图上的区间采用社区估计。图小元定理的证明论强度与具体函数的快速增长下标需要分别研究。
 
 对图小元定理本身，Krombholz 和 Rathjen 给出的证明论序数严格大于 $\psi_0(\Omega_\omega)$，且不超过 $\psi_0(\Omega_\omega^{\omega^\omega})$。`,
         links: [['Krombholz、Rathjen，Upper bounds on the graph minor theorem', 'https://arxiv.org/abs/1907.00412'],
@@ -454,11 +485,18 @@ $\SCG$ 的精确增长层级尚未确定。关于证明长度，Friedman 证明�
         links: [['扩展 Buchholz 函数的定义', FANDOM + 'Extended_Buchholz%27s_function'],
             ['BMS 换算表中的五列矩阵', 'https://grangology.fandom.com/wiki/Bashicu_matrix_system']]
     });
-    A('sso', 3.5, 'up', 3, 'ordinal', 'SSO', {
-        old: [97, 98], reps: [['BMS', R`$(0,0,0)(1,1,1)(2,2,0)$`]],
-        body: R`社区里沿用的非正式名称，全称 Small Stegert ordinal。同一个缩写偶尔也指别的序数，需要精确时请直接用上面的 BMS 表达式。
+    A('sso', 3.5, 'up', 3, 'ordinal', R`$\PTO(\mathrm{KP}_\omega+\mathrm{Ref})$`, {
+        old: [97, 98], sub: 'SSO', title: 'SSO 与有限级反射', search: 'Small Stegert ordinal SSO',
+        reps: [['BM4 截点', R`$(0,0,0)(1,1,1)(2,2,0)$`]],
+        facts: [['lean', R`这里的 SSO 恰好等于上面矩阵的严格前段序型。`]],
+        body: R`SSO 取 Small Stegert ordinal 的反射理论定义。$\mathrm{Ref}$ 代表全部有限级的 $\Pi_n$ 反射，允许集合参数。每个证明只能用到有限多条反射公理，所以有
 
-从这一带开始，传统的坍缩函数要用到越来越强的大基数性质才跟得上，而 BMS 只是在第二行多写了一个 2。`
+$$\mathrm{SSO}=\sup_{n<\omega}\PTO(\mathrm{KP}_\omega+\Pi_n\text{-Ref}).$$
+
+把矩阵的每一列紧凑地写成三个数字。截点 $(000)(111)(220)$ 的基本列从 $(000)(111)$ 开始，依次追加 $(211)$、$(311)$、$(411)$ 等列，所得各项在截点以下共尾。
+
+这个对应确定了上确界。要把每一级反射单独对应到某个基本列项，还需要另外的论证。历史上 SSO 也有其他用法，比较时请核对定义。`,
+        links: [['反射定义与共尾性', 'https://github.com/zball-bz/small-stegert-bms'], ['等号定理', 'https://github.com/zball-bz/small-stegert-bms/blob/main/SmallStegert.lean']]
     });
     A('lro', 3.75, 'up', 2, 'ordinal', 'LRO', {
         old: [99, 100], reps: [['BMS', R`$(0,0,0)(1,1,1)(2,2,2)$`]],
@@ -466,20 +504,13 @@ $\SCG$ 的精确增长层级尚未确定。关于证明长度，Friedman 证明�
 
 这是三行矩阵里很靠后的一个节点：三行都用上了 2。`
     });
-    A('tsso', 3.875, 'up', 2, 'ordinal', 'TSSO', {
-        old: [101, 102], search: '三行 BMS trio sequence Π¹₂-CA₀ Pi12', title: 'TSSO：三行 BMS 的极限',
-        reps: [['证明论序数候选', R`$\mathrm{TSSO}\overset{?}{=}\PTO(\Pi^1_2\CA)$`],
-            ['BMS', R`$(0,0,0,0)(1,1,1,1)$`]],
-        facts: [
-            ['lean', R`已证下界：$\PTO(\Pi^1_2\CA)\le\mathrm{TSSO}$`],
-            ['proved', R`已证上界：$\mathrm{TSSO}\le\PTO(\Pi^1_4\CA)$（纸面证明）`]
-        ],
-        body: R`TSSO 是所有至多三行的标准 BMS 矩阵的序型。用矩阵表示这个分界点需要四行两列。
+    A('tsso', 3.875, 'up', 2, 'ordinal', R`$\PTO(\Pi^1_2\CA)$`, {
+        old: [101, 102], sub: 'TSSO', search: '三行 BMS trio sequence Π¹₂-CA₀ Pi12', title: 'TSSO 与三行 BMS',
+        reps: [['BM4 截点', R`$(0,0,0,0)(1,1,1,1)$`]],
+        facts: [['lean', R`$\mathrm{TSSO}=\PTO(\Pi^1_2\CA)$。`]],
+        body: R`按 BM4 规则生成的标准矩阵中，所有至多三行的矩阵刚好填满上面这个四行种子之前的严格初段。三行是初段内矩阵的行数上限，四行是表示截点本身所需的行数。
 
-下界来自有限行嵌入定理。$\Pi^1_n\CA$ 的可证良序可嵌入至多 $n+1$ 行的 BMS，取 $n=2$ 就得到三行的下界。上界用另一方向的定理，至多 $n-1$ 行的极限不超过 $\PTO(\Pi^1_n\CA)$，这里取 $n=4$。要证明候选等号，还须把上界从 $\PTO(\Pi^1_4\CA)$ 降到 $\PTO(\Pi^1_2\CA)$。
-
-允许任意有限行数时，参见 [BMS 极限](#bms-limit)。`,
-        links: [['下界的 Lean 定理 pto_le_next_row', 'https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/main/bms-bounds/FiniteRowUpper.lean'],
-            ['有限行双边界的纸面证明', 'https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/main/bms-bounds/PROOF.md']]
+有限行定理同时给出两个方向。$\Pi^1_2\CA$ 可证的良序都能嵌入这个初段，而其中每个矩阵的秩都严格小于该理论的证明论序数。取上确界就得到等号。允许行数继续增长，参见 [BMS 极限](#bms-limit)。`,
+        links: [['三行等号与一般行数定理', ROWS], ['本原递归版本', 'https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/main/bms-bounds/Primitive.lean']]
     });
 }());
