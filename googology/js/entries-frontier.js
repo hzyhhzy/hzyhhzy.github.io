@@ -171,7 +171,7 @@ $\kappa_r<|\mathrm{RPD}(1,r+2)|<\kappa_{r+1}.$
     A('omega-y', 4.16, 'down', 2, 'notation', R`$\omega$-Y`, {
         old: [109], title: R`$\omega$-Y（weak magma）的极限`, search: 'wY omega_Y_weak CWY2 弱 ω-Y 030111',
         facts: [
-            ['lean', R`记 $W$ 为弱版的极限。$R(030111)\le W\le R(0302)$，同时 $W\le\PTO(KP_\omega+\exists\omega_1)$。`],
+            ['lean', R`记 $W$ 为弱版的极限。$R(030111)\le W\le \PTO(\Pi^2_1\CA)$，同时 $W\le\PTO(KP_\omega+\exists\omega_1)$。`],
             ['proved', R`在 $KP_\omega+$“存在不可数序数”中，首项为 1 的非空式不能无限展开，标准生成域按字典序良序`],
             ['proved', R`$\lim(\omega\text{-}Y)=\lim(\mathrm{CWY2})\le|\varepsilon_0\mathrm{MN}(1,3,14,2)|<|\varepsilon_0\mathrm{MN}(1,4)|$`]
         ],
@@ -223,49 +223,45 @@ $\lim(Y)<\PTO(G_1)<W=\sup_{k\ge1}\PTO(G_k).$
 
 一些记号还能直接与其他记号的具体初段比较。例如普通 Y 可以嵌入 RPD，弱 $\omega$-Y 可以嵌入普通 $\varepsilon_0\mathrm{MN}$。
 
-还有一条独立的上界。让 $A_0$ 沿任意已有实数子域上的良序作低型递归，则 $W\le\PTO(A_0)\le R(0302)$。这两条界都从 $W$ 出发，仍未确定 $K$ 与 $A_0$ 的相对位置。`,
+还有一条独立的上界。让 $A_0$ 沿任意已有实数子域上的良序作低型递归，则 $W\le\PTO(A_0)\le \PTO(\Pi^2_1\CA)$。这两条界都从 $W$ 出发，仍未确定 $K$ 与 $A_0$ 的相对位置。`,
         links: [['KP 和实数域递归的界', IBLP + 'lean/KPLevels/Location.lean'], ['公理约定', IBLP + 'z3-next/kp.md'], ['弱集合论里的良序证明', COLB + 'proofs/paper/well-ordering.zh-CN.md']]
     });
     A('pi21-ca0', 4.5, 'up', 2, 'theory', R`$\PTO(\Pi^2_1\CA)$`, {
-        address: '0302',
-        old: [132], prio: 1, sub: 'iBLP 0302', search: 'Π²₁-CA₀ Pi21 三阶概括',
-        title: R`$\PTO(\Pi^2_1\CA)$ 与 iBLP 0302`,
-        facts: [['lean', R`$R(02)<R(0301)<R(0302)=\PTO(\Pi^2_1\CA)$。`]],
+        old: [132], prio: 1, search: 'Π²₁-CA₀ Pi21 三阶概括',
+        title: R`$\PTO(\Pi^2_1\CA)$ 与三阶全称概括`,
         body: R`$\Pi^2_1$ 公式以一个全称的第三阶量词块开头，随后只量化数与实数。$\Pi^2_1\CA$ 对这类公式给出概括。作为对照，$\Pi^1_2$ 的交替量词量化的是实数，属于二阶算术。
 
-这个初段给出了[弱 $\omega$-Y](#omega-y) 的上界。能否在这一理论中证明整个 [BLBMS](#blbms) 良序仍未解决。图中两种矩阵记号共用的色带横跨此处。`,
+这个理论的证明论序数给出了[弱 $\omega$-Y](#omega-y) 的上界。能否在这一理论中证明整个 [BLBMS](#blbms) 良序仍未解决。图中两种矩阵记号共用的色带横跨此处。`,
         links: [['三阶概括的等号', IBLP + 'lean/ZThree/Equality.lean'], ['弱 ω-Y 的上界', IBLP + 'lean/KPLevels/Location.lean']]
     });
     A('pi22-ca0', 4.75, 'up', 2, 'theory', R`$\PTO(\Pi^2_2\CA)$`, {
-        address: '0303',
-        sub: 'iBLP 0303', search: 'Π²₂-CA₀ Pi22 三阶概括',
-        title: R`$\PTO(\Pi^2_2\CA)$ 与 iBLP 0303`,
-        facts: [['lean', R`$R(0303)=\PTO(\Pi^2_2\CA)<\PTO(Z_3)$。`]],
-        body: R`在第三阶全称量词块之后再允许一个第三阶存在量词块，就得到这里的概括片段。相应的 [iBLP](#iblp) 操作从 $030$ 取 $[3]$。
+        search: 'Π²₂-CA₀ Pi22 三阶概括',
+        title: R`$\PTO(\Pi^2_2\CA)$ 与三阶量词交替`,
+        body: R`在第三阶全称量词块之后再允许一个第三阶存在量词块，就得到这里的概括片段。
 
 [BLBMS v2](#blbms) 的全域良序证明用到了这一层。结合 [BTBMS](#btbms) 的截点定理，两个系统的极限都严格低于这个地标。这个上界仍可能改进。`,
         links: [['三阶概括的等号', IBLP + 'lean/ZThree/Equality.lean'], ['BLBMS 三阶上界', COLB + 'research/blbms/well-ordering.zh-CN.md']]
     });
     A('z3', 5, 'up', 0, 'theory', R`$\PTO(Z_3)$`, {
         old: [115], search: 'Z₃ R(030) 三阶算术', title: R`$\PTO(Z_3)$ 与三阶算术`,
-        facts: [['lean', R`$\PTO(Z_3)=R(030)$，即 [iBLP 030](#iblp) 的严格初段序型。`]],
+        facts: [['lean', R`$\PTO(Z_3)=R(030)$，即 [iBLP (030)](#iblp) 的严格初段序型。`]],
         body: R`$Z_3$ 的三类对象是自然数、自然数集和自然数集的集合。三阶算术对其语言的所有公式采用概括公理。这里允许三类参数，基底中有归纳与外延性，无额外的选择公理。
 
 令 $D$ 为原版 iBLP 中的 $030$。从第三阶量词块数 $n=1$ 开始，各有限层精确对应 $D$ 的下列操作
 
 $$\PTO(\Pi^2_n\CA)=R(D[n+1]),\qquad n\ge1.$$
 
-前两级是 [0302](#pi21-ca0) 和 [0303](#pi22-ca0)。每份证明只涉及有限层的概括。所有这些层的证明论序数取上确界，就得到 $R(D)$。`,
+每份证明只涉及有限层的概括。所有这些层的证明论序数取上确界，就得到 $R(D)$。`,
         links: [['三阶等号', IBLP + 'lean/ZThree/Equality.lean'], ['全部有限层', IBLP + 'lean/ZThree/AllLevels.lean']]
     });
     A('z-omega', 6, 'up', 0, 'theory', R`$\PTO(Z_\omega)$`, {
         old: [116], aliases: ['Zw', 'Zomega'], title: R`$\PTO(Z_\omega)$：全部有限阶算术`,
         body: R`$Z_\omega$ 把所有有限阶的算术合在一起：类型可以任意高，但每个公式只用到有限多阶。
 
-[DQDN](#dqdn) 的比较证明把有限阶算术的可证良序转成类型程序的查询树，得到整个 DQDN 的序型下界。[Loader 数](#loader) 则是用构造演算写出的一个固定程序的数值。三者共用一个刻度，DQDN 的等号仍待证明。`,
+[DQDN](#dqdn) 的比较证明把有限阶算术的可证良序转成类型程序的查询树，得到整个 DQDN 的序型下界。[Loader 数](#loader) 则是用构造演算写出的一个固定程序的数值。[Free Return 的路径](#free-return) 也放在这个刻度上。DQDN 的等号仍待证明。`,
         links: [['DQDN 的 Girard／查询桥', COLB + 'research/dqdn/girard-oracle-bridge.zh-CN.md']]
     });
-    A('dqdn', 6, 'down', 1, 'notation', 'DQDN', {
+    A('dqdn', 6, 'down', 4, 'notation', 'DQDN', {
         old: [129], pos: 'guess', title: 'DQDN：按需查询图列记号',
         facts: [
             ['proved', R`标准域按字典序良序，且 $\lim(\mathrm{DQDN})\ge\PTO(Z_\omega)$。`],
@@ -296,93 +292,61 @@ $$\PTO(\Pi^2_n\CA)=R(D[n+1]),\qquad n\ge1.$$
 
 $Z$ 能为每个自然数 $n$ 构造自然数集的第 $n$ 次幂集。把这些有限层一次收成一个集合，则需要额外的存在性保证。右侧的 [$V_{\omega+\omega}$](#z-rank) 就提供了这样的保证。图上把 $Z$ 紧挨着 [$Z_\omega$](#z-omega) 画出。
 
-[Free Return](#free-return) 给出一个具体的比较。研究稿证明，$Z$ 中每个可证全的一元程序都被它最终超过。加入替换得到 ZF 后，就能证明 Free Return 对所有输入停机。`,
+[ω-Free Return](#free-return-omega) 给出一个具体的比较。研究稿证明，$Z$ 中每个可证全的一元程序都被它最终超过。加入替换得到 ZF 后，就能证明 ω-Free Return 对所有输入停机。`,
         links: [['McLarty，有限层幂集与收集', 'https://arxiv.org/pdf/1102.1773#page=1'], ['公理与可证全程序的约定', COLB + 'research/free-return/proof.zh-CN.md']]
     });
-    A('free-return', 6.25, 'down', 3, 'func', R`Free Return $F_4$`, {
-        pos: 'guess', focus: 1800, title: 'Free Return 的 11 行递归与固定高度', aliases: ['Free Return', 'F4', 'F(n,4)', 'Free Return 4'], search: '自由返回 批内编号 Zermelo F(n) F(2) ZF',
-        reps: [['默认高度 4', R`$F(0)=1,\quad F(1)=6$`], ['固定输入下界', R`$F(2)>$ [葛立恒数](#graham)（研究稿）`]],
+    var FR0 = COLB + 'research/zw-design/07-related/free-return/';
+    var FR = COLB + 'research/free-return/';
+    A('free-return', 6, 'down', 4, 'notation', 'Free Return', {
+        title: R`Free Return 与 $Z_\omega$`, aliases: ['Free Return Zw', 'Free Return Zω', 'Free Return Zω版'],
+        search: '自由返回 原版 物理高度 有限阶算术', focus: 1800, prio: 1,
         facts: [
-            ['paper', R`对每个在 [Zermelo 集合论](#zermelo) 中可证全的一元数值程序 $g$，都存在 $N_g$，使得 $n\ge N_g$ 时 $F(n)>g(n)$。`],
-            ['paper', R`$Z$ 不能证明这个程序全停。ZF 可统一证明任意有限初始高度的版本全停。`],
-            ['open', '尚无精确的增长层级。研究稿附有有限复核，全称结论未经形式化验证。']
+            ['paper', R`按初始高度依次排列各棵树的非空路径，所得序型为 [$\PTO(Z_\omega)$](#z-omega)。`],
+            ['paper', R`原版数值程序取初始高度等于输入，所得函数最终严格超过每个 $Z_\omega$ 可证全的一元数值程序。`]
         ],
-        body: R`用 $F_H(n)=F(n,H,())$ 表示初始高度为 $H$ 的版本。$H$ 可以是任意正整数，原程序默认取 4。这里先看固定的 4 层，另见 [5 层](#free-return-5) 和 [对角线](#free-return-omega)。
+        body: R`Free Return 用一张表记录递归的历史。新行记住出生时的高度、当时的表和每个旧位置现在指向哪里。可以返回到旧表里任意一个仍然可用的原位。具体来说，该行出生前的表长恰好等于它的下标 $i$，并且当前的引用仍满足 $f(i)=i$。
 
-一次调用拿着计数器 $n$ 和一张表。它先依次尝试表里所有允许的返回。每次返回都恢复一张旧表，再在右侧接上当前表的副本。副本里一部分引用仍然指向旧表，其余指向副本。
+一次返回会恢复那张旧表，在右边拼接当前表的副本，再决定哪些引用要接回旧表。原版只按物理高度比较，切口后的引用只能接回严格较低的行。
 
-## 为什么要给同一批行编号
+## 怎样得到序数
 
-每行出生时都带有一个标记 $(k,j)$。$k$ 是物理高度，$j$ 是它在这批中的编号，从 0 开始，复制时保留。返回时按标记比较，严格低于切口的行才可能接回。例如 $(3,0)<(3,1)$，即使两者高度相同也能区分。旧版只比较高度。
+把每种允许的调用都保留为一个孩子，沿树走出的有限路径就是记号。比较两条路径时，真延伸排在前缀之前，否则看首次不同处的孩子编号。每棵树都去掉代表根的空路径。
 
-## 怎样读程序
+研究稿对每个固定初始高度 $H\ge 3$ 给出的序型是 $\PTO(Z_{H-1})$。例如高度 3 对应 [BMS 极限](#bms-limit)，高度 4 对应 [iBLP (030)](#iblp)。按高度把这些路径顺次排列，就得到上面的有限阶算术地标。
 
-返回结束后，如果高度为正，就按此时的 $n$ 确定生长次数，每次调用高度减 1。循环内更新 $n$ 不会改变这一次循环的次数。每次调用结束时加 1，所以输出恰好是初值加调用总次数。
+## 两个版本怎样区分
 
-把高度设成 1，输入从 0 到 5 时，依次得到 $1,3,5,8,18,168$。回到默认高度 4，仅跟踪第二个生长孩子内部的 64 次高度 2 调用，就足以证明 $F(2)$ 超过葛立恒数。这个固定值的证明和对大输入的最终支配定理相互独立。
+下面是原版数值程序，取 $F(n,n)$ 就让高度随输入一起增长。[ω-Free Return](#free-return-omega) 也这样取高度，但给同一批出生的行增加了编号，允许更多接回。两套程序即使输入相同，动作树也可能不同。`,
+        code: ['free-return-zw'],
+        links: [['原版规则与各层对应', FR0 + 'README.zh-CN.md'], ['自由返回树的设计沿革', COLB + 'research/zw-design/history.zh-CN.md'], ['序数版程序', FR0 + 'children.py'],
+            ['序型推导', FR0 + 'exact.zh-CN.md'], ['数值版的增长', FR0 + 'growth.zh-CN.md']]
+    });
+    A('free-return-omega', 6.55, 'down', 4, 'notation', 'ω-Free Return', {
+        title: 'ω-Free Return 的对角线', pos: 'guess', aliases: ['Free Return 对角线版', 'Wω', 'W_omega', 'F(n,n)', 'diagonal', 'Free Return ω'],
+        search: '自由返回 批内编号 对角线 Zermelo', focus: 1950,
+        facts: [
+            ['proved', R`按极限高度规则，$W_\omega(n)=F(n,n)$。第一步把高度 $\omega$ 换成当前输入，表和计数器原样保留。`],
+            ['paper', R`研究稿用 ZF 统一证明所有有限初始高度全停。这也覆盖初始高度恰为输入的情形。`],
+            ['est', R`暂用 [$\PTO(S_{<\omega})$](#z-rank-union) 作参照。路径序型和增长层级尚待核实。`]
+        ],
+        body: R`本图用 **ω-Free Return** 表示带批内编号的版本。这里的 $\omega$ 指每个物理高度内可用的编号 $0,1,2,\ldots$。一次生长只会用到其中有限多个。
 
-## 4 层放在哪里
+沿用 [Free Return](#free-return) 的返回和生长规则，把每行的高度改成一对标记 $(k,j)$。$k$ 是物理高度，$j$ 是同批出生时的编号，复制时保留。按字典序比较，$(3,0)<(3,1)$，所以同一物理高度的两行现在也可以满足严格下降条件。
 
-记 $S_d$ 为 $Z$ 加上直到 $V_{\omega\cdot d}$ 的累积层级序列存在。图上用 [$S_2$](#z-rank) 作 4 层版的参照。初步推导用 [$S_3$](#z-rank-3) 给出全停上界，并尝试把最终支配下界提高到 $S_2$。下界仍依赖对原稿中程序翻译的扩展，这两项加强都待复核。
+## 对角线怎么取
 
-## 为什么必须限制接回
+用 $F_H(n)$ 表示下面 11 行程序的空表调用 $F(n,H)$。把高度设成输入本身，就得到对角线 $D(n)=F_n(n)$。例如 $D(0)=1$，$D(1)=3$。
 
-初始高度任意与接回位置任意是两种不同的改动。若允许在切口右边任意接回，初始高度 2 就能无限走下去。记 $G(n)$ 为生长 $n$ 行，$R(w,i,j)$ 为用第 $w$ 行在第 $i$ 位返回，只接回第 $j$ 位，下标从 0 开始。
+正输入时，每多一层，沿第一个生长孩子走就能回到原来的调用，退出时至少多加 1。因此对每个固定 $H$，只要 $n>H$ 就有 $D(n)>F_H(n)$。研究稿给出默认高度 4 的结果，它最终超过每个在 [Zermelo 集合论](#zermelo) 中可证全的一元程序。对角线继承这一增长下界。
 
-先走 $G(4),R(3,1,2),G(1),R(6,0,1),G(1)$。此时表长 12。每轮令 $m$ 为当前表长，依次走以下四步。
+## 为什么放在这里
 
-- $R(m-1,1,5)$
-- $R(9,1,2)$
-- $R(m+12,2,4)$
-- $R(6,0,1)$
+初步推导把固定高度所需的赋值放进有限多个长度为 $\omega$ 的累积层级中。对角线上的高度没有固定上限，所以图中用[所有有限段的并理论](#z-rank-union) 作参照。用[一句话统一断言各段存在](#z-rank-uniform) 来证明全停的推导仍待复核。
 
-最后两行的来源表始终分别长 7 和 11。记它们的引用映射为 $f,g$。两对共同引用 $x=f(4)=g(1)$、$y=f(2)=g(5)$ 在每轮开始时满足 $x=1,y>1$。四步依次把它们变为 $(12,5),(15,2),(4,9),(1,12)$。表长增加 24，起始条件恢复，可以一直重复。更高的有限初始高度可以先用空批生长降到 2。这个反例针对任意接回版。上面的 11 行程序始终检查出生标记严格下降。`,
+初始高度随输入变化时，接回仍须严格降低标记。若允许任意接回，初始高度 2 就有无穷路径，不能沿用这里的良基性结论。`,
         code: ['free-return'],
-        links: [['算法、示例及适用范围', COLB + 'research/free-return/README.zh-CN.md'], ['增长和全停证明稿', COLB + 'research/free-return/proof.zh-CN.md'],
-            ['11 行 Python 原程序', COLB + 'research/free-return/F.py'], ['有限复核', COLB + 'research/free-return/check.py'], ['任意接回版的动作定义', COLB + 'research/free-return/arbitrary/step.py']]
-    });
-    A('free-return-5', 6.35, 'down', 3, 'func', R`$F_5(n)$`, {
-        title: 'Free Return 的 5 层版', pos: 'guess', aliases: ['F5', 'Free Return 5'], focus: 1900,
-        body: R`用与 [4 层版](#free-return) 完全相同的接回规则，只把初始调用改为 $F(n,5,())$。当 $n\ge 1$，第一个生长孩子就是空表的 4 层调用。根退出时还会加 1，所以 $F_5(n)\ge F_4(n)+1$。
-
-## 一般的固定高度
-
-记 $S_d$ 为 $Z$ 加上直到 $V_{\omega\cdot d}$ 的层级序列存在。对固定 $H\ge 4$，这次估计用 $S_{H-1}$ 证明全停，候选下界是逐个最终超过 $S_{H-2}$ 的可证全程序。因此图中用 [$S_3$](#z-rank-3) 作 5 层版的参照，[$S_4$](#z-rank-4) 是候选全停上界。
-
-上界的思路是把最底层用自然数度量，第一批出生的最高层按有限编号展开。中间各层的引用可以按标记 $(k,j)$ 逐层赋值，每个物理高度只需一段长度为 $\omega$ 的秩。下界需要把这些层重新解释成程序可操作的名字。两边的加强都属于待核查的推导，尚无精确的快速增长层级下标。`,
-        code: ['free-return'], links: [['11 行程序与全停证明稿', COLB + 'research/free-return/proof.zh-CN.md']]
-    });
-    A('free-return-omega', 6.55, 'down', 3, 'func', R`$W_\omega(n)$`, {
-        pos: 'guess', title: 'Free Return 的对角线与高度 ω', aliases: ['Wω', 'W_omega', 'F(n,n)', 'diagonal', 'next_diagonal', 'F(n,n+1)', 'Free Return ω'], focus: 1950,
-        facts: [
-            ['proved', R`$W_\omega(n)=F_n(n)=F(n,n,())$，包括输入 0。`],
-            ['paper', R`ZF 有一份覆盖全部有限初始高度和输入的全停证明，因此这条对角线也全停。`]
-        ],
-        body: R`用整数对 $(a,b)$ 表示高度 $\omega\cdot a+b$。当 $a>0$ 且 $b=0$ 时，直接把高度换成 $(a-1,n)$，计数器和表都不变，也不额外加 1。故从 $(1,0)$ 开始，第一步就到 $(0,n)$。有限高度的每一步都和原程序相同。
-
-对空表和正输入，每多一层，沿第一个生长孩子走就能回到原来的调用，退出时至少多加 1。因此对每个固定 $H$，只要 $n>H$ 就有
-
-$$F_H(n)<W_\omega(n)<F_{n+1}(n).$$
-
-设 $D(n)=F_n(n)$。对 $n\ge 1$，另一条对角线 $F_{n+1}(n)$ 严格夹在 $D(n)$ 与 $D(n+1)$ 之间。将初始高度增加 1 给出左边的不等式，固定高度把输入增加 1 给出右边的不等式。
-
-图上用[所有有限段的并理论](#z-rank-union) 作这条对角线的参照。按初步推导，每个固定 $H$ 只需有限多段。处理全部 $H$ 时则[统一要求每个有限段都存在](#z-rank-uniform)。这个候选上界比直接用 ZF 具体，仍待复核。一次性得到整个 [$V_{\omega^2}$](#z-omega-square) 是更宽松的上界。
-
-下一种变化是从 [$\omega+1$](#free-return-successor) 开始。`,
-        code: ['free-return-w', 'free-return'], links: [['原稿中的有限高度与另一条对角线', COLB + 'research/free-return/README.zh-CN.md']]
-    });
-    A('free-return-successor', 6.62, 'down', 3, 'func', R`$W_{\omega+1}(n)$`, {
-        pos: 'guess', title: 'Free Return 在 ω 的后继层', aliases: ['Wω+1', 'W_omega+1', 'Free Return ω+1'], focus: 2100,
-        body: R`高度从 $(1,1)$ 开始。输入为正时，根的第一个生长孩子以空表进入 $(1,0)$，这时得到 [$W_\omega(n)$](#free-return-omega)。从第二个孩子起，进入极限步时使用的是当时的计数器，表里也已有上一轮生成的行。
-
-$F(n,n+1)$ 则只在一开始把有限高度定成 $n+1$。$W_{\omega+1}$ 每次遇到极限都可以按照新的计数器重选高度，两个定义不能互换。
-
-令 $D(n)=F_n(n)$。按保留原表不会削弱空表调用的比较推导，每个生长孩子至少完成一次 $D$，所以候选下界为
-
-$$W_{\omega+1}(n)\ge D^{\circ n}(n)+1.$$
-
-例如 $D(1)=3$，$W_{\omega+1}(1)=4$。输入 2 时，右边就包含 $D(D(2))$。这条推导和用 [$Z+V_{\omega^2}$](#z-omega-square) 证明全停的上界都待独立核查。`,
-        code: ['free-return-w'], links: [['有限高度的原程序', COLB + 'research/free-return/F.py']]
+        links: [['带批内编号的规则与程序', FR + 'README.zh-CN.md'], ['增长与全停证明稿', FR + 'proof.zh-CN.md'],
+            ['11 行 Python 原程序', FR + 'F.py'], ['有限复核', FR + 'check.py'], ['任意接回版的动作定义', FR + 'arbitrary/step.py']]
     });
 
     // ---------- 不可计算段 ----------
@@ -444,7 +408,7 @@ Rayo 在 2007 年“大数对决”的最终定义取 $n=10^{100}$，用外部�
         ],
         body: R`@142857cs 定义了 BLBMS v2。这里取默认基本列，从标准种子作有限次展开，并将各式归一化。纸面良序证明采用 @Asheep233 在 BTBMS 证明里使用的标记和反射方法。现有证明留下的有界性问题影响进一步降到 $\Pi^2_1\CA$。
 
-图上 [BTBMS](#btbms) 和 BLBMS 共用从[普通 $\varepsilon_0\mathrm{MN}$](#e0mn) 到 [0303](#pi22-ca0) 的色带。已知两个极限都严格位于带内，且 BTBMS 在前。它们各自和 [0302](#pi21-ca0) 的大小关系仍需单独比较。
+图上 [BTBMS](#btbms) 和 BLBMS 共用从[普通 $\varepsilon_0\mathrm{MN}$](#e0mn) 到 [$\PTO(\Pi^2_2\CA)$](#pi22-ca0) 的色带。已知两个极限都严格位于带内，且 BTBMS 在前。它们各自和 [$\PTO(\Pi^2_1\CA)$](#pi21-ca0) 的大小关系仍需单独比较。
 
 ## BTBMS 极限在 BLBMS 中的位置
 
@@ -458,10 +422,10 @@ $\lim(\mathrm{BTBMS})=\left|()(1^{(2)})(2)\right|_{\mathrm{BLBMS}}$。右侧是�
     });
 
     // ---------- iBLP 与 Laver 表 ----------
-    A('iblp', 5, 'down', 1, 'notation', 'iBLP 030', {
+    A('iblp', 5, 'down', 1, 'notation', 'iBLP (030)', {
         address: '030',
-        old: [111], search: 'BLP basic laver pattern DEN2 IBLP 0301 0304 initial[0][1] I[0][3][0]',
-        title: 'iBLP 的初段与三阶算术',
+        old: [111], emphasis: true, prio: 3, search: 'BLP basic laver pattern DEN2 IBLP 0301 0304 initial[0][1] I[0][3][0]',
+        title: 'iBLP (030) 与三阶算术',
         facts: [
             ['lean', R`原版 iBLP 的 $030$ 开初段和闭初段都已证明良序，无需假设 $I_3$。开初段的序型恰为 $\PTO(Z_3)$，计入端点后是 $\PTO(Z_3)+1$。`],
             ['open', '整个 iBLP 的良序性和它与 BLP 全域的关系仍需研究。']
@@ -477,11 +441,9 @@ $\lim(\mathrm{BTBMS})=\left|()(1^{(2)})(2)\right|_{\mathrm{BLBMS}}$。右侧是�
 | $022$ | [普通 $Y(1,4)$ 的秩](#y-14) |
 | $023$ | [普通 $Y(1,5)$ 的秩](#y-15) |
 | $02$ | [普通 Y 极限](#y-limit)，也即弱 $\omega$-Y 的 $(1,4)$ 的秩 |
-| $0302$ | [$\PTO(\Pi^2_1\CA)$](#pi21-ca0) |
-| $0303$ | [$\PTO(\Pi^2_2\CA)$](#pi22-ca0) |
 | $030$ | [$\PTO(Z_3)$](#z3) |
 
-$0301$ 还在 $02$ 和 $0302$ 之间。对所有 $n\ge1$，从 $030$ 取第 $n+1$ 号操作就到达 $\PTO(\Pi^2_n\CA)$ 对应的截点。其他展开器的基本列编号可能有偏移。
+对所有 $n\ge1$，从 $030$ 取第 $n+1$ 号操作就到达 $\PTO(\Pi^2_n\CA)$ 对应的截点。其他展开器的基本列编号可能有偏移。
 
 ## 超出这个初段会怎样
 
@@ -620,7 +582,7 @@ $\mathrm{PA}\vdash \mathrm{LT}\ \longleftrightarrow\ \mathrm{RFN}^{\mathrm{arith
         links: [['Hu 的论文', 'https://hexagonmath.org/2612.03816v1'], ['反射等价', LT + 'Equivalence.lean'], ['增长定理', LT + 'Growth.lean'],
             ['首行周期与第 16 列', LAVER + '/blob/main/q5/README.zh-CN.md'], ['Laver Table 结果总览', LAVER], ['Dougherty，Critical points…II', 'https://arxiv.org/abs/math/9503204'], ['Biane，Laver tables and combinatorics', 'https://arxiv.org/abs/1810.00548']]
     });
-    A('lty-1', 9.98, 'down', 3, 'notation', R`$\mathrm{LTY}_1$`, {
+    A('lty-1', 9.98, 'down', 4, 'notation', R`$\mathrm{LTY}_1$`, {
         aliases: ['LTY1'], search: '洛天依 Laver Table yarn', pos: 'guess', focus: 4300,
         title: R`$\mathrm{LTY}_1$ 与嵌入序列`,
         facts: [
@@ -637,7 +599,7 @@ $\mathrm{PA}\vdash \mathrm{LT}\ \longleftrightarrow\ \mathrm{RFN}^{\mathrm{arith
 [一般的 LTY](#lty) 还要递归构造多层序列。`,
         links: [['Andretta–Dimonte，第一次直极限', 'https://arxiv.org/pdf/1712.03877#page=9'], ['Qi，命题 4.8 与定义 4.13', 'https://arxiv.org/html/2501.06733v5#S4']]
     });
-    A('lty', 10.02, 'down', 2, 'notation', R`$\mathrm{LTY}_n$`, {
+    A('lty', 10.02, 'down', 4, 'notation', R`$\mathrm{LTY}_n$`, {
         old: [114], aliases: ['LTY', 'LTYn'], pos: 'guess', focus: 4300, search: '洛天依 Laver Table yarn', title: 'LTY 与多个 Laver 表的临界点',
         body: R`Renrui Qi 的 Laver Table Yarn 把不同嵌入产生的临界点放在一起。《Notes on Laver Tables》定理 4.3 证明，对于每条满足文中可计算性条件的递增嵌入序列，临界点并集的序型是可计算序数。
 

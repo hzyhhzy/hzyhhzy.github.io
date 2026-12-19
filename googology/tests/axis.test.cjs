@@ -50,11 +50,45 @@ test('PTO is primary and iBLP addresses identify strict initial segments', () =>
         assert.equal(byId.get(id).side, 'up');
     }
     const addresses = entries.filter(e => e.address).sort((a, b) => a.x - b.x);
-    assert.deepEqual(Array.from(addresses, e => e.address), ['01', '022', '023', '02', '0302', '0303', '030']);
+    assert.deepEqual(Array.from(addresses, e => e.address), ['01', '022', '023', '02', '030']);
     assert.equal(byId.get('iblp').x, byId.get('z3').x);
     assert.equal(byId.get('iblp').address, '030');
+    assert.equal(byId.get('iblp').label, 'iBLP (030)');
     assert.equal(byId.get('tsso').sub, 'TSSO');
     assert.equal(byId.get('bms-limit').sub, 'BMS 极限');
+    for (const id of ['pi21-ca0', 'pi22-ca0']) {
+        assert.equal(byId.get(id).sub, undefined);
+        assert.equal(byId.get(id).address, undefined);
+    }
+});
+
+test('common notation labels stand out and share a position with their PTO', () => {
+    const { labelType } = scope.GOOG;
+    for (const id of ['epsilon0', 'bo', 'bms-limit']) {
+        const e = byId.get(id);
+        assert.equal(e.tier, 0);
+        assert.equal(labelType(e), 'pto');
+        assert.equal(labelType(e, true), 'ordinal');
+    }
+    assert.ok(byId.get('iblp').emphasis);
+    assert.equal(labelType(byId.get('iblp')), 'ordinal');
+    for (const id of ['tree3', 'laver-table', 'q5']) {
+        assert.equal(labelType(byId.get(id)), 'number');
+    }
+    const free = entries.filter(e => e.id.startsWith('free-return'));
+    assert.deepEqual(Array.from(free, e => e.label), ['Free Return', 'ω-Free Return']);
+    for (const e of free) {
+        assert.equal(e.side, 'down');
+        assert.equal(labelType(e), 'ordinal');
+    }
+    for (const id of ['free-return', 'free-return-omega', 'dqdn', 'lty', 'lty-1']) {
+        assert.equal(byId.get(id).tier, 4, id);
+    }
+    assert.equal(byId.get('free-return').x, byId.get('z-omega').x);
+    assert.deepEqual([...byId.get('free-return').code], ['free-return-zw']);
+    assert.deepEqual([...byId.get('free-return-omega').code], ['free-return']);
+    assert.match(code['free-return-zw'].source, /for k, B, f in A/);
+    assert.match(code['free-return'].source, /for \(k, _\), B, f in A/);
     assert.equal(code['free-return'].source.split('\n').length, 11);
     assert.ok(byId.get('free-return').facts.some(([status]) => status === 'paper'));
 });
@@ -68,8 +102,7 @@ test('high theory landmarks, aligned applications and ordered finite endpoints',
         assert.equal(byId.get(id).tier, 0);
     }
     for (const [id, theory] of [['loader', 'z-omega'], ['dqdn', 'z-omega'], ['laver-table', 'huge'],
-        ['free-return', 'z-rank'], ['free-return-5', 'z-rank-3'],
-        ['free-return-omega', 'z-rank-union'], ['free-return-successor', 'z-rank-uniform']]) {
+        ['free-return-omega', 'z-rank-union']]) {
         assert.equal(x(id), x(theory), id);
         assert.equal(byId.get(id).pos, 'guess', id);
     }
@@ -89,14 +122,13 @@ test('high theory landmarks, aligned applications and ordered finite endpoints',
     }
     assert.ok(x('q5') - x('huge-3') < 0.01);
     for (const id of ['blp-25', 'blp-tower', 'j13-gamma16', 'j11-kappa3', 'q63', 'q53', 'q5',
-        'lty-1', 'lty', 'free-return', 'free-return-5', 'free-return-omega', 'free-return-successor']) {
+        'lty-1', 'lty', 'free-return-omega']) {
         const e = byId.get(id);
         assert.equal(e.pos, 'guess', id);
         assert.equal(e.side, 'down', id);
         assert.ok(e.tier >= 2 && !e.band, id);
     }
-    assert.match(code['free-return-w'].source, /return W\(n, \(a-1, n\), A\)/);
-    for (const key of ['free-return', 'free-return-w']) {
+    for (const key of ['free-return', 'free-return-zw']) {
         assert.match(code[key].source, /if B\[j\]\[0\] < r/);
     }
 });

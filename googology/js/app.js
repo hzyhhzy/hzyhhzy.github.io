@@ -42,7 +42,8 @@
     });
 
     function addItem(e, sub) {
-        const cls = 'lb off t' + e.tier + ' z-' + zoneClass(e) + (sub ? ' sub' : '');
+        const cls = 'lb off t' + e.tier + ' type-' + G.labelType(e, sub) +
+            (sub ? ' sub' : '') + (e.emphasis ? ' emphasis' : '');
         const el = node('button', cls, M.inline(sub ? e.sub : e.label));
         el.type = 'button';
         if (e.pos === 'guess') {
@@ -138,10 +139,6 @@
     // ---------- 绘制 ----------
     const f1 = v => Math.round(v * 10) / 10;
 
-    function zoneClass(e) {
-        return e.x < AX.theoryStart ? 'main' : (e.x <= AX.gap[0] ? 'theory' : 'beyond');
-    }
-
     function draw() {
         const W = view.W, y0 = view.mainY, fx = X(AX.theoryStart), s = [];
         const x0 = X(0), gapA = X(AX.gap[0]), gapB = X(AX.gap[1]), xEnd = X(AX.end);
@@ -175,11 +172,11 @@
         entries.forEach(e => {
             const px = X(e.x);
             if (px < -40 || px > W + 40) { return; }
-            const y = y0, sel = e.id === view.sel, zc = zoneClass(e);
+            const y = y0, sel = e.id === view.sel;
             [e.item, e.subItem].forEach(it => {
                 if (!it || !it.row) { return; }
                 const up = it.side === 'up', lx = clamp(px, it.left + 10, it.left + it.w - 10);
-                stems.push('<line class="stem' + (sel ? ' sel' : '') + (e.tier === 0 && !it.sub ? ' lm ' + zc : '') + '" x1="' + f1(px) + '" y1="' + f1(y + (up ? -4 : 4)) +
+                stems.push('<line class="stem type-' + G.labelType(e, it.sub) + (sel ? ' sel' : '') + (e.tier === 0 ? ' lm' : '') + '" x1="' + f1(px) + '" y1="' + f1(y + (up ? -4 : 4)) +
                     '" x2="' + f1(lx) + '" y2="' + f1(up ? it.top + LH : it.top) + '"/>');
             });
             // 同坐标只画一个刻度。点归上方可见的 PTO，选中下方对照时也保留理论刻度。
@@ -189,10 +186,10 @@
         });
         const pins = [];
         for (const { e } of points.values()) {
-            const px = X(e.x), y = y0, sel = e.x === selectedX, zc = zoneClass(e);
+            const px = X(e.x), y = y0, sel = e.x === selectedX;
             const title = '<title>' + M.esc(e.plain) + '</title>';
             if (e.item.row || (e.subItem && e.subItem.row) || e.tier === 0) {
-                pins.push({ priority: sel ? -1 : e.tier, html: '<circle class="mk hit t' + e.tier + ' ' + zc + (e.pos === 'guess' ? ' guess' : '') + (sel ? ' sel' : '') + '" data-id="' + e.id +
+                pins.push({ priority: sel ? -1 : e.tier, html: '<circle class="mk hit t' + e.tier + ' type-' + G.labelType(e) + (e.pos === 'guess' ? ' guess' : '') + (sel ? ' sel' : '') + '" data-id="' + e.id +
                     '" r="' + (e.tier === 0 ? 8.5 : (e.tier === 1 ? 5.5 : 4.5)) + '" cx="' + f1(px) + '" cy="' + f1(y) + '">' + title + '</circle>' });
             } else if (TIER_K[e.tier] <= view.k * 3) {
                 // 只提示再放大一两步就会出现的词条，更深的层级先不画。
@@ -221,7 +218,7 @@
         AX.marks.forEach(([id, short]) => {
             const e = byId.get(id), x = f1(mmX(e.x));
             const text = mm.w >= 1900 ? M.inline(e.label) : M.esc(compact[id] || short);
-            parts.push('<div class="mm-mark" style="left:' + x + 'px"></div><div class="mm-label" style="left:' +
+            parts.push('<div class="mm-mark" style="left:' + x + 'px"></div><div class="mm-label type-' + G.labelType(e) + '" style="left:' +
                 x + 'px">' + text + '</div>');
         });
         parts.push('<div class="mm-win"></div>');
@@ -301,7 +298,7 @@
     }
 
     function entryHtml(e) {
-        const chips = ['<span class="chip">' + AX.kinds[e.kind] + '</span>'];
+        const chips = ['<span class="chip type-' + G.labelType(e) + '">' + AX.kinds[e.kind] + '</span>'];
         if (e.pos === 'guess') { chips.push('<span class="chip warn">位置示意</span>'); }
         if (e.band) { chips.push('<span class="chip">有上下界</span>'); }
         if (e.address) { chips.push('<span class="chip">iBLP ' + e.address + '</span>'); }
@@ -417,7 +414,8 @@
         q.setAttribute('aria-expanded', String(!results.hidden));
         results.innerHTML = found.length
             ? found.map((e, i) => '<button type="button" role="option" data-id="' + e.id + '"' + (i ? '' : ' class="cur"') + '><span>' +
-                M.inline(e.label) + (e.sub ? ' · ' + M.inline(e.sub) : '') + '</span><small>' + M.esc(whereOf(e)) + '</small></button>').join('')
+                '<span class="result-name type-' + G.labelType(e) + '">' + M.inline(e.label) + '</span>' +
+                (e.sub ? ' · <span class="result-name type-' + G.labelType(e, true) + '">' + M.inline(e.sub) + '</span>' : '') + '</span><small>' + M.esc(whereOf(e)) + '</small></button>').join('')
             : '<p class="empty">没有找到匹配的词条。</p>';
     }
 

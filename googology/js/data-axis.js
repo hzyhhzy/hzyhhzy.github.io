@@ -33,6 +33,13 @@ GOOG.axis = {
     }
 };
 
+// 同一刻度可同时显示理论和通用记号，分别着色。
+GOOG.labelType = function (e, sub) {
+    if (e.kind === 'theory' || (!sub && e.label.includes('\\PTO'))) { return 'pto'; }
+    if (e.kind === 'ordinal' || e.kind === 'notation') { return 'ordinal'; }
+    return 'number';
+};
+
 GOOG.entries = [];
 // tier 控制开始显示的缩放级别。sub 是同一词条在轴另一侧的别名。
 GOOG.add = function (id, x, side, tier, kind, label, more) {

@@ -25,7 +25,7 @@ $V_\omega$ 包含全部遗传有限集。从那里再反复取有限次幂集，
             title: '$S_' + d + '=Z+V_{\\omega\\cdot ' + d + '}$', search: 'Zermelo 幂集 迭代 S' + d, focus: 1650,
             body: R`记 $S_d$ 为 $Z$ 加上“存在直到 $V_{\omega\cdot d}$ 的累积层级序列”。从 [$S_2$](#z-rank) 开始，每加一级就多做一整段长度为 $\omega$ 的幂集迭代。
 
-在新的一段里，前一段的层级序列已经作为集合出现。因此较高层可以给前一层的理论提供传递模型。图中用这些层级来讨论 [Free Return](#free-return) 在不同固定高度的强度。`,
+在新的一段里，前一段的层级序列已经作为集合出现。因此较高层可以给前一层的理论提供传递模型。图中用这些层级来讨论 [ω-Free Return](#free-return-omega) 的强度。`,
             links: [['Rathjen，Z 加幂集迭代', KP + '#page=2']]
         });
     });

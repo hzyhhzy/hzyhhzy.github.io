@@ -55,6 +55,12 @@ a { color: var(--accent); text-underline-offset: 3px; }
 [hidden] { display: none !important; }
 .noscript { padding: 2rem; }
 
+/* 同一地标的 PTO 和通用记号各用自己的颜色。 */
+.type-pto { --ink: var(--ax-b); }
+.type-ordinal { --ink: var(--teal); }
+.type-number { --ink: var(--amber); }
+.mm-label, .result-name { color: var(--ink); }
+
 /* 顶栏 */
 .top { display: flex; align-items: center; gap: 16px; padding: 12px 22px; }
 .home { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line-strong); border-radius: 9px; color: var(--accent); font: 600 18px/1 Georgia, serif; text-decoration: none; flex: none; }
@@ -102,45 +108,40 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .axis-head { fill: var(--ax-beyond); }
 .bound { stroke: var(--teal); stroke-width: 15; opacity: .26; }
 .cap { stroke: var(--teal); stroke-width: 2.5; stroke-linecap: round; }
-.stem { stroke: var(--line-strong); stroke-width: 1; }
-.stem.sel { stroke: var(--accent); stroke-width: 1.5; }
-.stem.lm { stroke: var(--ax-b); stroke-width: 2; }
-.stem.lm.theory { stroke: var(--ax-theory); }
-.mk { fill: var(--ax-b); stroke: var(--page); stroke-width: 2; }
-.mk.theory { fill: var(--ax-theory); }
-.mk.beyond { fill: var(--ax-beyond); }
-.mk.guess { fill: var(--page); stroke-width: 2.2; }
-.mk.guess.main { stroke: var(--ax-b); }
-.mk.guess.theory { stroke: var(--ax-theory); }
+.stem { stroke: color-mix(in srgb, var(--ink) 29%, var(--page)); stroke-width: 1; }
+.stem.lm { stroke: color-mix(in srgb, var(--ink) 70%, var(--page)); stroke-width: 2; }
+.stem.sel { stroke: var(--ink); stroke-width: 2; }
+.mk { fill: var(--ink); stroke: var(--page); stroke-width: 2; }
 .mk.t0 { stroke-width: 3.5; }
-.mk.sel { stroke: var(--accent); stroke-width: 3; }
+.mk.guess { fill: var(--page); stroke: var(--ink); stroke-width: 2.2; }
+.mk.sel { stroke: var(--text); stroke-width: 3; }
 .tick { stroke: var(--text); stroke-width: 1; opacity: .3; }
 rect.hit { fill: transparent; }
 .hit { cursor: pointer; pointer-events: all; }
 .hit:hover + .tick, .hit:hover { opacity: 1; }
 
-.lb { position: absolute; left: 0; top: 0; height: 30px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 14px; line-height: 28px; white-space: nowrap; pointer-events: auto; will-change: transform; transition: opacity .16s, border-color .12s, box-shadow .12s; }
-.lb:hover { border-color: var(--accent); box-shadow: 0 3px 12px #1b3b5a24; z-index: 5; }
+.lb { position: absolute; left: 0; top: 0; height: 30px; padding: 0 10px; border: 1px solid color-mix(in srgb, var(--ink) 32%, var(--surface)); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 14px; line-height: 28px; white-space: nowrap; pointer-events: auto; will-change: transform; transition: opacity .16s, border-color .12s, box-shadow .12s; }
+.lb:hover { border-color: var(--ink); box-shadow: 0 3px 12px #1b3b5a24; z-index: 5; }
 .lb.off { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
-/* 主轴地标是实心的，最有名的几个加粗，其余按层级逐渐变轻。 */
-.lb.t0 { padding: 0 13px; border-color: transparent; background: var(--ax-b); color: var(--page); font-size: 15px; font-weight: 700; box-shadow: 0 2px 8px #1b3b5a2e; }
-.lb.t0.z-theory { padding: 0 11px; background: color-mix(in srgb, var(--ax-theory) 62%, var(--text)); font-size: 14.5px; }
-.lb.t0.z-beyond { padding: 0 11px; background: var(--ax-beyond); font-size: 14.5px; }
-.lb.t1 { font-size: 14.5px; font-weight: 650; border-color: var(--ax-b); }
-.lb.t2 { font-size: 13.5px; }
-.lb.t3 { font-size: 13px; border-color: var(--line); }
-.lb.t4 { font-size: 12.5px; color: var(--muted); border-color: var(--line); }
-.lb.sub { padding: 0 10px; background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 500; border: 1px dashed var(--line-strong); box-shadow: none; }
-.lb.estimate::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border: 1.5px solid var(--ax-b); border-radius: 50%; vertical-align: .08em; }
-.lb.estimate.z-theory::before { border-color: var(--ax-theory); }
-.lb.sel { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); z-index: 6; }
 .lb .katex { font-size: 1.04em; }
+/* 实色标出整数格，常用记号在轴下方独立加重。 */
+.lb.t0 { padding: 0 11px; border-color: transparent; background: var(--ink); color: var(--page); font-size: 14.5px; font-weight: 700; box-shadow: 0 2px 8px #1b3b5a2e; }
+.lb.t1 { font-size: 14.5px; font-weight: 650; border-color: var(--ink); background: color-mix(in srgb, var(--ink) 5%, var(--surface)); }
+.lb.t2 { font-size: 13.5px; }
+.lb.t3 { font-size: 13px; }
+.lb.t4 { font-size: 12.5px; border-color: color-mix(in srgb, var(--ink) 20%, var(--surface)); }
+.lb.sub, .lb.emphasis { background: color-mix(in srgb, var(--ink) 10%, var(--surface)); color: var(--ink); font-weight: 650; }
+.lb.sub.t1 { padding: 0 5px; }
+.lb.sub.t0, .lb.emphasis { padding: 0 6px; border-color: color-mix(in srgb, var(--ink) 68%, var(--surface)); font-weight: 750; font-size: 15px; box-shadow: 0 2px 6px #1b3b5a12; }
+.lb.sub.t0 .katex, .lb.sub.t1 .katex { font-size: 1.25em; -webkit-text-stroke: .028em currentColor; }
+.lb.estimate::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border: 1.5px solid currentColor; border-radius: 50%; vertical-align: .08em; }
+.lb.sel { border-color: var(--ink); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 35%, transparent); z-index: 6; }
 
 .legend { position: absolute; left: 18px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 4px 16px; max-width: calc(100% - 190px); padding: 7px 12px; border: 1px solid var(--line); border-radius: 9px; background: color-mix(in srgb, var(--surface) 92%, transparent); color: var(--muted); font-size: 12px; pointer-events: none; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .lg { display: inline-block; flex: none; }
-.lg.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ax-b); }
-.lg.dot.guess { background: var(--surface); border: 2px solid var(--ax-b); }
+.lg.key { width: 10px; height: 10px; border-radius: 3px; background: var(--ink); }
+.lg.guess { width: 9px; height: 9px; border-radius: 50%; background: var(--surface); border: 2px solid var(--muted); }
 .lg.band { width: 20px; height: 8px; border-inline: 2px solid var(--teal); background: color-mix(in srgb, var(--teal) 28%, transparent); }
 .lg.tick { width: 1.5px; height: 11px; background: var(--muted); }
 .zoom { position: absolute; right: 18px; bottom: 14px; display: flex; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
@@ -164,6 +165,7 @@ rect.hit { fill: transparent; }
 #d-body code { padding: 1px 5px; border-radius: 4px; background: var(--code-bg); font: .9em var(--mono); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .chip { padding: 1px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 12px; line-height: 20px; white-space: nowrap; }
+.chip[class*="type-"] { color: var(--ink); background: color-mix(in srgb, var(--ink) 12%, var(--surface)); }
 .chip.warn { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
 .reps { display: grid; grid-template-columns: max-content minmax(0, 1fr); margin: 0 0 16px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .reps dt, .reps dd { margin: 0; padding: 7px 12px; border-bottom: 1px solid var(--line); }
@@ -199,7 +201,12 @@ details.code pre { margin: 0; padding: 14px; overflow: auto; max-height: 60vh; b
     .mm-stage { display: none; }
     .mm-seg { top: 12px; }
     .mm-mark { top: 8px; } .mm-label { top: 23px; font-size: 10.5px; }
-    .legend { display: none; }
+    .legend { left: 12px; bottom: 14px; gap: 8px; padding: 5px 7px; font-size: 11px; max-width: calc(100% - 154px); }
+    .legend span { gap: 4px; }
+    .legend span:not([class]) { display: none; }
+    .lg.key { width: 8px; height: 8px; }
+    .zoom { right: 12px; }
+    .zoom button { padding: 0 6px; min-width: 30px; }
     #results { position: fixed; top: 52px; right: 12px; width: calc(100vw - 24px); }
     #results button small { display: none; }
     #drawer { top: auto; left: 0; width: 100%; height: min(72%, 620px); border-left: 0; border-top: 1px solid var(--line-strong); border-radius: 16px 16px 0 0; }
