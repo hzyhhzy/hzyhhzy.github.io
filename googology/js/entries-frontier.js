@@ -499,24 +499,24 @@ $0301$ 还在 $02$ 和 $0302$ 之间。对所有 $n\ge1$，从 $030$ 取第 $n+1
     var comparison = R`固定一个 [$I_3$](#zfc-i3) 嵌入 $j$。把生成的临界点从 $\gamma_0$ 开始递增编号，记 $\kappa_i=j^i(\gamma_0)$，$J_1=j$，$J_{a+1}=J_a(j)$。嵌入之间的括号表示作用运算。
 
 若 $J_a(\gamma_t)=\gamma_s$，则第 $a$ 行周期首次达到 $2^{t+1}$ 的表阶为 $s+1$。图中比较的是这些有限下标和表阶。它们在 2-huge 与 3-huge 之间的位置是估计。`;
-    A('blp-25', 9.725, 'down', 4, 'number', R`$b(\kappa_2)$`, {
-        pos: 'guess', focus: 12500, title: '25 行基本 Laver 模式的端点', search: 'BLP 25 b(k2)',
-        body: R`令 $b=(J_{11}(J_3))(J_7)$，写 $b(\kappa_2)=\gamma_r$。在这个端点能实现一份 25 行的基本 Laver 模式 $P_{25}$。用 Qi 的递归函数 $f$ 表示，就有
+    A('blp-25', 9.725, 'down', 4, 'number', R`$(J_{11}(J_3))(J_7)(\kappa_2)$`, {
+        pos: 'guess', focus: 12500, title: '25 行基本 Laver 模式的端点', search: 'BLP 25 J11 J3 J7 κ2 γ2 kappa2',
+        body: R`先把 $J_{11}$ 作用于 $J_3$，再把所得嵌入作用于 $J_7$，最后求 $\kappa_2=\gamma_2$ 的像。写 $(J_{11}(J_3))(J_7)(\kappa_2)=\gamma_r$。在这个端点能实现一份 25 行的基本 Laver 模式 $P_{25}$。用 Qi 的递归函数 $f$ 表示，就有
 
 $$r\ge 2^{f(P_{25},8)}.$$
 
-沿同一个 $b$ 把输入换成 $\gamma_3$，就到达[下一个端点](#blp-tower)。
+把最后的输入换成 $\gamma_3$，就得到 [$(J_{11}(J_3))(J_7)(\gamma_3)$](#blp-tower)。
 
 ` + comparison,
         links: [['25 行模式与下标', LAVER + '/blob/main/laver_table_lower_bounds/lower_endpoints/blp.zh-CN.md'], ['端点次序', endpoints]]
     });
-    A('blp-tower', 9.731, 'down', 4, 'number', R`$b(\gamma_3)$`, {
-        pos: 'guess', focus: 12500, title: 'BMS 指数塔下界的端点', search: 'BLP BMS 塔 b(gamma3)',
-        body: R`令 $b=(J_{11}(J_3))(J_7)$。写 $b(\gamma_3)=\gamma_s$，则按下界证明中的基本列有
+    A('blp-tower', 9.731, 'down', 4, 'number', R`$(J_{11}(J_3))(J_7)(\gamma_3)$`, {
+        pos: 'guess', focus: 12500, title: 'BMS 指数塔下界的端点', search: 'BLP BMS 塔 J11 J3 J7 γ3 gamma3',
+        body: R`把 [$\kappa_2$ 处的端点](#blp-25) 的最后一个参数换成 $\gamma_3$。写 $(J_{11}(J_3))(J_7)(\gamma_3)=\gamma_s$，则按下界证明中的基本列有
 
 $$s>F_{\varepsilon_{\lim(\mathrm{BMS})+1}}(6).$$
 
-这条下界已经在这里取得。在 $I_3$ 下，[$b(\kappa_2)$](#blp-25) 更小，而 [$J_{13}(\gamma_{16})$](#j13-gamma16) 更大。
+这条下界已经在这里取得。在 $I_3$ 下，[$(J_{11}(J_3))(J_7)(\kappa_2)$](#blp-25) 更小，而 [$J_{13}(\gamma_{16})$](#j13-gamma16) 更大。
 
 ` + comparison,
         links: [['塔下界证明', LAVER + '/blob/main/laver_table_lower_bounds/lower_endpoints/bms.zh-CN.md'], ['端点次序', endpoints]]
@@ -524,7 +524,7 @@ $$s>F_{\varepsilon_{\lim(\mathrm{BMS})+1}}(6).$$
     A('j13-gamma16', 9.737, 'down', 3, 'number', R`$J_{13}(\gamma_{16})$`, {
         pos: 'guess', focus: 11000, title: R`$J_{13}(\gamma_{16})$ 的临界点下标`, aliases: ['q(13,17)', 'j13y16'],
         facts: [
-            ['cond', R`在 $I_3$ 下写 $J_{13}(\gamma_{16})=\gamma_h$，则 $h=q(13,17)-1$。这个下标大于 [$b(\gamma_3)$](#blp-tower) 的下标，小于 [$J_{11}(\kappa_3)$](#j11-kappa3) 的下标。`]
+            ['cond', R`在 $I_3$ 下写 $J_{13}(\gamma_{16})=\gamma_h$，则 $h=q(13,17)-1$。这个下标大于 [$(J_{11}(J_3))(J_7)(\gamma_3)$](#blp-tower) 的下标，小于 [$J_{11}(\kappa_3)$](#j11-kappa3) 的下标。`]
         ],
         body: R`第 13 行的周期首次达到 $2^{17}$ 时，第 $65536$ 列首次非零。这一阶减一，就是标题所示临界点的编号。再往右，[$q(6,3)$](#q63) 和 [$q(5)$](#q5) 都更大。
 

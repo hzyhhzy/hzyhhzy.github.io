@@ -84,6 +84,9 @@ test('high theory landmarks, aligned applications and ordered finite endpoints',
         'wa', 'zfc-i3', 'i3-iterable', 'zfc-i2', 'sigma13-embedding', 'zfc-i1', 'zfc-i0',
         'i0-class', 'ue-sharp', 'reinhardt', 'berkeley', 'bb', 'rayo']);
     assert.ok(x('berkeley') < axis.gap[0] && axis.gap[1] < x('bb'));
+    for (const id of ['blp-25', 'blp-tower']) {
+        assert.ok(byId.get(id).label.includes('(J_{11}(J_3))(J_7)'), id);
+    }
     assert.ok(x('q5') - x('huge-3') < 0.01);
     for (const id of ['blp-25', 'blp-tower', 'j13-gamma16', 'j11-kappa3', 'q63', 'q53', 'q5',
         'lty-1', 'lty', 'free-return', 'free-return-5', 'free-return-omega', 'free-return-successor']) {
