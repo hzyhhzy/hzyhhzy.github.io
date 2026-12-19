@@ -99,10 +99,13 @@
         const bottom = height - (sheet ? 6 : 64);
         view.mainY = Math.round((bottom + 4) / 2);
         const rows = { up: [], down: [] };
-        // 优先放选中项和主地标，次级标签只在本侧向外排。
-        const order = view.sel
-            ? items.filter(it => it.e.id === view.sel).concat(items.filter(it => it.e.id !== view.sel))
-            : items;
+        // 窄屏打开详情后行数有限，先给选中项和同刻度另一侧的标签留位。
+        const selected = byId.get(view.sel);
+        const order = selected ? [
+            ...items.filter(it => it.e === selected),
+            ...items.filter(it => it.e !== selected && it.e.x === selected.x && it.side !== selected.side),
+            ...items.filter(it => it.e.x !== selected.x || (it.e !== selected && it.side === selected.side))
+        ] : items;
         for (const it of order) {
             it.row = 0;
             const showTheory = it.tier === 2 && !it.e.focus && it.e.label.includes('\\PTO') && view.k >= 100 && bottom > 440;

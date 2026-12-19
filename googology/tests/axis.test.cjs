@@ -96,6 +96,26 @@ test('common notation labels stand out and share a position with their PTO', () 
     assert.ok(byId.get('free-return').facts.some(([status]) => status === 'paper'));
 });
 
+test('SRD shares its comparison table and mark with weak recursion', () => {
+    const srd = byId.get('srd'), theory = byId.get('weak-tr');
+    assert.equal(srd.side, 'down');
+    assert.equal(srd.tier, byId.get('btbms').tier);
+    assert.equal(srd.pos, 'guess');
+    assert.equal(theory.side, 'up');
+    assert.equal(theory.x, srd.x);
+    assert.equal(markup.plain(theory.label), 'PTO(weak Pi^2_0-TR_0)');
+    assert.deepEqual([...srd.aliases], ['S🎄O', 'LRPO']);
+    assert.deepEqual(srd.reps, theory.reps);
+    assert.equal(srd.reps.length, 4);
+    for (const term of ['S🎄O', 'LRPO', 'Y(1,3,4,2,5,8,10,4,9,14,17,10)', '()(1^(2,1))(2)']) {
+        const matches = entries.filter(e => e.reps?.some(([, val]) => markup.plain(val).includes(term)));
+        assert.deepEqual(Array.from(matches, e => e.id).sort(), ['srd', 'weak-tr']);
+    }
+    for (const [a, b] of [[srd, theory], [theory, srd]]) {
+        assert.ok(a.facts.some(([status, s]) => status === 'conj' && s.includes('](#' + b.id + ')')));
+    }
+});
+
 test('PTO labels name the theories without paper-specific shorthand', () => {
     const label = id => markup.plain(byId.get(id).label);
     assert.equal(label('y-limit'), 'PTO(Pi^2_0-TR_0 on (WO,<_ot))');

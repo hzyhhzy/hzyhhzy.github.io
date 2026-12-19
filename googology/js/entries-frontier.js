@@ -57,7 +57,7 @@ Goucher 的等号分两个方向。给定 $Z_2$ 中一个递归线序的良序�
         ],
         body: R`普通 TBMS 的每个条目记录自然数和行高，行高本身可以是 TBMS 式。顶端种子从空列 $()$ 出发，每升一层就把上一层的整个种子放到右列 1 的上标里。所有有限层的种子在 TBMS 中共尾。
 
-Phyrion 证明 TBMS 的极限严格低于普通 Y 的极限。zball 给出了更紧的界。考虑每次沿一个给定的可数良序递归的理论，它的证明论序数严格高于 TBMS 的极限，又严格低于 [$Y(1,4)$](#y-14) 的秩。
+Phyrion 证明 TBMS 的极限严格低于普通 Y 的极限。zball 给出了更紧的界。[弱递归理论](#weak-tr)的证明论序数严格高于 TBMS 的极限，又严格低于 [$Y(1,4)$](#y-14) 的秩。
 
 公开比较稿把 $Y(1,3,4,2,5,8,10)$ 以下的标准域嵌入 TBMS。这给出了下界方向。11 月 19 日的反向稿在这个端点以下承载各有限层种子及全部后代。上表的等号沿用该稿引用的历史引理，整条论证仍待独立复核。
 
@@ -77,18 +77,25 @@ $S_{\mathcal T}(100n+100)<F_{\mathcal T}(n)\qquad(n\ge6).$
             ['递归 TBMS 的种子、行高与截行', COLB + 'research/srpd-tbms/archive/output/tbms-e0mn-bridge-20260925/RECURSIVE-ENDPOINT-CLOSURE.zh-CN.md'],
             ['NER 里的普通 TBMS 定义', 'https://github.com/SmileLee-lyx/ne-rewritten/blob/master/src/notations/BM-like/TBM.ts']]
     });
-    A('srd', 4.04, 'up', 3, 'notation', 'SRD', {
-        old: [124], pos: 'guess', search: 'RPD0 圣诞树 S🎄O 1,2,4,2 1,1,2,4,2 1,2,4,8,4,2 1,3,4,2,5,8,10,4,9,14,17,9 1,3,4,2,5,8,10,4,9,14,17,10 weak Π²₀-TR₀ 弱递归 两块开放', title: 'SRD：父列表记号（S🎄O）',
-        reps: [
-            ['整个极限的 Y 候选', R`$\lim(\mathrm{SRD})\overset{?}{=}|Y(1,3,4,2,5,8,10,4,9,14,17,10)|$（@最菜萌新）`],
-            ['整个极限的 BTBMS 候选', R`$\lim(\mathrm{SRD})\overset{?}{=}\left|()(1^{(2,1)})(2)\right|_{\mathrm{BTBMS}}$`]
-        ],
+    // 共用一份候选对照。两个词条的已证结论分别列出。
+    var srdComparisons = [
+        ['记号别称', 'S🎄O（圣诞树）'],
+        ['候选序数名', 'LRPO（Large Right Projection Ordinal）'],
+        ['Y 候选', R`$Y(1,3,4,2,5,8,10,4,9,14,17,10)$`],
+        ['BTBMS 候选', R`$()(1^{(2,1)})(2)$`]
+    ];
+    var lrpoSource = ['Googology Wiki 的 LRPO 词条', 'https://wiki.googology.top/index.php/LRPO'];
+    A('srd', 4.04, 'down', 2, 'notation', 'SRD', {
+        old: [124], pos: 'guess', title: 'SRD 父列表记号', aliases: ['S🎄O', 'LRPO'],
+        search: '1,2,4,2 1,1,2,4,2 1,2,4,8,4,2 1,3,4,2,5,8,10,4,9,14,17,9',
+        reps: srdComparisons,
         facts: [
+            ['conj', R`SRD 的极限可能等于[弱 $\Pi^2_0\text{-}\mathrm{TR}_0$ 的证明论序数](#weak-tr)。上表两个候选式的等号也都待证。`],
             ['proved', R`$\lim(\mathrm{SRD})$ 等于普通 $\varepsilon_0\mathrm{MN}(1,3)$、$\mathrm{RPD}(1,2)$、$\mathrm{ARD}(1,1,3)$、$\mathrm{ARD2}(1,1,3)$、$\mathrm{IPD}(1,2)$ 各自严格以下的序型。`],
             ['proved', R`$\lim(\mathrm{TBMS})<\lim(\mathrm{SRD})\le\left|()(1^{(2,1)})(2)\right|_{\mathrm{BTBMS}}$。`],
             ['cond', R`沿用比较档案列明的历史引理，$|Y(1,3,4,2,5,8,10,4,9,14,16,6,9)|\le\lim(\mathrm{SRD})$。`]
         ],
-        body: R`每一列只记一个非增的父地址列表。展开时反射复制、搬运父地址并补层。展开图像一棵越长越高的圣诞树，所以也叫 S🎄O。旧名 RPD0。
+        body: R`每一列只记一个非增的父地址列表。展开时反射复制、搬运父地址并补层。展开图像一棵越长越高的圣诞树，所以也叫 S🎄O。LRPO 是中文 Googology Wiki 给上表两个候选式所用的序数名。
 
 在 [BTBMS](#btbms) 中，目前最紧的已证上界写作 **()(1^(2,1))(2)**。末尾的 (2) 单独成列。每个 SRD 种子及其所有后续展开，都能在这个端点的某个严格后代中模拟。对所有种子取上确界，便得到上面的非严格上界。若要证明等号，还须反向控制该端点的每个基本列项及其全部后代。旧候选 $()(1^{(2,1)},1)$ 更大，从它依次取 $[2][0]$ 就到达新端点。
 
@@ -100,19 +107,9 @@ $\lim(\mathrm{SRD})<|Y(1,5)[17]|<|Y(1,5)|=R(023).$
 
 这里用隐含首根的 SRD，起点本身不计入序型。中间的 Y 式有 18 列，依次是 $1,4,4^2,\ldots,4^{17}$。它高于 [$Y(1,4)$](#y-14)，因而单靠这个界还不能确定 SRD 在 $Y(1,4)$ 的哪一侧。专门用于 SRD 的比较稿待公开复核。
 
-## 每次沿一个可数良序递归
-
-弱 $\Pi^2_0\text{-}\mathrm{TR}_0$ 允许每次指定一个自然数子集上的良序，沿它递归，每一步可以给出一个实数集。[普通 Y 极限](#y-limit)对应的理论则要求同一份结果表覆盖全部可数良序编码。Lean 形式化已将弱版的证明论序数定位在 [TBMS 极限](#tbms)与 [$Y(1,4)$](#y-14) 的秩之间。
-
-《普通 TBMS 与 SRD 的证明论位置》提出，对每个事先固定的 $m$，弱版都能证明 SRD 顶元第 $m$ 个基本列项以下的标准序良序。若这一步成立，对所有 $m$ 取上确界便得到
-
-$$\lim(\mathrm{SRD})\le\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)<|Y(1,4)|.$$
-
-左侧是待复核的纸面论证，右侧是已形式化的严格上界。弱版对应两块的**开放**截断，Bare Gap 两块的局部版和整体版则都恰好达到 $|Y(1,4)|$。
-
 ## 以 17、10 结尾的十二项候选
 
-中文 Googology Wiki 的对照表把上面的弱递归理论、十二项 Y 式和 BTBMS 三列候选列在一起。zball 的形式化在用到十二项式与弱递归的等号时，将它列为假设。即便这个等号成立，仍要单独比较 SRD 和弱递归理论。
+@最菜萌新 提出用上表的十二项 Y 式表示整个 SRD 的极限。若能证明这个式子的秩等于[弱递归理论的证明论序数](#weak-tr)，还需要单独比较该理论和 SRD。
 
 十二项式的基本列已有精确公式。保留前八项 $(1,3,4,2,5,8,10,4)$，在后面重复拼接 $(9,14,17)$ 共 $m+1$ 次，就得到第 $m$ 项，$m$ 从零开始。这些项的秩严格递增，上确界就是十二项式的秩。要直接证明 SRD 的极限等于它，可以尝试证明这列秩和 SRD 顶元的基本列秩互相共尾。
 
@@ -134,14 +131,41 @@ $D(n)<F_S(n)<D(n+3)\qquad(n\ge2).$
 
 下面的 226 字符 JavaScript 程序从顶端项和指标 9 出发。每一步按当前指标展开，再把指标加 1，最后输出指标。这里按整数、数组和时间均无上限的理想化机器解释。可读的参考版可用来核对小规模的展开。`,
         code: ['srd-golf', 'srd-ref'],
-        links: [['十二项式的基本列与共尾性', IBLP + 'lean/dependencies/GapBridge/YStar.lean#L88'],
-            ['等号作为前提的用法', IBLP + 'lean/dependencies/Weak/Anchor.lean#L43'],
-            ['弱递归的已证下界', IBLP + 'gap-next/five.md'], ['中文 Googology Wiki 的候选对照', 'https://wiki.googology.top/index.php/证明论序数'],
-            ['单层反射对的界', YPTO + 'OneYTruth/PairPTO/Canonical.lean'], ['可数良序递归的定义', IBLP + 'gap-next/weak.md'],
-            ['两种递归的严格界，scale', IBLP + 'lean/JointNext/Clocks.lean'], ['普通 Y 的整数点', IBLP + 'lean/JointNext/Integer.lean'],
-            ['Bare Gap 的局部和整体截断', YPTO + 'OneYTruth/BareGap/Exact.lean#L31'],
+        links: [lrpoSource, ['十二项式的基本列与共尾性', IBLP + 'lean/dependencies/GapBridge/YStar.lean#L88'],
+            ['单层反射对的界', YPTO + 'OneYTruth/PairPTO/Canonical.lean'],
             ['SRD 定义', COLB + 'notations/SRPD/definition.zh-CN.md'], ['公共初段的对应', COLB + 'notations/SRPD/correspondence.zh-CN.md'],
             ['SRD 到 BTBMS 星形根的嵌入证明', 'sources/srd-btbms.html'], ['两个 Y 候选与现有界', COLB + 'research/srpd-tbms/continuation/README.zh-CN.md'], ['末段 16,6,9 的条件性下界', COLB + 'research/srpd-tbms/continuation/papers/output/srpd-limit-y-lower-20261001/FINITE-STRUCTURAL-GRADE-CARRIER.zh-CN.md']]
+    });
+    A('weak-tr', 4.04, 'up', 2, 'theory', R`$\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)$`, {
+        title: R`弱 $\Pi^2_0\text{-}\mathrm{TR}_0$ 与可数良序上的递归`,
+        aliases: ['weak Π²₀-TR₀', '弱递归'], search: '两块开放 截断 SRD transfinite recursion',
+        reps: srdComparisons,
+        facts: [
+            ['lean', R`这个理论的证明论序数严格高于 [TBMS 极限](#tbms)，严格低于 [$Y(1,4)$ 的秩](#y-14)。`],
+            ['conj', R`[SRD](#srd) 的极限、上表两个候选式的秩与这个证明论序数是否相等，仍待证明。`]
+        ],
+        body: R`先在自然数的一个子集上给出一个良序，再沿这个次序逐步构造实数集。每一步都能读取更早各步的结果。递归规则允许量化自然数和实数，也允许把已有的实数集当作参数，但不能量化实数集。
+
+这里**每次选定一个良序**。换一个良序，可以另给一份结果表。[普通 Y 极限](#y-limit)所对应的理论要求一份表同时覆盖全部可数良序编码。
+
+## 两块的开放截断
+
+弱版和两块的开放截断能证明相同的递归良序断言。Bare Gap 取两块时，局部版和整体版的证明论序数都恰好达到 $|Y(1,4)|$，严格高于开放截断。
+
+## 与 SRD 和 LRPO 的比较
+
+《普通 TBMS 与 SRD 的证明论位置》提出，对每个事先固定的 $m$，弱版都能证明 [SRD](#srd) 顶元第 $m$ 个基本列项以下的标准序良序。若这一步成立，对所有 $m$ 取上确界便得到
+
+$$\lim(\mathrm{SRD})\le\PTO(\text{weak }\Pi^2_0\text{-}\mathrm{TR}_0)<|Y(1,4)|.$$
+
+左侧是待复核的纸面论证，右侧是已形式化的严格上界。图上把 SRD 放在这个刻度下方，方便比较。
+
+中文 Googology Wiki 在 LRPO 条目中列出了十二项 Y 式、BTBMS 三列式和弱递归理论。zball 的形式化在用到十二项式与弱递归的等号时，将它列为假设。`,
+        links: [['可数良序递归的定义与开放截断', IBLP + 'gap-next/weak.md'],
+            ['TBMS 的严格下界比较', IBLP + 'lean/GapNext/DynamicClosure.lean'],
+            ['两种递归的严格界，scale', IBLP + 'lean/JointNext/Clocks.lean'], ['普通 Y 的整数点', IBLP + 'lean/JointNext/Integer.lean'],
+            ['Bare Gap 的局部和整体截断', YPTO + 'OneYTruth/BareGap/Exact.lean#L31'],
+            ['弱递归的已证下界', IBLP + 'gap-next/five.md'], ['等号作为前提的用法', IBLP + 'lean/dependencies/Weak/Anchor.lean#L43'], lrpoSource]
     });
     A('y-1343', 4.055, 'up', 4, 'ordinal', R`$Y(1,3,4,3)$`, {
         old: [125],
@@ -194,7 +218,7 @@ $D(n)<F_S(n)<D(n+3)\qquad(n\ge2).$
 
 每个编码给出自然数的一个子集和其上的良序。对每条允许的递归规则，公理要求**一份结果表同时覆盖所有编码**。每个编码都能读取序型严格较小的编码的结果。例如，自然数和非负偶数按通常次序排列，序型都是 $\omega$。规则能区分这两个编码，但它们处在同一阶段，不能互相读取。
 
-每一步给出一个实数集。规则可以量化自然数和实数，也可以使用已有的实数集作参数，但不能量化实数集。如果[每次只沿一个给定的可数良序递归](#srd)，得到的理论就弱得多。
+每一步给出一个实数集。规则可以量化自然数和实数，也可以使用已有的实数集作参数，但不能量化实数集。如果[每次只沿一个给定的可数良序递归](#weak-tr)，得到的理论就弱得多。
 
 ## 与 Gap 理论的关系
 
