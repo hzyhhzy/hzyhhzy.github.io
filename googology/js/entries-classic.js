@@ -485,13 +485,14 @@ $\SCG$ 的精确增长层级尚未确定。图上的区间采用社区估计。�
         links: [['扩展 Buchholz 函数的定义', FANDOM + 'Extended_Buchholz%27s_function'],
             ['BMS 换算表中的五列矩阵', 'https://grangology.fandom.com/wiki/Bashicu_matrix_system']]
     });
-    A('sso', 3.5, 'up', 3, 'ordinal', R`$\PTO(\mathrm{KP}_\omega+\mathrm{Ref})$`, {
+    A('sso', 3.5, 'up', 3, 'ordinal', R`$\PTO(\mathrm{KP}_\omega+\Pi_{<\omega}\text{-}\mathrm{Reflection})$`, {
         old: [97, 98], sub: 'SSO', title: 'SSO 与有限级反射', search: 'Small Stegert ordinal SSO',
+        aliases: ['PTO(KP_omega+Ref)', 'KPω+Ref', 'Π<ω-Reflection'],
         reps: [['BM4 截点', R`$(0,0,0)(1,1,1)(2,2,0)$`]],
         facts: [['lean', R`这里的 SSO 恰好等于上面矩阵的严格前段序型。`]],
-        body: R`SSO 取 Small Stegert ordinal 的反射理论定义。$\mathrm{Ref}$ 代表全部有限级的 $\Pi_n$ 反射，允许集合参数。每个证明只能用到有限多条反射公理，所以有
+        body: R`这里用反射理论定义 Small Stegert ordinal（SSO）。在 $\mathrm{KP}_\omega$ 上，对每个固定的有限级 $n$ 加入允许集合参数的 $\Pi_n$ 反射公理。每份证明只能用到有限多条反射公理，所以有
 
-$$\mathrm{SSO}=\sup_{n<\omega}\PTO(\mathrm{KP}_\omega+\Pi_n\text{-Ref}).$$
+$$\mathrm{SSO}=\sup_{n<\omega}\PTO(\mathrm{KP}_\omega+\Pi_n\text{-}\mathrm{Reflection}).$$
 
 把矩阵的每一列紧凑地写成三个数字。截点 $(000)(111)(220)$ 的基本列从 $(000)(111)$ 开始，依次追加 $(211)$、$(311)$、$(411)$ 等列，所得各项在截点以下共尾。
 

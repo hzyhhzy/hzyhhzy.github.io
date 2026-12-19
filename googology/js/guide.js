@@ -18,7 +18,7 @@ $\PTO(T)$ 是理论 $T$ 能证明为良序的可计算线性序的序型上确�
 
 ## 从有限阶算术走到大基数
 
-[$Z_\omega$](#z-omega) 到 [ZFC](#zfc) 两格，中点是[幂集 KP](#kp-power)。放大前一格能看到 $Z$ 加不同长度的幂集迭代，[$S_d$](#z-rank) 表示迭代到 $V_{\omega\cdot d}$。下方的 [ω-Free Return](#free-return-omega) 用这些理论作参照。后一格的 [$T_n$](#collection-1) 表示 $Z$ 加 $\Pi_n$ 收集。
+[$Z_\omega$](#z-omega) 到 [ZFC](#zfc) 两格，中点是[幂集 KP](#kp-power)。前一格从 $Z$ 开始，依次展示不同长度的幂集迭代。放大后可以比较[逐级加公理](#z-rank-union)和[用一条公理量化所有有限段](#z-rank-uniform)。下方的 [ω-Free Return](#free-return-omega) 用前者作参照。后一格展示在 $Z$ 上逐步加强的[收集公理](#collection-1)。
 
 ZFC 到 [$I_3$](#zfc-i3) 也是两格，中点是 [Woodin 基数](#woodin)。搜索 [3-huge](#huge-3) 或 [$q(5)$](#q5) 能放大查看相邻的有限表端点。[Laver Table](#laver-table) 对齐到 [ZFC + $n$-huge](#huge)，这里对每个正整数 $n$ 各加一条存在公理。对齐的依据是首行周期无界与算术反射的等价定理。
 

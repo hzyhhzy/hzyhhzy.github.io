@@ -96,6 +96,27 @@ test('common notation labels stand out and share a position with their PTO', () 
     assert.ok(byId.get('free-return').facts.some(([status]) => status === 'paper'));
 });
 
+test('PTO labels name the theories without paper-specific shorthand', () => {
+    const label = id => markup.plain(byId.get(id).label);
+    assert.equal(label('y-limit'), 'PTO(Pi^2_0-TR_0 on (WO,<_ot))');
+    assert.equal(byId.get('y-limit').sub, 'Y 序列');
+    assert.match(label('z-rank-union'), /bigcup.*Z\+V/);
+    assert.match(label('z-rank-uniform'), /Z\+forall.*exists V/);
+    for (let n = 1; n <= 4; n++) {
+        assert.equal(label('collection-' + n), 'PTO(Z+Pi_' + n + '-Collection)');
+    }
+    for (const [id, name] of [
+        ['sso', 'Reflection'], ['kp-omega1', 'exists'], ['subtle', 'k-subtle'],
+        ['inaccessible', 'Inaccessible'], ['weakly-compact', 'Weakly Compact'],
+        ['measurable', 'Measurable'], ['supercompact', 'Supercompact'],
+        ['extendible', 'Extendible'], ['wa', 'Wholeness Axiom'], ['i3-iterable', 'Iterable'],
+        ['sigma13-embedding', 'elementary'], ['i0-class', 'proper class of'],
+        ['ue-sharp', 'Ultraexacting'], ['reinhardt', 'NBG-AC+Reinhardt']
+    ]) {
+        assert.ok(label(id).includes(name), id);
+    }
+});
+
 test('huge landmarks distinguish the scheme and both quantifier orders', () => {
     for (const [id, prefix, alias] of [
         ['huge', '', 'T_H'],
