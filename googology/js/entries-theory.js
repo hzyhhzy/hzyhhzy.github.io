@@ -1,0 +1,315 @@
+// 集合论与大基数。横坐标只控制排版，比较的类型见各词条。
+(function () {
+    'use strict';
+    var A = GOOG.add, R = String.raw;
+    var KP = 'https://arxiv.org/pdf/1801.01897';
+    var COLLECTION = 'https://arxiv.org/pdf/1806.08500#page=16';
+    var LC = 'https://karagila.org/files/LC-2025.pdf';
+    var SUBTLE = 'https://arxiv.org/pdf/math/9811187';
+    var HU = 'https://hexagonmath.org/pdf/2612.03816v1';
+    var ITER = 'https://arxiv.org/pdf/1712.03877';
+    var RANK = 'https://users.dimi.uniud.it/~vincenzo.dimonte/chapter_two.pdf';
+    var HOD = 'https://arxiv.org/pdf/2509.10254#page=3';
+    var ABL = 'https://arxiv.org/pdf/2411.11568';
+
+    // ---------- 从有限阶算术到 ZFC ----------
+    A('z-rank', 6.25, 'up', 3, 'theory', R`$\PTO(Z+V_{\omega+\omega})$`, {
+        title: R`在 $Z$ 中加入 $V_{\omega+\omega}$ 的存在性`, aliases: ['S2'], focus: 1600, search: 'Vω+ω Vω·2 累积层级 Zermelo',
+        body: R`从空集出发，后继步取幂集，极限步把此前各层取并，所得第 $\alpha$ 层记作 $V_\alpha$。这里的简写表示在 [Zermelo 集合论](#zermelo) 中加入一条公理，断言这个过程能做到 $\omega+\omega$ 并得到一个集合，连同此前各层的序列。这个理论也记作 $S_2$。
+
+$V_\omega$ 包含全部遗传有限集。从那里再反复取有限次幂集，把整段取并，就得到 $V_{\omega+\omega}$。这一层自身是 $Z$ 的传递模型。因而新理论还能证明 $Z$ 一致。沿轴继续往右，[幂集 KP](#kp-power) 能处理更长的迭代。`,
+        links: [['累积层级与 Zermelo 模型，定理 5', 'https://www.math.uni-bonn.de/ag/logik/teaching/2017SS/Models%20Of%20Set%20Theory%201/Aktuelles_Skript_Models.pdf#page=9']]
+    });
+    [3, 4].forEach(function (d) {
+        A('z-rank-' + d, d === 3 ? 6.35 : 6.425, 'up', 3, 'theory', '$\\PTO(Z+V_{\\omega\\cdot ' + d + '})$', {
+            title: '$S_' + d + '=Z+V_{\\omega\\cdot ' + d + '}$', search: 'Zermelo 幂集 迭代 S' + d, focus: 1650,
+            body: R`记 $S_d$ 为 $Z$ 加上“存在直到 $V_{\omega\cdot d}$ 的累积层级序列”。从 [$S_2$](#z-rank) 开始，每加一级就多做一整段长度为 $\omega$ 的幂集迭代。
+
+在新的一段里，前一段的层级序列已经作为集合出现。因此较高层可以给前一层的理论提供传递模型。图中用这些层级来讨论 [Free Return](#free-return) 在不同固定高度的强度。`,
+            links: [['Rathjen，Z 加幂集迭代', KP + '#page=2']]
+        });
+    });
+    A('z-rank-union', 6.55, 'up', 3, 'theory', R`$\PTO(S_{<\omega})$`, {
+        title: R`有限多个 $\omega$ 段的并理论`, focus: 1520, search: 'Sd Sω Zermelo 幂集 全体有限段',
+        body: R`把每个外部正整数 $d$ 的公理“存在直到 $V_{\omega\cdot d}$ 的累积层级序列”合在一起。任何一份证明仍然只用到有限多条，因而
+
+$$\PTO(S_{<\omega})=\sup_{d\ge 1}\PTO(S_d).$$
+
+如果改成在理论内部写一句“每个自然数 $d$ 都有相应序列”，就能统一处理任意有限高度的要求。进一步断言 [整个 $V_{\omega^2}$ 存在](#z-omega-square)，还会得到把这些层一起收集起来的集合。`,
+        links: [['Rathjen，幂集迭代与理论强度', KP + '#page=2']]
+    });
+    A('z-rank-uniform', 6.62, 'up', 3, 'theory', R`$\PTO(S_*)$`, {
+        title: R`$S_*$，统一断言所有有限段存在`, focus: 2000, search: 'Zermelo 全体有限段 内部量化',
+        body: R`在 $Z$ 中加入一句话，对每个自然数 $d$，都有直到 $V_{\omega\cdot d}$ 的累积层级序列。量词在模型内部遍历自然数，因此可以把 $d$ 当作输入。
+
+左边的 [$S_{<\omega}$](#z-rank-union) 每次只需处理证明里出现的有限多个固定级数。右边的 [$Z+V_{\omega^2}$](#z-omega-square) 还把所有这些段合成一个集合。这段展示的是公理要求的变化。`,
+        links: [['Rathjen，幂集迭代', KP + '#page=2']]
+    });
+    A('z-omega-square', 6.68, 'up', 3, 'theory', R`$\PTO(Z+V_{\omega^2})$`, {
+        title: R`把所有有限段合成 $V_{\omega^2}$`, search: 'Zermelo 幂集 Vω² Vw^2', focus: 1600,
+        body: R`这里断言从空集开始的整个累积层级序列存在，直至
+
+$$V_{\omega^2}=\bigcup_{d<\omega}V_{\omega\cdot d}.$$
+
+于是所有固定的 [$S_d$](#z-rank-union) 所需的层都在同一个集合里。更长的迭代还有 [$V_{\omega^\omega}$](#z-omega-power) 等。`,
+        links: [['Rathjen，幂集迭代', KP + '#page=2']]
+    });
+    A('z-omega-power', 6.84, 'up', 4, 'theory', R`$\PTO(Z+V_{\omega^\omega})$`, {
+        title: R`迭代到 $V_{\omega^\omega}$`, search: 'Zermelo 幂集 Vω^ω',
+        body: R`$\omega^\omega$ 是 $\omega,\omega^2,\omega^3,\ldots$ 的上确界。断言直到这一层的累积层级序列存在，就同时提供了前面所有这些长度的幂集迭代。
+
+[幂集 KP](#kp-power) 对应的证明论归约还会用到远远超过这个例子的迭代长度。`,
+        links: [['Rathjen，幂集 KP 的归约', KP + '#page=2']]
+    });
+    A('kp-power', 7, 'up', 0, 'theory', R`$\PTO(\mathrm{KP}(\mathcal P))$`, {
+        title: '幂集 Kripke–Platek 集合论', aliases: ['KP(P)', 'KPP', 'KP𝒫'], search: 'power Kripke Platek 幂集 KP',
+        body: R`普通 KP 的有界量词允许在一个集合的元素中取值，如 $\forall x\in a$。幂集 KP 还允许在它的子集中取值，如 $\forall x\subseteq a$。
+
+$\mathrm{KP}(\mathcal P)$ 既有幂集公理，又把分离和收集扩大到这种有界公式。如果每个 $x\in a$ 都能找到一个见证 $y$，收集就给出一个集合 $b$，使得对每个 $x\in a$ 都能在 $b$ 里找到见证。
+
+Rathjen 介绍了一项证明论归约，把幂集 KP 归约到 [Zermelo 集合论](#zermelo) 加上沿 Bachmann–Howard 序数以下记号的幂集迭代。再往右，[收集公理的有限片段](#collection-1) 允许公式中出现无界量词。`,
+        links: [['Rathjen，幂集 KP 的公理与归约', KP + '#page=2']]
+    });
+    A('collection-1', 7.16, 'up', 3, 'theory', R`$\PTO(Z+\Pi_1\text{-}\mathrm{Coll})$`, {
+        title: R`$T_1=Z+\Pi_1$-收集`, aliases: ['T1', 'PTO(Z+Π1-Collection)'], search: 'Collection 收集公理 Z+Pi1 Π1', pos: 'guess',
+        body: R`给 [Zermelo 集合论](#zermelo) 加上 $\Pi_1$ 公式的收集公理。完整分离允许先从输入集合中分离出确实有见证的输入，再统一收集它们所需的见证。这就给出强 $\Pi_1$ 收集。
+
+按 McKenzie 的比较，这个理论包含[幂集 KP](#kp-power) 的公理。这里把 $T_1$ 画在右边用来展开收集公理的层次，未断言两个 PTO 严格不等。再提高一层，[$T_2$](#collection-2) 已经能证明 $T_1$ 有传递模型。`,
+        links: [['McKenzie，引理 2.4、2.9 和推论 2.17', 'https://arxiv.org/pdf/1806.08500#page=8']]
+    });
+    [2, 3, 4].forEach(function (n) {
+        A('collection-' + n, 8 - Math.pow(2, 1 - n), 'up', n, 'theory', '$\\PTO(Z+\\Pi_' + n + '\\text{-}\\mathrm{Coll})$', {
+            title: '$T_' + n + '=Z+\\Pi_' + n + '$-收集',
+            aliases: ['T' + n, 'PTO(Z+Π' + n + '-Collection)'], search: 'Collection 收集公理 Z+Pi' + n + ' Π' + n,
+            body: R`从 $Z$ 开始，给所有 $\Pi_` + n + R`$ 公式加入收集公理。公式可以有参数，从全称量词开始，允许至多 ` + n + R` 个交替的无界量词块。收集的作用是让一个集合内每个输入所需的见证都能从同一个集合里找到。
+
+McKenzie 的定理给出相邻两层的区别。这一层能证明存在一个满足 $T_` + (n - 1) + R`$ 的传递集合模型。
+
+让复杂度的上限逐步提高，就得到 [ZF](#zfc)。每份证明只使用有限多条公理，所以必定落在某个有限层中。`,
+            links: [['McKenzie，收集公理的分层，定理 4.4', COLLECTION]]
+        });
+    });
+    A('zfc', 8, 'up', 0, 'theory', R`$\PTO(\mathrm{ZFC})$`, {
+        old: [118], title: R`$\PTO(\mathrm{ZF})=\PTO(\mathrm{ZFC})$`, aliases: ['ZF', 'PTO(ZF)'],
+        body: R`在 [Zermelo 集合论](#zermelo) 上加入替换公理得到 ZF，再加入选择公理得到 ZFC。用完整分离配合所有有限复杂度的收集公理，也能得到 ZF。
+
+$$\sup_{n\ge 2}\PTO(T_n)=\PTO(\mathrm{ZF})=\PTO(\mathrm{ZFC}).$$
+
+第一个等号来自证明的有限性，见 [$T_2$](#collection-2)、[$T_3$](#collection-3) 和 [$T_4$](#collection-4)。第二个等号用到良序性的绝对性。若 ZFC 能证明某个可计算关系是良序，ZF 就能证明可构造宇宙 $L$ 中的这个关系是良序。$L$ 中给出的序数排名在外部仍然有效。
+
+继续往右，先在 ZFC 中加入大基数存在公理。从[不可达基数](#inaccessible)开始，图中按通常的强度层次选取地标。横向距离没有数值含义。`,
+        links: [['Rathjen，可证良序与选择公理', KP + '#page=7'], ['McKenzie，收集公理', COLLECTION]]
+    });
+
+    // ---------- 大基数 ----------
+    function cardinal(id, x, tier, name, symbol, body, extra) {
+        A(id, x, 'up', tier, 'theory', '$\\PTO(\\mathrm{ZFC}+' + symbol + ')$', Object.assign({
+            title: name, body: body, links: [['Karagila，大基数讲义', LC]]
+        }, extra));
+    }
+    cardinal('inaccessible', 8.10, 3, '强不可达基数', R`\mathrm{Inacc}`, R`$\kappa$ 是不可数的正则强极限基数。正则性保证少于 $\kappa$ 个较小的序数不会在 $\kappa$ 中共尾。强极限性保证对每个 $\mu<\kappa$ 都有 $2^\mu<\kappa$。
+
+这两条封闭性质使 $V_\kappa$ 成为 [ZFC](#zfc) 的传递模型。因而只加入一个这样的基数，就能证明 ZFC 的一致性。`, { search: 'inaccessible 强不可达' });
+    cardinal('mahlo', 8.20, 3, 'Mahlo 基数', R`\mathrm{Mahlo}`, R`在一个[强不可达基数](#inaccessible) $\kappa$ 以下，要求强不可达基数组成平稳集。也就是说，每个在 $\kappa$ 中闭且无界的集合都会碰到一个强不可达基数。`);
+    cardinal('weakly-compact', 8.30, 3, '弱紧基数', R`\mathrm{WC}`, R`对不可数基数 $\kappa$，弱紧性可用一个染色条件表示。把 $\kappa$ 的所有二元子集任意染成两色，总能找到大小仍为 $\kappa$ 的集合，其中每一对元素颜色都相同。
+
+$$\kappa\longrightarrow(\kappa)^2_2.$$
+
+[Ramsey 基数](#ramsey) 要求用同一个集合同时处理所有有限元数。`, { search: 'weakly compact 弱紧致' });
+    A('subtle', 8.40, 'up', 2, 'theory', R`$\PTO(T_{\rm sub})$`, {
+        title: R`每个有限级的 $k$-subtle 基数`, search: 'k-subtle Friedman subtle cardinal',
+        body: R`取正整数 $k$。给 $\kappa$ 的每个 $k$ 元子集 $a$ 分配一个集合 $f(a)\subseteq\min(a)$。在任意给定的闭无界集里，都能找出 $k+1$ 个点，使其任意两个 $k$ 元子集的分配在共同定义域上一致。这就是这里使用的 $k$-subtle 性质，$\kappa$ 取不可数正则基数。
+
+$T_{\rm sub}$ 在 ZFC 上对每个正整数 $k$ 分别断言存在这样的基数。[Friedman 的有限函数命题](#friedman-finite) 把这些无限集合的性质同有限组合问题联系起来。`,
+        links: [['Friedman，定义与层次', SUBTLE + '#page=13']]
+    });
+    A('friedman-finite', 8.40, 'down', 2, 'topic', 'Friedman 有限函数', {
+        old: [120], pos: 'guess', title: 'Friedman 的有限组合原理', search: '布尔关系 序不变图 有限组合',
+        body: R`Harvey Friedman 的有限函数命题 A–D 只涉及有限的组合对象。它们对函数的取值和回归性质提出要求，却能推出 [$T_{\rm sub}$](#subtle) 的一致性。
+
+另一方面，在 ZFC 中加入一句“对所有正整数 $k$，都存在 $k$-subtle 基数”，就能证明这些命题。把所有 $k$ 写进同一个量词，与对每个固定的 $k$ 各加一条公理，给出的保证不同。
+
+这里的刻度只对应论文 A–D 的比较。布尔关系和序不变图中的其他原理各有自己的假设。`,
+        links: [['Friedman，命题 A–D 与上下界', SUBTLE + '#page=7'],
+            ['Boolean Relation Theory and Incompleteness', 'https://u.osu.edu/friedman.8/foundational-adventures/boolean-relation-theory-book/'],
+            ['Order Invariant Graphs and Incompleteness', 'https://fomarchive.ugent.be/2014-July/018027.html']]
+    });
+    cardinal('ramsey', 8.55, 3, 'Ramsey 基数', R`\mathrm{Ramsey}`, R`把不可数基数 $\kappa$ 的所有有限子集染成两色。总能选出一个大小为 $\kappa$ 的集合 $H$，使得 $H$ 的所有单元子集同色，所有二元子集同色，所有三元子集同色，依此类推。
+
+不同大小的子集可以有不同颜色，但每个大小都得用同一个 $H$。`, {
+        links: [['Gitman，Ramsey 基数的染色定义', 'https://victoriagitman.github.io/files/continuumramsey.pdf#page=12']]
+    });
+    cardinal('measurable', 8.70, 2, '可测基数', R`\mathrm{Meas}`, R`不可数基数 $\kappa$ 上存在一个非主的 $\kappa$ 完备超滤。它把每个子集判为“大”或“小”，每个单点都小，少于 $\kappa$ 个大集的交仍然大。
+
+取超幂并作传递坍缩，就能得到初等嵌入 $j:V\to M$。$j$ 移动的最小序数叫作临界点，这里正是 $\kappa$。后面的许多大基数都可以通过对 $j$ 和目标模型 $M$ 追加要求来描述。`, { search: 'measurable' });
+    cardinal('strong', 8.85, 3, '强基数', R`\mathrm{Strong}`, R`任给 $\theta>\kappa$，都存在临界点为 $\kappa$ 的初等嵌入 $j:V\to M$，使 $j(\kappa)>\theta$ 且 $V_\theta\subseteq M$。
+
+这里 $M$ 是传递类。随着要求包含的累积层级越来越高，使用的嵌入也可以改变。`);
+    cardinal('woodin', 9, 0, 'Woodin 基数', R`\mathrm{Woodin}`, R`给定任意函数 $f:\delta\to\delta$，都能找到一个 $\kappa<\delta$ 和临界点为 $\kappa$ 的初等嵌入 $j:V\to M$，使得
+
+$$f[\kappa]\subseteq\kappa,\qquad V_{j(f)(\kappa)}\subseteq M.$$
+
+$\kappa$ 可以依赖于 $f$。这让一个 Woodin 基数同时控制许多种封闭要求。它也是研究实数集的确定性时常用的大基数。`, {
+        links: [['Karagila，Woodin 基数的等价刻画', LC + '#page=31']]
+    });
+    cardinal('supercompact', 9.30, 2, '超紧基数', R`\mathrm{SC}`, R`任给 $\theta\ge\kappa$，都有临界点为 $\kappa$ 的初等嵌入 $j:V\to M$，满足 $j(\kappa)>\theta$，并且外部所有取值于 $M$ 的 $\theta$ 长序列仍属于 $M$。
+
+[Huge](#huge-1) 的封闭长度直接取为该嵌入产生的 $j(\kappa)$。`, { search: '超紧致 supercompact' });
+    cardinal('extendible', 9.50, 3, '可扩张基数', R`\mathrm{Ext}`, R`对每个 $\alpha>\kappa$，都存在一个 $\beta$ 和一个初等嵌入 $j:V_\alpha\to V_\beta$，其临界点是 $\kappa$，并且 $j(\kappa)>\alpha$。
+
+这里比较的是两个完整的累积层级。这样的基数也是[超紧基数](#supercompact)。`, { search: 'extendible 可延伸 可扩展' });
+
+    // ---------- 有限级 huge 与反射 ----------
+    var dj = 'https://arxiv.org/pdf/math/9209202#page=33';
+    var hugeNotes = [
+        R`通常所说的 huge 就是 1-huge。一个满足条件的嵌入就够了。[Superhuge](#superhuge) 额外要求这样的嵌入可以把同一个 $\kappa$ 送到任意高处。`,
+        R`Karagila 的定理 7.19 表明，即使只假设 $\kappa$ 是 almost 2-huge，$V_\kappa$ 中也已有真类多个 [superhuge](#superhuge) 基数。这正是 [$q(5)$](#q5) 的短证明下界所用的那类理论。`,
+        R`[$q(5)$](#q5) 画在这个刻度旁，几个[较小端点](#j13-gamma16) 画在它左边。尚未核实 3-huge 是否足以证明这些阈值存在。`,
+        R`Dougherty–Jech 第 9 节的逐级结论取 $k=4$，就能证明 [$q(5)$](#q5) 存在。这个充分条件没有给出所需的最弱假设。`
+    ];
+    [9.60, 9.72, 9.76, 9.78].forEach(function (x, i) {
+        var n = i + 1;
+        cardinal('huge-' + n, x, i === 0 ? 2 : 3, n + '-huge 基数',
+            (n === 1 ? '' : n + R`\text{-}`) + R`\mathrm{huge}`,
+            R`写 $\kappa_0=\kappa$，$\kappa_{i+1}=j(\kappa_i)$。要求存在初等嵌入 $j:V\to M$，临界点为 $\kappa$，且 $M$ 对长度为 $\kappa_` + n + R`$ 的序列封闭。
+
+` + hugeNotes[i] + R`
+
+把每个正整数对应的存在公理合在一起，就得到 [$T_H$](#huge)。`, {
+                aliases: n === 1 ? ['huge', '1-huge'] : [n + '-huge'], focus: i ? 5200 : 1800,
+                links: [['Karagila，定义 7.18 与定理 7.19', LC + '#page=43'], ['Dougherty–Jech，逐级结论', dj]]
+            });
+    });
+    cardinal('superhuge', 9.68, 3, 'Superhuge 基数', R`\mathrm{superhuge}`, R`固定同一个 $\kappa$。任给序数 $\theta$，都有一个 [huge 嵌入](#huge-1) $j:V\to M$，其临界点为 $\kappa$，且 $j(\kappa)>\theta$。这也叫 1-superhuge。
+
+[$q(5)$](#q5) 的见证下界采用的理论要求有真类多个这样的基数。证明有固定长度上限。两项限制都会影响怎样解读这个下界。`, {
+        aliases: ['1-superhuge', 'superhuge'], focus: 2900,
+        links: [['Karagila，第 7 节', LC + '#page=42'], ['Goucher，短证明见证下界', 'https://github.com/apgoucher/q5_bounds']]
+    });
+    var orders = [['Hu，命题 17.1', HU + '#page=49']];
+    A('huge', 9.82, 'up', 1, 'theory', R`$\PTO(T_H)$`, {
+        aliases: ['n-huge', 'TH'], search: 'WA0 Wholeness 反射 Laver 大基数', focus: 3200, prio: 2,
+        title: R`$T_H$ 与各有限级的 $n$-huge 基数`,
+        body: R`对每个外部正整数 $n$，给 ZFC 各加一条公理“存在一个 $n$-huge 基数”。每份有限证明只能用到其中有限多条。比如一份证明用到 [4-huge](#huge-4)，另一份可以用到 5-huge。
+
+图上把 [Laver Table](#laver-table) 对齐到这个刻度。Hu 证明，在 PA 中，首行周期无界等价于 $T_H$ 的统一算术 $\Sigma^0_1$ 反射。通俗地说，若这个理论证明了某个程序停机，就确实存在一次有限的停机计算。
+
+接下来的两个刻度改变了量词。[$U_1$](#huge-u1) 把所有有限级写进同一句话，[$U_2$](#huge-u2) 还要求共用一个基数。`,
+        links: [['Hu，Theorem A', HU + '#page=2'], ...orders]
+    });
+    A('huge-u1', 9.86, 'up', 3, 'theory', R`$\PTO(U_1)$`, {
+        title: R`$U_1$，统一量化所有有限级`, search: 'U1 n-huge 内部量词', focus: 3500,
+        body: R`记 $H(n,\kappa)$ 为“$\kappa$ 是 $n$-huge 基数”。$U_1$ 在 ZFC 上只加一句话。
+
+$$\forall n\in\omega_{>0}\ \exists\kappa\ H(n,\kappa).$$
+
+这个量词遍历模型内部的所有正整数。它让 $U_1$ 能够对任意一份 [$T_H$](#huge) 证明，按其中所用的最大级数构造模型。Hu 的命题 17.1 给出了 $U_1$ 对 $T_H$ 的算术反射。`,
+        links: orders
+    });
+    A('huge-u2', 9.90, 'up', 3, 'theory', R`$\PTO(U_2)$`, {
+        title: R`$U_2$，各有限级共用临界点`, search: 'U2 n-huge 同一个基数', focus: 3500,
+        body: R`把 [$U_1$](#huge-u1) 的两个量词交换次序，就得到 $U_2$ 加在 ZFC 上的公理。
+
+$$\exists\kappa\ \forall n\in\omega_{>0}\ H(n,\kappa).$$
+
+同一个 $\kappa$ 满足每个有限级的 huge 性质。不同级数仍然可以用不同的测度见证。$U_2$ 能证明 $U_1$ 的算术反射。再往右的 [$I_3$](#zfc-i3) 给出一个完整秩层上的自嵌入。`,
+        links: [...orders, ['Karagila，习题 8.12–13', LC + '#page=48']]
+    });
+    cardinal('wa', 9.95, 3, 'Wholeness Axiom', R`\mathrm{WA}`, R`在集合论语言中加入一个表示非平凡初等嵌入 $j:V\to V$ 的函数符号。允许含 $j$ 的公式用于分离，替换公理仍然只对原来的集合论语言成立。这个限制至关重要。
+
+限制分离的公式复杂度，就得到 $\mathrm{WA}_0,\mathrm{WA}_1,\ldots$。Jeon 证明每个后继片段能证明前一片段的一致性。这里标的是允许完整分离的 WA。由 [$I_3$](#zfc-i3) 可得到它的模型。`, {
+        aliases: ['WA', 'Wholeness Axiom'], focus: 3500,
+        links: [['Corazza，WA 与秩嵌入', 'https://www.impan.pl/shop/en/publication/transaction/download/product/88640#page=2'],
+            ['Jeon，WA 的有限片段', 'https://arxiv.org/abs/2308.03649']]
+    });
+
+    // ---------- 秩嵌入 ----------
+    cardinal('zfc-i3', 10, 0, R`$I_3$，秩层的初等自嵌入`, 'I_3', R`存在一个非平凡的初等嵌入 $j:V_\lambda\to V_\lambda$。从临界点 $\kappa$ 出发，反复取像得到 $\kappa,j(\kappa),j^2(\kappa),\ldots$，这里取 $\lambda$ 为这一列的上确界。
+
+[$T_H$](#huge)、[$U_1$](#huge-u1)、[$U_2$](#huge-u2) 和 [WA](#wa) 都画在这一格内。它们对有限级、临界点和嵌入的要求各有区别。这段距离只为方便放大查看。
+
+Laver 从 $I_3$ 推出了[首行周期无界](#laver-table)。再要求嵌入经反复迭代后仍给出良基模型，就进入[可迭代性层级](#i3-iterable)。`, {
+        aliases: ['I3'], focus: 1400, links: [['Andretta–Dimonte，可迭代性层级', ITER + '#page=2'], ['Hu，Laver 表与反射', HU]]
+    });
+    cardinal('i3-iterable', 10.08, 3, R`$I_3^\infty$，可迭代的秩嵌入`, R`I_3^\infty`, R`从一个 [$I_3$](#zfc-i3) 嵌入出发，在后继步继续迭代，到极限步取直极限。第一次到达 $\omega$ 时，直极限是否良基就已经是额外的要求，记作 $\mathrm{I3}_1$。
+
+$I_3^\infty$ 要求存在一个可沿任意序数长度迭代的嵌入。Andretta 与 Dimonte 证明，这个层级位于 $I_3$ 和 [$I_2$](#zfc-i2) 之间。`, {
+        search: 'iterable I3∞ I3_1', links: [['可迭代性层级与强蕴含', ITER + '#page=2']]
+    });
+    cardinal('zfc-i2', 10.20, 2, R`$I_2$ 与临界序列`, 'I_2', R`存在非平凡的初等嵌入 $j:V\to M$。若 $\lambda$ 是它的临界序列的上确界，就要求 $V_\lambda\subseteq M$。
+
+把这个嵌入限制在 $V_\lambda$ 上，就得到一个带额外性质的 [$I_3$](#zfc-i3) 嵌入。Qi 在构造 [$\mathrm{LTY}_1$](#lty-1) 时用到了相应的二阶反射。`, {
+        aliases: ['I2'], links: [['秩嵌入公理', ITER + '#page=3'], ['Qi，命题 4.8', 'https://arxiv.org/html/2501.06733v5#S4']]
+    });
+    cardinal('sigma13-embedding', 10.35, 3, R`$\Sigma^1_3$ 初等秩嵌入`, R`\Sigma^1_3\text{-}\mathrm{Elem}`, R`允许在 $V_\lambda$ 上讨论它的子集。要求一个非平凡的初等自嵌入连同其对子集的自然延拓，保持 $\Sigma^1_3$ 公式的真假。
+
+把二阶量词块的层数逐级提高，就能在 [$I_2$](#zfc-i2) 和 [$I_1$](#zfc-i1) 之间分出更多层级。每个固定的复杂度都可以单独研究。`, {
+        search: 'Sigma13 二阶初等嵌入', links: [['Dimonte，从 I3 到 I1', RANK]]
+    });
+    cardinal('zfc-i1', 10.60, 2, R`$I_1$，再加一层幂集`, 'I_1', R`存在非平凡初等嵌入
+
+$$j:V_{\lambda+1}\to V_{\lambda+1}.$$
+
+这里 $V_{\lambda+1}=\mathcal P(V_\lambda)$。相比 [$I_3$](#zfc-i3)，定义域已经包含了 $V_\lambda$ 的所有子集。再从这一层出发构造整个相对可构造宇宙，就得到 [$I_0$](#zfc-i0) 的定义域。`, {
+        aliases: ['I1'], links: [['Dimonte，从 I3 到 I1', RANK]]
+    });
+    cardinal('zfc-i0', 11, 0, R`$I_0$ 与相对可构造宇宙`, 'I_0', R`从 $V_{\lambda+1}$ 出发构造相对可构造宇宙。$I_0$ 要求存在一个非平凡初等嵌入
+
+$$j:L(V_{\lambda+1})\to L(V_{\lambda+1}),$$
+
+并且临界点小于 $\lambda$。限制到 $V_{\lambda+1}$ 就得到 [$I_1$](#zfc-i1) 嵌入。
+
+Aguilera、Bagaria、Goldberg 和 Lücke 证明，在 ZFC 上，$I_0$ 与存在一个 [ultraexacting 基数](#ultraexacting) 等一致。继续加强可以要求有[真类多个这样的秩嵌入](#i0-class)。`, {
+        old: [119], aliases: ['I0'], links: [['Large cardinals beyond HOD，定理 A、B', HOD]]
+    });
+    A('ultraexacting', 11, 'down', 2, 'theory', 'Ultraexacting', {
+        title: 'Ultraexacting 基数与 I₀', search: 'UE 超精确基数', pos: 'guess',
+        body: R`可以用一个加强的 [$I_1$](#zfc-i1) 性质来刻画 $\lambda$。对每个可用序数参数定义的 $A\subseteq V_{\lambda+1}$，都存在非平凡的初等自嵌入
+
+$$j:(V_{\lambda+1},A)\to(V_{\lambda+1},A).$$
+
+允许根据 $A$ 选取不同的嵌入。存在这样一个基数与 [$I_0$](#zfc-i0) 在 ZFC 上等一致，因此共用刻度。等一致本身不能推出两个理论有相同的证明论序数。加入 [sharp 假设](#ue-sharp) 后会出现新的强度跃升。`,
+        links: [['Large cardinals beyond HOD，定理 A、B', HOD]]
+    });
+    A('i0-class', 11.25, 'up', 2, 'theory', R`$\PTO(T_{I_0})$`, {
+        title: R`真类多个 $I_0$ 嵌入`, search: 'proper class I0 真类多个',
+        body: R`此处 $T_{I_0}$ 指 ZFC 加上“有真类多个 [$I_0$](#zfc-i0) 嵌入”。见证可以出现在任意高处。
+
+这个理论可以用来比较两种看起来很接近的假设。单个 ultraexacting 基数的存在与 $I_0$ 等一致。若再有相应的 [sharp](#ue-sharp)，就能证明整个 $T_{I_0}$ 一致。`,
+        links: [['Aguilera–Bagaria–Lücke，定理 D', ABL + '#page=5']]
+    });
+    A('ue-sharp', 11.5, 'up', 2, 'theory', R`$\PTO(T_{\rm UE}^{\sharp})$`, {
+        title: R`Ultraexacting 与 $V_{\lambda+1}^{\sharp}$`, search: 'UE sharp',
+        body: R`从 ZFC 出发，要求存在一个 [ultraexacting 基数](#ultraexacting) $\lambda$，同时 $V_{\lambda+1}^{\sharp}$ 存在。这里 sharp 是与 $L(V_{\lambda+1})$ 的不可分辨元有关的集合论对象。
+
+Aguilera、Bagaria 和 Lücke 的定理 D 给出
+
+$$T_{\rm UE}^{\sharp}\vdash\mathrm{Con}(T_{I_0}).$$
+
+右侧说的是[真类多个 $I_0$ 嵌入](#i0-class) 的理论一致。再往右的 [Reinhardt](#reinhardt) 和 [Berkeley](#berkeley) 改用无选择公理的背景。图上跨越背景的相邻位置仅作导览。`,
+        links: [['定理 D 与证明', ABL + '#page=5'], ['后续推广，定理 C', HOD]]
+    });
+
+    // ---------- 无选择公理的背景 ----------
+    A('reinhardt', 11.75, 'up', 2, 'theory', R`$\PTO(T_{\rm R})$`, {
+        title: 'Reinhardt 基数', sub: 'Reinhardt', pos: 'guess', search: 'NBG 无选择公理',
+        body: R`改用不含选择公理的类理论 $\mathrm{NBG}-\mathrm{AC}$，再要求存在非平凡初等嵌入 $j:V\to V$。它的临界点称为 Reinhardt 基数。这里的自嵌入作用于整个集合宇宙。
+
+Kunen 的不一致性定理排除了带选择公理的这种情形。去掉选择公理后的问题仍需分别研究。McCallum 在 2026 年提出的 ZF 不一致性证明已撤回，作者指出了关于 Skolem 函数连续性的缺口。
+
+图中用 $T_{\rm R}$ 表示上述类理论。此处切换了基础理论，位置不表示已经证明与左侧某个 ZFC 扩张的 PTO 严格不等式。`,
+        links: [['定义 5.1 与定理 5.2', ABL + '#page=32'], ['McCallum 的撤稿说明', 'https://arxiv.org/abs/2601.10231v3']]
+    });
+    A('berkeley', 12, 'up', 0, 'theory', R`$\PTO(\mathrm{ZF}+\mathrm{Berkeley})$`, {
+        title: 'Berkeley 基数', search: '伯克利 无选择公理',
+        body: R`在 ZF 中，要求存在一个序数 $\delta$，对任意包含 $\delta$ 作为元素的传递集合 $M$，以及任意 $\eta<\delta$，都有非平凡初等嵌入
+
+$$j:M\to M,\qquad\eta<\mathrm{crit}(j)<\delta.$$
+
+可以选取不同的嵌入，让临界点从下方任意逼近 $\delta$。这里对所有传递集合的量化可以直接用集合论语言表达。[Reinhardt](#reinhardt) 的定义则涉及整个宇宙上的类嵌入。
+
+这里沿用无选择公理的背景。图上在此结束大基数的选例，省略号右侧另列[不可计算函数](#bb)。`,
+        links: [['Aguilera–Bagaria–Lücke，定义 5.7', ABL + '#page=33'],
+            ['Cutolo，无选择公理下的相对一致性图', 'https://www.fedoa.unina.it/11570/1/cutolo_raffaella_29.pdf#page=23']]
+    });
+}());

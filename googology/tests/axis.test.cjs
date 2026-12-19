@@ -8,7 +8,7 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const scope = vm.createContext({ katex: require('../lib/katex/katex.min.js') });
 scope.window = scope;
-for (const file of ['markup', 'data-axis', 'entries-classic', 'entries-frontier', 'guide', 'data-code']) {
+for (const file of ['markup', 'data-axis', 'entries-classic', 'entries-frontier', 'entries-theory', 'guide', 'data-code']) {
     const filename = path.join(root, 'js', file + '.js');
     vm.runInContext(fs.readFileSync(filename, 'utf8'), scope, { filename });
 }
@@ -57,6 +57,45 @@ test('PTO is primary and iBLP addresses identify strict initial segments', () =>
     assert.equal(byId.get('bms-limit').sub, 'BMS 极限');
     assert.equal(code['free-return'].source.split('\n').length, 11);
     assert.ok(byId.get('free-return').facts.some(([status]) => status === 'paper'));
+});
+
+test('high theory landmarks, aligned applications and ordered finite endpoints', () => {
+    const x = id => byId.get(id).x;
+    const high = ['z-omega', 'kp-power', 'zfc', 'woodin', 'zfc-i3', 'zfc-i0', 'berkeley'];
+    assert.deepEqual(high.map(x), [6, 7, 8, 9, 10, 11, 12]);
+    for (const id of high) {
+        assert.match(byId.get(id).label, /\\PTO\(/, id);
+        assert.equal(byId.get(id).tier, 0);
+    }
+    for (const [id, theory] of [['loader', 'z-omega'], ['dqdn', 'z-omega'], ['laver-table', 'huge'],
+        ['free-return', 'z-rank'], ['free-return-5', 'z-rank-3'],
+        ['free-return-omega', 'z-rank-union'], ['free-return-successor', 'z-rank-uniform']]) {
+        assert.equal(x(id), x(theory), id);
+        assert.equal(byId.get(id).pos, 'guess', id);
+    }
+    function checkOrder(ids) {
+        ids.slice(1).forEach((id, i) => assert.ok(x(ids[i]) < x(id), id));
+    }
+    checkOrder(['z-omega', 'zermelo', 'z-rank', 'z-rank-3',
+        'z-rank-4', 'z-rank-union', 'z-rank-uniform', 'z-omega-square', 'z-omega-power',
+        'kp-power', 'collection-1', 'collection-2', 'collection-3', 'collection-4', 'zfc']);
+    checkOrder(['huge-1', 'superhuge', 'huge-2', 'blp-25', 'blp-tower', 'j13-gamma16',
+        'j11-kappa3', 'q63', 'q53', 'huge-3', 'q5', 'huge-4', 'huge', 'huge-u1', 'huge-u2',
+        'wa', 'zfc-i3', 'i3-iterable', 'zfc-i2', 'sigma13-embedding', 'zfc-i1', 'zfc-i0',
+        'i0-class', 'ue-sharp', 'reinhardt', 'berkeley', 'bb', 'rayo']);
+    assert.ok(x('berkeley') < axis.gap[0] && axis.gap[1] < x('bb'));
+    assert.ok(x('q5') - x('huge-3') < 0.01);
+    for (const id of ['blp-25', 'blp-tower', 'j13-gamma16', 'j11-kappa3', 'q63', 'q53', 'q5',
+        'lty-1', 'lty', 'free-return', 'free-return-5', 'free-return-omega', 'free-return-successor']) {
+        const e = byId.get(id);
+        assert.equal(e.pos, 'guess', id);
+        assert.equal(e.side, 'down', id);
+        assert.ok(e.tier >= 2 && !e.band, id);
+    }
+    assert.match(code['free-return-w'].source, /return W\(n, \(a-1, n\), A\)/);
+    for (const key of ['free-return', 'free-return-w']) {
+        assert.match(code[key].source, /if B\[j\]\[0\] < r/);
+    }
 });
 
 test('every label, table, fact, program and guide link renders', () => {

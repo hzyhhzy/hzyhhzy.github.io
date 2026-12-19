@@ -11,7 +11,6 @@
     var IBLP = 'https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/';
     var YPTO = 'https://github.com/Phyrion1343/WO-PTO-Lean/blob/b4dc2463930f30eea58652e6055ad94e9380e1be/';
     var LT = 'https://github.com/Rogerhu12/laver-reflection/blob/90b46bfe40481994ea73a3d79de9dd3b9ff8423b/LTF/Transfer/';
-    var NOTES = 'https://arxiv.org/abs/2501.06733';
 
     // ---------- BMS 极限 ----------
     A('bms-limit', 4, 'up', 0, 'ordinal', R`$\PTO(Z_2)$`, {
@@ -260,13 +259,13 @@ $$\PTO(\Pi^2_n\CA)=R(D[n+1]),\qquad n\ge1.$$
         links: [['三阶等号', IBLP + 'lean/ZThree/Equality.lean'], ['全部有限层', IBLP + 'lean/ZThree/AllLevels.lean']]
     });
     A('z-omega', 6, 'up', 0, 'theory', R`$\PTO(Z_\omega)$`, {
-        old: [116], title: R`$\PTO(Z_\omega)$：全部有限阶算术`,
+        old: [116], aliases: ['Zw', 'Zomega'], title: R`$\PTO(Z_\omega)$：全部有限阶算术`,
         body: R`$Z_\omega$ 把所有有限阶的算术合在一起：类型可以任意高，但每个公式只用到有限多阶。
 
-[DQDN](#dqdn) 的比较证明把有限阶算术的可证良序转成类型程序的查询树，得到整个 DQDN 的序型下界。[Loader 数](#loader) 则是用构造演算写出的一个固定程序的数值。`,
+[DQDN](#dqdn) 的比较证明把有限阶算术的可证良序转成类型程序的查询树，得到整个 DQDN 的序型下界。[Loader 数](#loader) 则是用构造演算写出的一个固定程序的数值。三者共用一个刻度，DQDN 的等号仍待证明。`,
         links: [['DQDN 的 Girard／查询桥', COLB + 'research/dqdn/girard-oracle-bridge.zh-CN.md']]
     });
-    A('dqdn', 6.08, 'up', 2, 'notation', 'DQDN', {
+    A('dqdn', 6, 'down', 1, 'notation', 'DQDN', {
         old: [129], pos: 'guess', title: 'DQDN：按需查询图列记号',
         facts: [
             ['proved', R`标准域按字典序良序，且 $\lim(\mathrm{DQDN})\ge\PTO(Z_\omega)$。`],
@@ -282,31 +281,35 @@ $$\PTO(\Pi^2_n\CA)=R(D[n+1]),\qquad n\ge1.$$
         links: [['定义与字典序', COLB + 'notations/DQDN/definition.zh-CN.md'], ['标准域良序证明', COLB + 'proofs/paper/dqdn-well-ordering.zh-CN.md'],
             ['Z_ω 下界', COLB + 'research/dqdn/girard-oracle-bridge.zh-CN.md'], ['小序数的列数', COLB + 'research/dqdn/small-ordinals.zh-CN.md']]
     });
-    A('loader', 5.93, 'down', 1, 'number', 'Loader 数', {
-        old: [117], pos: 'guess', title: R`Loader 数 $D^5(99)$`,
+    A('loader', 6, 'down', 1, 'number', 'Loader 数', {
+        old: [117], prio: 1, pos: 'guess', title: R`Loader 数 $D^5(99)$`,
         body: R`$D$ 是 Ralph Loader 在 2001 年 Bignum Bakeoff 获奖 C 程序中的函数。$D^5(99)$ 是比赛使用的记法，表示以 99 为初始参数嵌套调用五次。函数还会读取全局变量。
 
 每次调用遍历二进制值不超过输入的候选编码，把合法的构造演算项正规化后打包。比赛要求整个 C 程序不超过 512 个非空白字符。
 
-页面以有类型程序作参照，把它放在 $Z_\omega$ 一带。比赛给出的是一个确定的有限整数，没有由此算出 D 在快速增长层级中的精确下标。`,
+页面以有类型程序作参照，把它与 [$Z_\omega$](#z-omega) 和 [DQDN](#dqdn) 对齐。比赛给出的是一个确定的有限整数，没有由此算出 D 在快速增长层级中的精确下标。`,
         links: [['Bignum Bakeoff 结果与 loader.c', 'https://djm.cc/bignum-results.txt']]
     });
-    A('zermelo', 6.36, 'up', 2, 'theory', R`$\PTO(Z)$`, {
+    A('zermelo', 6.08, 'up', 2, 'theory', R`$\PTO(Z)$`, {
         title: R`$\PTO(Z)$ 与 Zermelo 集合论`, search: 'Zermelo 策梅洛 Z集合论',
         body: R`这里的 $Z$ 指有完整分离和正则公理的 Zermelo 集合论，不加替换和选择公理。它和 $Z_2$、$Z_3$、$Z_\omega$ 的下标记法容易混淆，后面三者是不同阶的算术。
 
+$Z$ 能为每个自然数 $n$ 构造自然数集的第 $n$ 次幂集。把这些有限层一次收成一个集合，则需要额外的存在性保证。右侧的 [$V_{\omega+\omega}$](#z-rank) 就提供了这样的保证。图上把 $Z$ 紧挨着 [$Z_\omega$](#z-omega) 画出。
+
 [Free Return](#free-return) 给出一个具体的比较。研究稿证明，$Z$ 中每个可证全的一元程序都被它最终超过。加入替换得到 ZF 后，就能证明 Free Return 对所有输入停机。`,
-        links: [['公理与可证全程序的约定', COLB + 'research/free-return/proof.zh-CN.md']]
+        links: [['McLarty，有限层幂集与收集', 'https://arxiv.org/pdf/1102.1773#page=1'], ['公理与可证全程序的约定', COLB + 'research/free-return/proof.zh-CN.md']]
     });
-    A('free-return', 6.66, 'down', 1, 'func', 'Free Return', {
-        pos: 'guess', title: 'Free Return 的 11 行递归', search: '自由返回 批内编号 Zermelo F(n) F(2) ZF',
+    A('free-return', 6.25, 'down', 3, 'func', R`Free Return $F_4$`, {
+        pos: 'guess', focus: 1800, title: 'Free Return 的 11 行递归与固定高度', aliases: ['Free Return', 'F4', 'F(n,4)', 'Free Return 4'], search: '自由返回 批内编号 Zermelo F(n) F(2) ZF',
         reps: [['默认高度 4', R`$F(0)=1,\quad F(1)=6$`], ['固定输入下界', R`$F(2)>$ [葛立恒数](#graham)（研究稿）`]],
         facts: [
             ['paper', R`对每个在 [Zermelo 集合论](#zermelo) 中可证全的一元数值程序 $g$，都存在 $N_g$，使得 $n\ge N_g$ 时 $F(n)>g(n)$。`],
             ['paper', R`$Z$ 不能证明这个程序全停。ZF 可统一证明任意有限初始高度的版本全停。`],
             ['open', '尚无精确的增长层级。研究稿附有有限复核，全称结论未经形式化验证。']
         ],
-        body: R`一次调用拿着计数器 $n$ 和一张表。它先依次尝试表里所有允许的返回。每次返回都恢复一张旧表，再在右侧接上当前表的副本。副本里一部分引用仍然指向旧表，其余指向副本。
+        body: R`用 $F_H(n)=F(n,H,())$ 表示初始高度为 $H$ 的版本。$H$ 可以是任意正整数，原程序默认取 4。这里先看固定的 4 层，另见 [5 层](#free-return-5) 和 [对角线](#free-return-omega)。
+
+一次调用拿着计数器 $n$ 和一张表。它先依次尝试表里所有允许的返回。每次返回都恢复一张旧表，再在右侧接上当前表的副本。副本里一部分引用仍然指向旧表，其余指向副本。
 
 ## 为什么要给同一批行编号
 
@@ -316,46 +319,79 @@ $$\PTO(\Pi^2_n\CA)=R(D[n+1]),\qquad n\ge1.$$
 
 返回结束后，如果高度为正，就按此时的 $n$ 确定生长次数，每次调用高度减 1。循环内更新 $n$ 不会改变这一次循环的次数。每次调用结束时加 1，所以输出恰好是初值加调用总次数。
 
-把高度设成 1，输入从 0 到 5 时，依次得到 $1,3,5,8,18,168$。回到默认高度 4，仅跟踪第二个生长孩子内部的 64 次高度 2 调用，就足以证明 $F(2)$ 超过葛立恒数。这个固定值的证明和对大输入的最终支配定理相互独立。`,
+把高度设成 1，输入从 0 到 5 时，依次得到 $1,3,5,8,18,168$。回到默认高度 4，仅跟踪第二个生长孩子内部的 64 次高度 2 调用，就足以证明 $F(2)$ 超过葛立恒数。这个固定值的证明和对大输入的最终支配定理相互独立。
+
+## 4 层放在哪里
+
+记 $S_d$ 为 $Z$ 加上直到 $V_{\omega\cdot d}$ 的累积层级序列存在。图上用 [$S_2$](#z-rank) 作 4 层版的参照。初步推导用 [$S_3$](#z-rank-3) 给出全停上界，并尝试把最终支配下界提高到 $S_2$。下界仍依赖对原稿中程序翻译的扩展，这两项加强都待复核。
+
+## 为什么必须限制接回
+
+初始高度任意与接回位置任意是两种不同的改动。若允许在切口右边任意接回，初始高度 2 就能无限走下去。记 $G(n)$ 为生长 $n$ 行，$R(w,i,j)$ 为用第 $w$ 行在第 $i$ 位返回，只接回第 $j$ 位，下标从 0 开始。
+
+先走 $G(4),R(3,1,2),G(1),R(6,0,1),G(1)$。此时表长 12。每轮令 $m$ 为当前表长，依次走以下四步。
+
+- $R(m-1,1,5)$
+- $R(9,1,2)$
+- $R(m+12,2,4)$
+- $R(6,0,1)$
+
+最后两行的来源表始终分别长 7 和 11。记它们的引用映射为 $f,g$。两对共同引用 $x=f(4)=g(1)$、$y=f(2)=g(5)$ 在每轮开始时满足 $x=1,y>1$。四步依次把它们变为 $(12,5),(15,2),(4,9),(1,12)$。表长增加 24，起始条件恢复，可以一直重复。更高的有限初始高度可以先用空批生长降到 2。这个反例针对任意接回版。上面的 11 行程序始终检查出生标记严格下降。`,
         code: ['free-return'],
         links: [['算法、示例及适用范围', COLB + 'research/free-return/README.zh-CN.md'], ['增长和全停证明稿', COLB + 'research/free-return/proof.zh-CN.md'],
-            ['11 行 Python 原程序', COLB + 'research/free-return/F.py'], ['有限复核', COLB + 'research/free-return/check.py']]
+            ['11 行 Python 原程序', COLB + 'research/free-return/F.py'], ['有限复核', COLB + 'research/free-return/check.py'], ['任意接回版的动作定义', COLB + 'research/free-return/arbitrary/step.py']]
     });
-    A('zfc', 7, 'up', 0, 'theory', R`$\PTO(\mathrm{ZFC})$`, {
-        old: [118], title: R`$\PTO(\mathrm{ZFC})$`,
-        body: R`ZFC 是带选择公理的 Zermelo–Fraenkel 集合论。从 [Zermelo 集合论](#zermelo) 加入替换公理得到 ZF，再加入选择公理得到 ZFC。[Free Return](#free-return) 的全停证明用到 ZF。[Laver 表](#laver-table) 的统一周期命题则与更强理论的算术反射有关。`
+    A('free-return-5', 6.35, 'down', 3, 'func', R`$F_5(n)$`, {
+        title: 'Free Return 的 5 层版', pos: 'guess', aliases: ['F5', 'Free Return 5'], focus: 1900,
+        body: R`用与 [4 层版](#free-return) 完全相同的接回规则，只把初始调用改为 $F(n,5,())$。当 $n\ge 1$，第一个生长孩子就是空表的 4 层调用。根退出时还会加 1，所以 $F_5(n)\ge F_4(n)+1$。
+
+## 一般的固定高度
+
+记 $S_d$ 为 $Z$ 加上直到 $V_{\omega\cdot d}$ 的层级序列存在。对固定 $H\ge 4$，这次估计用 $S_{H-1}$ 证明全停，候选下界是逐个最终超过 $S_{H-2}$ 的可证全程序。因此图中用 [$S_3$](#z-rank-3) 作 5 层版的参照，[$S_4$](#z-rank-4) 是候选全停上界。
+
+上界的思路是把最底层用自然数度量，第一批出生的最高层按有限编号展开。中间各层的引用可以按标记 $(k,j)$ 逐层赋值，每个物理高度只需一段长度为 $\omega$ 的秩。下界需要把这些层重新解释成程序可操作的名字。两边的加强都属于待核查的推导，尚无精确的快速增长层级下标。`,
+        code: ['free-return'], links: [['11 行程序与全停证明稿', COLB + 'research/free-return/proof.zh-CN.md']]
     });
-    A('huge', 7.34, 'up', 2, 'theory', R`$\PTO(T_H)$`, {
-        search: 'n-huge huge TH WA0 Wholeness 反射 Laver 大基数',
-        title: R`$T_H$ 与各有限级的 huge 基数`,
-        body: R`从 ZFC 开始，对每个外部正整数 $n$ 各加一条公理“存在一个 $n$-huge 基数”，得到理论 $T_H$。各条公理可以用不同的基数作见证。
+    A('free-return-omega', 6.55, 'down', 3, 'func', R`$W_\omega(n)$`, {
+        pos: 'guess', title: 'Free Return 的对角线与高度 ω', aliases: ['Wω', 'W_omega', 'F(n,n)', 'diagonal', 'next_diagonal', 'F(n,n+1)', 'Free Return ω'], focus: 1950,
+        facts: [
+            ['proved', R`$W_\omega(n)=F_n(n)=F(n,n,())$，包括输入 0。`],
+            ['paper', R`ZF 有一份覆盖全部有限初始高度和输入的全停证明，因此这条对角线也全停。`]
+        ],
+        body: R`用整数对 $(a,b)$ 表示高度 $\omega\cdot a+b$。当 $a>0$ 且 $b=0$ 时，直接把高度换成 $(a-1,n)$，计数器和表都不变，也不额外加 1。故从 $(1,0)$ 开始，第一步就到 $(0,n)$。有限高度的每一步都和原程序相同。
 
-[有限 Laver 表](#laver-table) 的首行周期无界，等价于 $T_H$ 的统一算术 $\Sigma^0_1$ 反射原理。这个原理说，只要 $T_H$ 证明了某个 $\Sigma^0_1$ 算术句，该句就是真的。例如它证明某个程序停机，就确实存在一次有限的停机计算。
+对空表和正输入，每多一层，沿第一个生长孩子走就能回到原来的调用，退出时至少多加 1。因此对每个固定 $H$，只要 $n>H$ 就有
 
-图上用 $\PTO(T_H)$ 标出作为比较基准的理论。反射原理给出了周期命题的逻辑强度，$q(n)$ 在快速增长层级中的精确下标仍需另外研究。`,
-        links: [['Hu，Classical Laver tables and the Wholeness Axiom', 'https://hexagonmath.org/2612.03816v1'], ['等价定理', LT + 'Equivalence.lean']]
+$$F_H(n)<W_\omega(n)<F_{n+1}(n).$$
+
+设 $D(n)=F_n(n)$。对 $n\ge 1$，另一条对角线 $F_{n+1}(n)$ 严格夹在 $D(n)$ 与 $D(n+1)$ 之间。将初始高度增加 1 给出左边的不等式，固定高度把输入增加 1 给出右边的不等式。
+
+图上用[所有有限段的并理论](#z-rank-union) 作这条对角线的参照。按初步推导，每个固定 $H$ 只需有限多段。处理全部 $H$ 时则[统一要求每个有限段都存在](#z-rank-uniform)。这个候选上界比直接用 ZF 具体，仍待复核。一次性得到整个 [$V_{\omega^2}$](#z-omega-square) 是更宽松的上界。
+
+下一种变化是从 [$\omega+1$](#free-return-successor) 开始。`,
+        code: ['free-return-w', 'free-return'], links: [['原稿中的有限高度与另一条对角线', COLB + 'research/free-return/README.zh-CN.md']]
     });
-    A('zfc-i3', 7.5, 'up', 2, 'theory', R`$\PTO(\mathrm{ZFC}+I_3)$`, {
-        title: R`$\PTO(\mathrm{ZFC}+I_3)$`,
-        body: R`$I_3$ 假设存在非平凡的初等嵌入 $j:V_\lambda\to V_\lambda$，属于最强的一批大基数公理。
+    A('free-return-successor', 6.62, 'down', 3, 'func', R`$W_{\omega+1}(n)$`, {
+        pos: 'guess', title: 'Free Return 在 ω 的后继层', aliases: ['Wω+1', 'W_omega+1', 'Free Return ω+1'], focus: 2100,
+        body: R`高度从 $(1,1)$ 开始。输入为正时，根的第一个生长孩子以空表进入 $(1,0)$，这时得到 [$W_\omega(n)$](#free-return-omega)。从第二个孩子起，进入极限步时使用的是当时的计数器，表里也已有上一轮生成的行。
 
-Laver 从 $I_3$ 推出了[首行周期无界](#laver-table)。Hu 的反射定理进一步说明，在 PA 中这个周期命题已经等价于 [$T_H$](#huge) 的统一算术 $\Sigma^0_1$ 反射。证明周期无界的充分条件与周期函数的增长速度需要分别考察。`,
-        links: [['Notes on Laver Tables', NOTES], ['Laver 表与反射', 'https://hexagonmath.org/2612.03816v1']]
-    });
-    A('zfc-i0', 8, 'up', 0, 'theory', R`$\PTO(\mathrm{ZFC}+I_0)$`, {
-        old: [119], title: R`$\PTO(\mathrm{ZFC}+I_0)$`,
-        body: R`$I_0$ 假设存在非平凡的初等嵌入 $j:L(V_{\lambda+1})\to L(V_{\lambda+1})$，临界点小于 $\lambda$。它比 $I_3$ 更强，是目前还没有被证明不相容的最强大基数公理之一。
+$F(n,n+1)$ 则只在一开始把有限高度定成 $n+1$。$W_{\omega+1}$ 每次遇到极限都可以按照新的计数器重选高度，两个定义不能互换。
 
-可计算的增长到这里已经很难再找到有意义的路标。主轴经过省略号，转入不可计算的函数。`
+令 $D(n)=F_n(n)$。按保留原表不会削弱空表调用的比较推导，每个生长孩子至少完成一次 $D$，所以候选下界为
+
+$$W_{\omega+1}(n)\ge D^{\circ n}(n)+1.$$
+
+例如 $D(1)=3$，$W_{\omega+1}(1)=4$。输入 2 时，右边就包含 $D(D(2))$。这条推导和用 [$Z+V_{\omega^2}$](#z-omega-square) 证明全停的上界都待独立核查。`,
+        code: ['free-return-w'], links: [['有限高度的原程序', COLB + 'research/free-return/F.py']]
     });
 
     // ---------- 不可计算段 ----------
-    A('bb', 9.15, 'up', 0, 'func', R`$\BB(n)$`, {
+    A('bb', 13, 'up', 0, 'func', R`$\BB(n)$`, {
         old: [121], title: R`忙碌海狸 $\BB(n)$`,
         body: R`从全空纸带开始，考虑所有恰有 $n$ 个非停机状态、使用两种符号的确定型图灵机。在最终停机的机器中，取停机前运行步数的最大值，就是 $\BB(n)$。每个值都是有限的，整个函数不可计算。`,
         links: [['Champions：各状态数的纪录机器与已知步数', 'https://wiki.bbchallenge.org/wiki/Champions']]
     });
-    A('golf', 9.15, 'down', 3, 'topic', '大数高尔夫', {
+    A('golf', 13, 'down', 3, 'topic', '大数高尔夫', {
         old: [131], title: '大数高尔夫：有限长度的程序最多能输出多大',
         body: R`用尽可能短的程序输出尽可能大的数。2001 年的 Bignum Bakeoff 把 C 程序限制在 512 个非空白字符内，[Loader 数](#loader)就出自那场比赛。
 
@@ -364,7 +400,7 @@ Laver 从 $I_3$ 推出了[首行周期无界](#laver-table)。Hu 的反射定理
 现实里的高尔夫比的是在可计算的范围内能走多远。本页收了一个例子：[SRD](#srd) 词条里的 226 字符程序。`,
         links: [['Bignum Bakeoff 档案', 'https://www.djm.cc/dmoews.html'], ['Busy beavers and Kolmogorov complexity', 'https://arxiv.org/abs/1703.05170']]
     });
-    A('rayo', 9.95, 'up', 0, 'func', R`$\mathrm{Rayo}(n)$`, {
+    A('rayo', 14, 'up', 0, 'func', R`$\mathrm{Rayo}(n)$`, {
         old: [122], title: R`拉约函数 $\mathrm{Rayo}(n)$`,
         body: R`固定一阶集合论的语言和符号计数。考虑使用少于 $n$ 个符号、只有一个自由变量、且在预定解释中恰好定义一个自然数的公式。比这些自然数都大的最小自然数，便是这个约定下的 $\mathrm{Rayo}(n)$。
 
@@ -457,21 +493,78 @@ $0301$ 还在 $02$ 和 $0302$ 之间。对所有 $n\ge1$，从 $030$ 取第 $n+1
             ['指定版本的 modify 与 cut 次数', LAVER + '/blob/main/laver_table_lower_bounds/03-iblp-modify.zh-CN.md'],
             ['Qi 的记号沿革与 Y 对照表', 'https://github.com/QiRenrui/basic-laver-pattern/blob/main/laver-tables-background.md'], ['在 NER 里展开', NER]]
     });
-    A('j13-gamma16', 7.14, 'down', 3, 'number', R`$J_{13}(\gamma_{16})$`, {
-        pos: 'guess', title: R`$J_{13}(\gamma_{16})$ 的临界点下标`,
-        facts: [
-            ['cond', R`在 $\mathrm{ZFC}+I_3$ 下，$J_{13}(\gamma_{16})$ 在递增临界点列中的下标严格小于 [$q(5)$](#q5)，且严格大于 $F_{\varepsilon_{\lim(\mathrm{BMS})+1}}(6)$，其中 $F$ 采用下界证明中的快速增长层级。`]
-        ],
-        body: R`把一个 $I_3$ 初等嵌入生成的临界点从小到大编号，从 $\gamma_0$ 开始。$J_{13}(\gamma_{16})$ 是把这个嵌入的第 13 个左幂作用在编号 16 的临界点上。所得临界点的下标是一个自然数。上面的比较用这个自然数和 Laver 表首次出现首行周期 32 的表阶相比。
+    // ---------- Laver 表中早于首行周期 32 的端点 ----------
+    var endpoints = LAVER + '/blob/main/endpoints/README.zh-CN.md';
+    var dj = 'https://arxiv.org/pdf/math/9209202#page=33';
+    var comparison = R`固定一个 [$I_3$](#zfc-i3) 嵌入 $j$。把生成的临界点从 $\gamma_0$ 开始递增编号，记 $\kappa_i=j^i(\gamma_0)$，$J_1=j$，$J_{a+1}=J_a(j)$。嵌入之间的括号表示作用运算。
 
-另一个下界用到一份具体的 25 行基本 Laver 模式。在 $I_3$ 下可在较低的临界点实现这份模式，于是 $q(5)$ 大于 2 的一个幂，指数是 Qi 的基本 Laver 模式递归函数在该模式和输入 8 处的值。
+若 $J_a(\gamma_t)=\gamma_s$，则第 $a$ 行周期首次达到 $2^{t+1}$ 的表阶为 $s+1$。图中比较的是这些有限下标和表阶。它们在 2-huge 与 3-huge 之间的位置是估计。`;
+    A('blp-25', 9.725, 'down', 4, 'number', R`$b(\kappa_2)$`, {
+        pos: 'guess', focus: 12500, title: '25 行基本 Laver 模式的端点', search: 'BLP 25 b(k2)',
+        body: R`令 $b=(J_{11}(J_3))(J_7)$，写 $b(\kappa_2)=\gamma_r$。在这个端点能实现一份 25 行的基本 Laver 模式 $P_{25}$。用 Qi 的递归函数 $f$ 表示，就有
 
-类似的较低位置有精确值。在 $I_3$ 下，$J_{11}(\gamma_3)=\gamma_{2^{2048}}$。对应的有限表中，第 11 行第 8 列第一次非零的阶数为 $2^{2048}+1$。这项结果有 Lean 形式化。`,
-        links: [['临界点比较', LAVER + '/blob/main/endpoints/README.zh-CN.md'], ['第 11 行第 8 列的精确值', LAVER + '/blob/main/exact-values/j11-gamma3/README.md'], ['25 行 BLP 的证明', LAVER + '/blob/main/laver_table_lower_bounds/lower_endpoints/blp.md']]
+$$r\ge 2^{f(P_{25},8)}.$$
+
+沿同一个 $b$ 把输入换成 $\gamma_3$，就到达[下一个端点](#blp-tower)。
+
+` + comparison,
+        links: [['25 行模式与下标', LAVER + '/blob/main/laver_table_lower_bounds/lower_endpoints/blp.zh-CN.md'], ['端点次序', endpoints]]
     });
-    A('q5', 7.23, 'down', 2, 'number', R`$q(5)$`, {
-        old: [112], pos: 'guess', title: R`$q(5)$：Laver 表首行周期首次达到 32 的表阶`,
+    A('blp-tower', 9.731, 'down', 4, 'number', R`$b(\gamma_3)$`, {
+        pos: 'guess', focus: 12500, title: 'BMS 指数塔下界的端点', search: 'BLP BMS 塔 b(gamma3)',
+        body: R`令 $b=(J_{11}(J_3))(J_7)$。写 $b(\gamma_3)=\gamma_s$，则按下界证明中的基本列有
+
+$$s>F_{\varepsilon_{\lim(\mathrm{BMS})+1}}(6).$$
+
+这条下界已经在这里取得。在 $I_3$ 下，[$b(\kappa_2)$](#blp-25) 更小，而 [$J_{13}(\gamma_{16})$](#j13-gamma16) 更大。
+
+` + comparison,
+        links: [['塔下界证明', LAVER + '/blob/main/laver_table_lower_bounds/lower_endpoints/bms.zh-CN.md'], ['端点次序', endpoints]]
+    });
+    A('j13-gamma16', 9.737, 'down', 3, 'number', R`$J_{13}(\gamma_{16})$`, {
+        pos: 'guess', focus: 11000, title: R`$J_{13}(\gamma_{16})$ 的临界点下标`, aliases: ['q(13,17)', 'j13y16'],
         facts: [
+            ['cond', R`在 $I_3$ 下写 $J_{13}(\gamma_{16})=\gamma_h$，则 $h=q(13,17)-1$。这个下标大于 [$b(\gamma_3)$](#blp-tower) 的下标，小于 [$J_{11}(\kappa_3)$](#j11-kappa3) 的下标。`]
+        ],
+        body: R`第 13 行的周期首次达到 $2^{17}$ 时，第 $65536$ 列首次非零。这一阶减一，就是标题所示临界点的编号。再往右，[$q(6,3)$](#q63) 和 [$q(5)$](#q5) 都更大。
+
+` + comparison,
+        links: [['端点次序', endpoints], ['共同入口，式 (4)', LAVER + '/blob/main/laver_table_lower_bounds/lower_endpoints/endpoints.zh-CN.md']]
+    });
+    A('j11-kappa3', 9.743, 'down', 4, 'number', R`$J_{11}(\kappa_3)$`, {
+        pos: 'guess', focus: 12500, title: R`$J_{11}(\kappa_3)$ 与第 11 行第 16 列`, aliases: ['q(11,5)'],
+        body: R`$\kappa_3=\gamma_4$，所以这个端点的下标为 $q(11,5)-1$。在 $I_3$ 下，它介于 [$J_{13}(\gamma_{16})$](#j13-gamma16) 和 $J_6(\kappa_2)$ 的下标之间。
+
+把第 16 列换成第 8 列，会得到一个已算出的精确值。$J_{11}(\gamma_3)=\gamma_{2^{2048}}$，相应的表项首次非零在第 $2^{2048}+1$ 阶。
+
+` + comparison,
+        links: [['第 11 行第 8 列', LAVER + '/blob/main/exact-values/j11-gamma3/README.md'], ['Dougherty 的次序表', 'https://arxiv.org/pdf/math/9205202#page=24']]
+    });
+    A('q63', 9.749, 'down', 3, 'number', R`$q(6,3)$`, {
+        pos: 'guess', focus: 10500, title: '第 6 行周期首次达到 8 的表阶', aliases: ['J6(k2)', 'J6(κ2)'],
+        body: R`第 6 行第 4 列首次非零时，表阶正好是 $q(6,3)$。在 $I_3$ 下，写 $J_6(\kappa_2)=\gamma_f$，则 $q(6,3)=f+1$。
+
+只要首行周期能达到 32，有限表本身就能给出
+
+$$q(6,3)<q(6,4)=q(5,3)<q(5).$$
+
+这是因为 $5\star1=6$，用左自分配律将第 5 行的作用传到第 6 行，得到 $J_6(\gamma_3)=J_5(\gamma_2)$ 所对应的有限表恒等式。因此 [4-huge](#huge-4) 也足以保证 $q(6,3)$ 存在。
+
+` + comparison,
+        links: [['第 6 行与第 13 行的下标比较', LAVER + '/blob/main/busy-beaver/row6-25x2/proof.zh-CN.md'], ['高段的端点比较', endpoints], ['逐级结论', dj]]
+    });
+    A('q53', 9.755, 'down', 4, 'number', R`$q(5,3)$`, {
+        pos: 'guess', focus: 11000, title: '第 5 行周期首次达到 8 的表阶', aliases: ['J5(k2)', 'J5(κ2)'],
+        body: R`第 5 行的周期首次达到 8 时，第 6 行的周期恰好首次达到 16。在 $I_3$ 下，$J_5(\kappa_2)$ 的下标就是 $q(5,3)-1$。第 5 行再翻倍到周期 16 时，就到了首行周期为 32 的 [$q(5)$](#q5)。
+
+` + comparison,
+        links: [['第 5 行与首行的关系', endpoints], ['临界点次序', 'https://arxiv.org/pdf/math/9205202#page=24']]
+    });
+    A('q5', 9.765, 'down', 2, 'number', R`$q(5)$`, {
+        old: [112], focus: 8400, prio: 3, pos: 'guess', title: R`$q(5)$ 与首行周期 32`,
+        facts: [
+            ['cond', R`ZFC 加上存在 [4-huge 基数](#huge-4) 就能证明 $q(5)$ 存在。`],
+            ['est', R`图上暂放在 [3-huge](#huge-3) 旁。这个位置不表示已经找到最弱的存在性假设。`],
             ['lean', R`若首行周期能达到 32，$q(5)$ 就严格超过下述符号预算内所有最小见证的最大值。`],
             ['lean', R`若 Laver 表首行周期能达到 32，则首次达到 32 的表阶 $q(5)>F_{\lim(\mathrm{BMS})+\omega+1}(3)$。这里 $F$ 沿用证明中的快速增长层级，后继步的迭代次数比输入大 1。`],
             ['cond', R`在 $\mathrm{ZFC}+I_3$ 下，$q(5)$ 严格大于 [$J_{13}(\gamma_{16})$](#j13-gamma16) 在递增临界点列中的下标，而这个下标又严格大于 $F_{\varepsilon_{\lim(\mathrm{BMS})+1}}(6)$。`],
@@ -479,23 +572,27 @@ $0301$ 还在 $02$ 和 $0302$ 之间。对所有 $n\ge1$，从 $030$ 取第 $n+1
         ],
         body: R`在一系列规模依次为 $1,2,4,8,\ldots$ 的 [Laver 表](#laver-table)中，首行周期首次达到 $1,2,4,8,16$ 的表阶依次是 $0,2,3,5,9$。首次达到 32 的那一阶就是 $q(5)$，对应的表有 $2^{q(5)}$ 个元素。该阶的确切数值仍未知。
 
-在 $I_3$ 下，首行周期无界，所以 $q(5)$ 存在。若找到一张这样的表，便能用有限算术核验它。证明存在这样一张表和证明所有周期都能达到，是两个不同的问题。
+## 为什么 4-huge 就够了
+
+在表中把最后一个元素记作 0。令 $u_0=1$，$u_{k+1}=1\star u_k$。Dougherty–Jech 的逐级结论说，存在一个 $k$-huge 基数，就有某一阶的 $u_k$ 非零。
+
+$u_3$ 首次非零在第 5 阶，此时值为 16。以后各阶投影到这阶都等于 16，所以它的二进赋值一直是 4。于是 $u_4=1\star u_3$ 非零，恰好要求首行周期大于 16。取 $k=4$ 即得所需的存在性。要一次证明所有周期都能达到，则是 [LT 命题](#laver-table)。
 
 ## 用短证明给出下界
 
 取 $T$ 为 ZFC 加上“存在真类多个 1-superhuge 基数”。采用 Goucher 形式化中固定的 Hilbert 证明编码，考虑所有能用至多 $f_{\varepsilon_0}(120)$ 个符号在 $T$ 中证明的句子 $\exists n\,\delta(n)$，其中 $\delta$ 只含有界算术量词。
 
-只要 $q(5)$ 存在，每个这样的句子都有标准自然数见证。对每句只取最小见证，再取这些数的最大值，仍严格小于 $q(5)$。证明保留了符号数限制，无需另外假定 $T$ 一致。
+只要 $q(5)$ 存在，每个这样的句子都有标准自然数见证。对每句只取最小见证，再取这些数的最大值，仍严格小于 $q(5)$。证明保留了符号数限制，无需另外假定 $T$ 一致。这里比较的是固定预算内的自然数见证，4-huge 给出的则是存在性证明。两者不能直接拼成 PTO 的双边不等式。
 
 ## 其他行的估计
 
-沿用 $q(a,b)$ 表示第 $a$ 行的周期首次达到 $2^b$ 的表阶。在 $I_3$ 下有 $q(17,4)>q(q(q(5)))$。
+沿用 $q(a,b)$ 表示第 $a$ 行的周期首次达到 $2^b$ 的表阶。第 6 行和第 5 行给出更小的阈值 [$q(6,3)$](#q63) 和 [$q(5,3)$](#q53)。在 $I_3$ 下有 $q(17,4)>q(q(q(5)))$。
 
 对第 $m$ 阶表，把表项编号为模 $2^m$ 的余数。如果第 11 行第 16 列非零，它的二进赋值严格介于 $F_{\lim(\mathrm{BMS})+1}(120)$ 与 $m$ 之间。二进赋值指这个整数能被 2 连续整除多少次。这个界也已形式化。`,
-        links: [['证明编码与符号预算', 'https://github.com/apgoucher/q5_bounds'], ['见证下界定理', 'https://github.com/apgoucher/q5_bounds/blob/4997b0cf25f2ae8cf2633c07cab80b379aacd09c/Q5Bounds.lean'], ['有限表证明', LAVER + '/blob/main/q5/README.md']]
+        links: [['Dougherty–Jech，第 9 节', dj], ['证明编码与符号预算', 'https://github.com/apgoucher/q5_bounds'], ['见证下界定理', 'https://github.com/apgoucher/q5_bounds/blob/4997b0cf25f2ae8cf2633c07cab80b379aacd09c/Q5Bounds.lean'], ['有限表证明', LAVER + '/blob/main/q5/README.md']]
     });
-    A('laver-table', 7.39, 'down', 1, 'func', 'Laver Table', {
-        old: [113], search: 'Laver表 有限表 LT 反射 q(n) WHOLENESS WA0', pos: 'guess', title: 'Laver Table 与首行周期',
+    A('laver-table', 9.82, 'down', 1, 'func', 'Laver Table', {
+        old: [113], focus: 3200, search: 'Laver表 有限表 LT 反射 q(n) WHOLENESS WA0', pos: 'guess', title: 'Laver Table 与首行周期',
         facts: [
             ['proved', R`首行周期第一次达到 $1,2,4,8,16$ 时，表阶依次为 $0,2,3,5,9$。`],
             ['cond', R`在 $I_3$ 下，首行周期无界，所以对每个自然数 $n$，都有一张表的首行周期达到 $2^n$（Laver）。`],
@@ -518,29 +615,35 @@ $$a\star(b+1)=(a\star b)\star(a+1)\quad(a,b<2^k).$$
 
 $\mathrm{PA}\vdash \mathrm{LT}\ \longleftrightarrow\ \mathrm{RFN}^{\mathrm{arith}}_{\Sigma^0_1}(T_H).$
 
-如果 $T_H$ 一致，它就无法证明首行周期无界。另一方面，[$I_3$](#zfc-i3) 足以证明该命题。图上把 Laver 表放在 $T_H$ 附近，依据是这个反射定理。它没有给出 $q$ 的精确 FGH 下标，也不能直接推出固定输入 [$q(5)$](#q5) 的大小或 [LTY](#lty) 的序型。`,
+如果 $T_H$ 一致，它就无法证明首行周期无界。另一方面，[$I_3$](#zfc-i3) 足以证明该命题。依据这个反射定理，图上把 Laver 表和 [$T_H$](#huge) 对齐。它没有给出 $q$ 的精确 FGH 下标，也不能直接推出固定输入 [$q(5)$](#q5) 的大小或 [LTY](#lty) 的序型。`,
         code: ['laver'],
         links: [['Hu 的论文', 'https://hexagonmath.org/2612.03816v1'], ['反射等价', LT + 'Equivalence.lean'], ['增长定理', LT + 'Growth.lean'],
             ['首行周期与第 16 列', LAVER + '/blob/main/q5/README.zh-CN.md'], ['Laver Table 结果总览', LAVER], ['Dougherty，Critical points…II', 'https://arxiv.org/abs/math/9503204'], ['Biane，Laver tables and combinatorics', 'https://arxiv.org/abs/1810.00548']]
     });
-    A('lty', 7.66, 'down', 2, 'notation', 'LTY', {
-        old: [114], pos: 'guess', search: '洛天依 Laver Table yarn', title: 'LTY：Laver Table yarn',
-        body: R`Renrui Qi 的 LTY 把一列初等嵌入所生成的临界点放在一起。整数对 $(i,r)$ 命名第 $i$ 个嵌入产生的第 $r$ 个临界点。按临界点的实际大小比较；不同整数对可能指向同一点，所以先得到良预序，识别同值的名字后得到良序。
+    A('lty-1', 9.98, 'down', 3, 'notation', R`$\mathrm{LTY}_1$`, {
+        aliases: ['LTY1'], search: '洛天依 Laver Table yarn', pos: 'guess', focus: 4300,
+        title: R`$\mathrm{LTY}_1$ 与嵌入序列`,
+        facts: [
+            ['cond', R`Qi 的命题 4.8 在 [$I_2$](#zfc-i2) 下给出所需的嵌入序列。`],
+            ['est', R`按迭代直极限的比较推导，[$\mathrm{I3}_1$](#i3-iterable) 可能已经足以证明第一层良基。这一步仍待复核。`],
+            ['open', R`能否把良基性直接降到 [$I_3$](#zfc-i3) 下证明？图上暂放在 $I_3$ 左侧。`]
+        ],
+        body: R`取一列递增的嵌入。整数对 $(i,r)$ 指向第 $i$ 个嵌入生成的第 $r$ 个临界点。同一个临界点可以有多个名字，按临界点大小比较得到良预序，把同值的名字合并就得到良序。
 
-《Notes on Laver Tables》定理 4.3 证明，每给定一条满足其可计算性条件的递增嵌入序列，其临界点并集的序型就是可计算序数。命题 4.8 在 $I_2$ 下构造满足特定递推关系的一条序列。这里用来构造嵌入序列的公理并不直接给出 LTY 与 $\PTO(\mathrm{ZFC}+I_3)$ 的严格序型比较。`,
-        links: [['Qi，Notes on Laver Tables，第 4 节', 'https://arxiv.org/html/2501.06733v5#S4']]
+在第一层，Qi 对相邻的嵌入提出递推条件。给定 $(i,r)$ 且 $r>0$，先在下一行找到同一个点的名字 $(i+1,c)$，再退到 $(i+1,c-1)$。每次都严格下降，良基性就能保证论文定义 4.13 的程序停机。
+
+尝试降低假设时，可以只看各行之间的过渡。令 $j^{(1)}=j$，$j^{(i+1)}=j(j^{(i)})$，括号表示嵌入间的作用运算。把第 $i$ 行的临界点搬到下一行，恰好是将 $j^{(i)}$ 限制在这些临界点上。如果第一次 $\omega$ 直极限良基，商序就可以嵌入该极限中的序数。这项附加假设比单独的 $I_3$ 强。
+
+[一般的 LTY](#lty) 还要递归构造多层序列。`,
+        links: [['Andretta–Dimonte，第一次直极限', 'https://arxiv.org/pdf/1712.03877#page=9'], ['Qi，命题 4.8 与定义 4.13', 'https://arxiv.org/html/2501.06733v5#S4']]
     });
+    A('lty', 10.02, 'down', 2, 'notation', R`$\mathrm{LTY}_n$`, {
+        old: [114], aliases: ['LTY', 'LTYn'], pos: 'guess', focus: 4300, search: '洛天依 Laver Table yarn', title: 'LTY 与多个 Laver 表的临界点',
+        body: R`Renrui Qi 的 Laver Table Yarn 把不同嵌入产生的临界点放在一起。《Notes on Laver Tables》定理 4.3 证明，对于每条满足文中可计算性条件的递增嵌入序列，临界点并集的序型是可计算序数。
 
-    // ---------- 有限组合原理 ----------
-    A('friedman-finite', 7.08, 'up', 2, 'topic', 'Friedman 的有限组合原理', {
-        old: [120], pos: 'guess',
-        body: R`Harvey Friedman 一直在找这样的命题：说的是有限的、组合的东西，证明却必须用到大基数。除了树和图的坏序列，主要方向还有有限函数的回归性质、布尔关系理论，以及序不变图里的自由集和极大团。
+定义 4.14 的一般构造从一个 $\Sigma^1_{2n}$ 初等嵌入出发，逐层产生新的序列。[$n=1$](#lty-1) 用到 $I_2$，更高层的原始构造使用了更强的假设。
 
-“序不变”是说一个关系只取决于各坐标的相对大小。给这类看起来很朴素的关系加上有限选择、平移或极大性的要求，就能得到与强集合论公理等价的命题，相应的有限界又是新的大数来源。
-
-这些原理使用的假设各不相同。图上把它们放在大基数一带，具体强度须按每个原理的陈述分别判断。`,
-        links: [['Finite functions and the necessary use of large cardinals', 'https://arxiv.org/abs/math/9811187'],
-            ['Boolean Relation Theory and Incompleteness', 'https://u.osu.edu/friedman.8/foundational-adventures/boolean-relation-theory-book/'],
-            ['Order Invariant Graphs and Incompleteness', 'https://fomarchive.ugent.be/2014-July/018027.html']]
+这里把高层标在 [$I_3$](#zfc-i3) 旁。构造嵌入、证明给定的递归关系良基、比较所得序型与 $\PTO(\mathrm{ZFC}+I_3)$，是三个需要分别论证的问题。图上左右位置不预设最后一个问题的答案。`,
+        links: [['Qi，定理 4.3 与定义 4.14', 'https://arxiv.org/html/2501.06733v5#S4'], ['论文中的问题', 'https://arxiv.org/html/2501.06733v5#S5']]
     });
 }());

@@ -20,7 +20,7 @@
     const drawer = $('#drawer'), dBody = $('#d-body'), minimap = $('#minimap');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const ROW = 38, ROW0 = 14, LH = 30, GAP = 8, PAD = 30, K_MAX = 9000;
+    const ROW = 38, ROW0 = 14, LH = 30, GAP = 8, PAD = 30, K_MAX = 24000;
     // 各档词条开始显示所需的缩放（像素／格）。0 是主轴地标，1 是特别有名的几个，
     // 较宽的视图会提前显示第二档的 PTO 标签。
     const TIER_K = [0, 0, 260, 620, 1400];
@@ -104,7 +104,7 @@
             : items;
         for (const it of order) {
             it.row = 0;
-            const showTheory = it.tier === 2 && it.e.label.includes('\\PTO') && view.k >= 100 && bottom > 440;
+            const showTheory = it.tier === 2 && !it.e.focus && it.e.label.includes('\\PTO') && view.k >= 100 && bottom > 440;
             if (!showTheory && it.e.id !== view.sel && view.k < TIER_K[it.tier]) { continue; }
             const px = X(it.e.x);
             if (px < 0 || px > width) { continue; }
@@ -171,6 +171,7 @@
 
         // 标记：显示了标签的词条画成圆点，收起的词条画成刻度。
         const stems = [], marks = [], points = new Map();
+        const selectedX = byId.get(view.sel)?.x;
         entries.forEach(e => {
             const px = X(e.x);
             if (px < -40 || px > W + 40) { return; }
@@ -181,13 +182,14 @@
                 stems.push('<line class="stem' + (sel ? ' sel' : '') + (e.tier === 0 && !it.sub ? ' lm ' + zc : '') + '" x1="' + f1(px) + '" y1="' + f1(y + (up ? -4 : 4)) +
                     '" x2="' + f1(lx) + '" y2="' + f1(up ? it.top + LH : it.top) + '"/>');
             });
-            // 同坐标的词条共用一个刻度。选中项优先，其次是可见的主地标。
-            const rank = (sel ? 100 : 0) + (e.item.row ? 10 : 0) - e.tier;
+            // 同坐标只画一个刻度。点归上方可见的 PTO，选中下方对照时也保留理论刻度。
+            const primary = e.item.row && e.label.includes('\\PTO');
+            const rank = (primary ? 200 : 0) + (sel ? 100 : 0) + (e.item.row ? 10 : 0) - e.tier;
             if (!points.has(e.x) || rank > points.get(e.x).rank) { points.set(e.x, { e, rank }); }
         });
         const pins = [];
         for (const { e } of points.values()) {
-            const px = X(e.x), y = y0, sel = e.id === view.sel, zc = zoneClass(e);
+            const px = X(e.x), y = y0, sel = e.x === selectedX, zc = zoneClass(e);
             const title = '<title>' + M.esc(e.plain) + '</title>';
             if (e.item.row || (e.subItem && e.subItem.row) || e.tier === 0) {
                 pins.push({ priority: sel ? -1 : e.tier, html: '<circle class="mk hit t' + e.tier + ' ' + zc + (e.pos === 'guess' ? ' guess' : '') + (sel ? ' sel' : '') + '" data-id="' + e.id +
@@ -214,9 +216,11 @@
         AX.stages.forEach(st => parts.push('<div class="mm-stage" style="left:' + f1(mmX(st.from) + 3) + 'px;width:' +
             f1(mmX(st.to) - mmX(st.from) - 6) + 'px">' + st.name + '</div>'));
         seg('a', 0, AX.theoryStart); seg('b', AX.theoryStart, AX.gap[0]); seg('c', AX.gap[1], AX.end);
+        const compact = mm.w < 430 ? { 'kp-power': 'KPᴾ', zfc: 'ZF' } :
+            mm.w >= 920 ? { woodin: 'Woodin', berkeley: 'Berkeley' } : {};
         AX.marks.forEach(([id, short]) => {
             const e = byId.get(id), x = f1(mmX(e.x));
-            const text = mm.w >= 1030 ? M.inline(e.label) : M.esc(short);
+            const text = mm.w >= 1900 ? M.inline(e.label) : M.esc(compact[id] || short);
             parts.push('<div class="mm-mark" style="left:' + x + 'px"></div><div class="mm-label" style="left:' +
                 x + 'px">' + text + '</div>');
         });
@@ -343,7 +347,7 @@
         const nb = neighbours(e);
         showDrawer(whereOf(e), entryHtml(e), nb[0], nb[1]);
         if (!quiet) { history.replaceState(null, '', '#' + id); }
-        const px = X(e.x), k = Math.max(view.k, TIER_K[e.tier] * 1.25, narrow() ? 155 : 0);
+        const px = X(e.x), k = Math.max(view.k, TIER_K[e.tier] * 1.25, e.focus || 0, narrow() ? 155 : 0);
         if (k > view.k * 1.01 || px < 90 || px > effW() - 90) { flyTo(e.x, k); } else { clampView(); schedule(); }
     }
 
