@@ -80,8 +80,11 @@ test('common notation labels stand out and share a position with their PTO', () 
     for (const e of free) {
         assert.equal(e.side, 'down');
         assert.equal(labelType(e), 'ordinal');
+        assert.equal(e.tier, byId.get('blbms').tier);
+        assert.equal(e.focus, byId.get('blbms').focus);
     }
-    for (const id of ['free-return', 'free-return-omega', 'dqdn', 'lty', 'lty-1']) {
+    assert.equal(byId.get('z-rank-union').tier, byId.get('free-return-omega').tier);
+    for (const id of ['dqdn', 'lty', 'lty-1']) {
         assert.equal(byId.get(id).tier, 4, id);
     }
     assert.equal(byId.get('free-return').x, byId.get('z-omega').x);

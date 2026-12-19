@@ -297,9 +297,9 @@ $Z$ 能为每个自然数 $n$ 构造自然数集的第 $n$ 次幂集。把这些
     });
     var FR0 = COLB + 'research/zw-design/07-related/free-return/';
     var FR = COLB + 'research/free-return/';
-    A('free-return', 6, 'down', 4, 'notation', 'Free Return', {
+    A('free-return', 6, 'down', 2, 'notation', 'Free Return', {
         title: R`Free Return 与 $Z_\omega$`, aliases: ['Free Return Zw', 'Free Return Zω', 'Free Return Zω版'],
-        search: '自由返回 原版 物理高度 有限阶算术', focus: 1800, prio: 1,
+        search: '自由返回 原版 物理高度 有限阶算术',
         facts: [
             ['paper', R`按初始高度依次排列各棵树的非空路径，所得序型为 [$\PTO(Z_\omega)$](#z-omega)。`],
             ['paper', R`原版数值程序取初始高度等于输入，所得函数最终严格超过每个 $Z_\omega$ 可证全的一元数值程序。`]
@@ -321,9 +321,9 @@ $Z$ 能为每个自然数 $n$ 构造自然数集的第 $n$ 次幂集。把这些
         links: [['原版规则与各层对应', FR0 + 'README.zh-CN.md'], ['自由返回树的设计沿革', COLB + 'research/zw-design/history.zh-CN.md'], ['序数版程序', FR0 + 'children.py'],
             ['序型推导', FR0 + 'exact.zh-CN.md'], ['数值版的增长', FR0 + 'growth.zh-CN.md']]
     });
-    A('free-return-omega', 6.55, 'down', 4, 'notation', 'ω-Free Return', {
+    A('free-return-omega', 6.55, 'down', 2, 'notation', 'ω-Free Return', {
         title: 'ω-Free Return 的对角线', pos: 'guess', aliases: ['Free Return 对角线版', 'Wω', 'W_omega', 'F(n,n)', 'diagonal', 'Free Return ω'],
-        search: '自由返回 批内编号 对角线 Zermelo', focus: 1950,
+        search: '自由返回 批内编号 对角线 Zermelo',
         facts: [
             ['proved', R`按极限高度规则，$W_\omega(n)=F(n,n)$。第一步把高度 $\omega$ 换成当前输入，表和计数器原样保留。`],
             ['paper', R`研究稿用 ZF 统一证明所有有限初始高度全停。这也覆盖初始高度恰为输入的情形。`],

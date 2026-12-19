@@ -29,7 +29,7 @@ $V_\omega$ 包含全部遗传有限集。从那里再反复取有限次幂集，
             links: [['Rathjen，Z 加幂集迭代', KP + '#page=2']]
         });
     });
-    A('z-rank-union', 6.55, 'up', 3, 'theory', R`$\PTO(S_{<\omega})$`, {
+    A('z-rank-union', 6.55, 'up', 2, 'theory', R`$\PTO(S_{<\omega})$`, {
         title: R`有限多个 $\omega$ 段的并理论`, focus: 1520, search: 'Sd Sω Zermelo 幂集 全体有限段',
         body: R`把每个外部正整数 $d$ 的公理“存在直到 $V_{\omega\cdot d}$ 的累积层级序列”合在一起。任何一份证明仍然只用到有限多条，因而
 
