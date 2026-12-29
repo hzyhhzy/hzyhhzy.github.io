@@ -55,10 +55,10 @@ ZFC 到 [$I_3$](#zfc-i3) 也是两格，中点是 [Woodin 基数](#woodin)。[$q
 
 | 记号 | 下界 | 上界 |
 | [普通 $\varepsilon_0\mathrm{MN}$](#e0mn) | [弱 $\omega$-Y](#omega-y) | [$\PTO(\mathrm{KP}_\omega+\exists\omega_1)$](#kp-omega1) |
-| [BTBMS](#btbms) | [弱 $\omega$-Y](#omega-y) | [$\PTO(\Pi^2_1\CA)$](#pi21-ca0) |
+| [BTBMS](#btbms) | [$\PTO(\mathrm{KP}_\omega+\exists\omega_1)$](#kp-omega1)（猜测） | [$\PTO(\Pi^2_1\CA)$](#pi21-ca0) |
 | [BLBMS](#blbms) | [弱 $\omega$-Y](#omega-y) | [$\PTO(\Pi^2_2\CA)$](#pi22-ca0) |
 
-BTBMS 与 KP 加 $\omega_1$ 的先后仍未知。BLBMS 也可能落在 $\Pi^2_1\CA$ 刻度之前。
+图中按候选截点把 BTBMS 画在 KP 加 $\omega_1$ 之后，这个下界尚待证明。另有独立的嵌入稿给出 $\lim(\varepsilon_0\mathrm{MN})<\lim(\mathrm{BTBMS})$。BLBMS 的色带沿用弱 $\omega$-Y 这一保守下界，它也可能落在 $\Pi^2_1\CA$ 刻度之前。
 
 “Lean 形式化”表示有可查的形式化证明，具体前提和计算方式以链接中的定理为准。“已证明”表示有纸面论证。“研究稿”保留尚待复核的结果。“条件成立”会列出所需假设。位置是否确定和证明采用的方式分别标记。
 

@@ -58,7 +58,7 @@
         }
         if (e.pos === 'guess') {
             el.classList.add('estimate');
-            el.title = '位置示意，查看词条中的比较依据';
+            el.title = e.tentativeLower ? '位置示意，色带下界为猜测' : '位置示意，查看词条中的比较依据';
         }
         el.dataset.id = e.id;
         el.dataset.at = e.x;
@@ -369,7 +369,8 @@
         let html = '<div class="chips">' + chips.join('') + '</div><h2>' + M.inline(e.title || e.label) + '</h2>';
         if (e.band) {
             const [lo, hi] = e.band.map(id => '[' + byId.get(id).label + '](#' + id + ')');
-            html += '<p class="limits">' + M.inline('下界 ' + lo + '　上界 ' + hi) + '</p>';
+            const lowerLabel = e.tentativeLower ? '猜测下界' : '下界';
+            html += '<p class="limits">' + M.inline(lowerLabel + ' ' + lo + '　上界 ' + hi) + '</p>';
         }
         if (e.definition) { html += M.block(e.definition); }
         if (e.reps) {

@@ -42,15 +42,25 @@ test('one axis with ordered landmarks, unique anchors and valid intervals', () =
 });
 
 test('separate research bounds for mountain and matrix notation systems', () => {
-    for (const [id, upper] of [['e0mn', 'kp-omega1'], ['btbms', 'pi21-ca0'], ['blbms', 'pi22-ca0']]) {
+    for (const [id, lower, upper] of [
+        ['e0mn', 'omega-y', 'kp-omega1'],
+        ['btbms', 'kp-omega1', 'pi21-ca0'],
+        ['blbms', 'omega-y', 'pi22-ca0']
+    ]) {
         const e = byId.get(id);
         assert.equal(e.pos, 'guess');
-        assert.deepEqual([...e.band], ['omega-y', upper]);
+        assert.deepEqual([...e.band], [lower, upper]);
+        assert.equal(!!e.tentativeLower, id === 'btbms');
         assert.ok(e.facts.some(([s]) => s === 'paper'));
     }
     const b = byId.get('btbms');
     assert.ok(b.facts.some(([s, t]) => s === 'paper' && t.includes('Pi^2_1')));
-    assert.ok(b.facts.some(([s, t]) => s === 'open' && t.includes('#kp-omega1')));
+    assert.ok(b.facts.some(([s, t]) => s === 'conj' && t.includes('#kp-omega1')));
+    assert.ok(b.facts.some(([s, t]) => s === 'paper' && t.includes('#e0mn')));
+    assert.ok(byId.get('kp-omega1').facts.some(([s, t]) => s === 'conj' && t.includes('(2,2)(3,3)(4,4)')));
+    assert.match(guide.body, /\(#btbms\) \| .*\(#kp-omega1\)（猜测）/);
+    assert.match(b.body, /T\[0\].*\(2,2\)\(3,3\)/);
+    assert.ok(byId.get('e0mn').facts.some(([s, t]) => s === 'paper' && t.includes('BTBMS')));
     assert.ok(!b.facts.some(([s, t]) => s === 'lean' && t.includes('Pi^2_1')));
     for (const file of ['R5TRExtraComplete.lean', 'R5AdmissibleDomainTheory.lean', 'kp-strict.md']) {
         assert.ok(b.links.some(([, url]) => url.endsWith(file)), file);

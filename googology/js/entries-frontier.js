@@ -305,11 +305,14 @@ $\lim(Y)<\PTO(\text{Thin Gap}_1)<W=\sup_{k\ge1}\PTO(\text{Thin Gap}_k).$
             ['CWY2 逐项等价及所用的 ω-Y 引理', COLB + 'proofs/paper/cwy2-equivalence.zh-CN.md'],
             ['普通 ε₀MN 中的目标及严格后代证明', COLB + 'research/order-comparisons/proofs/cwy2-e0mn-cover-20260917/CWY2-wY-le-e0MN.zh-CN.md']]
     });
+    var kpBound = 'https://github.com/cw-ggg/BTBMS-KP-Upper-Bound/blob/092a517f301c6bb6fd4dd4bef09de9c163de1016/';
+    var btbmsChain = ['cw-ggg，良序与上界链', kpBound + 'Proof/R5TRExtraComplete.lean'];
     A('e0mn', 4.84, 'down', 3, 'notation', R`$\varepsilon_0\mathrm{MN}$`, {
         old: [126], pos: 'guess', band: ['omega-y', 'kp-omega1'],
         search: 'e0MN ε₀MN mountain notation M13 RPD ARD ARD2 IPD', title: R`普通 $\varepsilon_0$ 山脉记号`,
         facts: [
             ['paper', R`普通版的极限严格高于[弱 $\omega$-Y](#omega-y)，严格低于 [$\PTO(\mathrm{KP}_\omega+\exists\omega_1)$](#kp-omega1)。仅把下文的三列式按指标 24 展开一次，所得项的秩就超过了弱 $\omega$-Y 的极限。`],
+            ['paper', R`一份尚待独立复核的嵌入稿给出 $\lim(\varepsilon_0\mathrm{MN})<\lim(\mathrm{BTBMS})$。`],
             ['proved', R`普通版和搬运隐含系数 1 的 strong 版可以双向保序嵌入，因此两版的极限相等。`]
         ],
         body: R`普通版和 strong 版均由 @test_alpha0 提出。普通版的列记录父地址和低于 $\varepsilon_0$ 的行标。行标的上界约束每一条记录，整套记号的极限还取决于各列怎样相互作用。
@@ -326,7 +329,15 @@ $$\lim(\omega\text{-}Y)=R(030111)<R(030112)<R(03011)<R(D),$$
 
 $$R(D)<\rho(W[24])<\lim(\varepsilon_0\mathrm{MN})<\PTO(\mathrm{KP}_\omega+\exists\omega_1).$$
 
-上界来自在 KP 加 $\omega_1$ 中证明一份覆盖整个标准域的递归呈示良序。给这份呈示添一个最大元，仍可证良序，所以极限严格低于理论的 PTO。这些比较尚未确定普通版极限与 [BTBMS](#btbms) 的先后。
+上界来自在 KP 加 $\omega_1$ 中证明一份覆盖整个标准域的递归呈示良序。给这份呈示添一个最大元，仍可证良序，所以极限严格低于理论的 PTO。
+
+## 与 BTBMS 的直接比较
+
+2026 年 10 月 22 日的嵌入稿把普通版的全部标准式严格保序地映入 [BTBMS](#btbms) 截点 $()(1^{(2,2)(3,3)})$ 以下。结合 BTBMS 的全域良序性，可得
+
+$$\lim(\varepsilon_0\mathrm{MN})\le\left|()(1^{(2,2)(3,3)})\right|_{\mathrm{BTBMS}}<\lim(\mathrm{BTBMS}).$$
+
+第一个不等号能否取等仍待确定。第二个不等号成立是因为截点本身也是 BTBMS 的标准式。这个比较不依赖 KP 加 $\omega_1$ 在 BTBMS 中的猜测位置。
 
 ## 普通版与 strong 版
 
@@ -345,25 +356,25 @@ $$R(D)<\rho(W[24])<\lim(\varepsilon_0\mathrm{MN})<\PTO(\mathrm{KP}_\omega+\exist
 
 这些嵌入把每个源项送到端点的严格后代。取整个源域的序型时得到非严格上界。例如 $\lim(\omega\text{-}Y)\le|\varepsilon_0\mathrm{MN}(1,3,14,2)|<|\varepsilon_0\mathrm{MN}(1,4)|$。`,
         links: [cuts, joinedY, ['三列式与基本列', COMP + 'papers/ard/e0-short.md'], mountainCut,
-            ['KP 中的严格上界', COMP + 'papers/iblp/e0mn.md'], kpStrict, ['各嵌入的源域、目标与证明', COLB + 'research/order-comparisons/README.zh-CN.md'],
+            ['KP 中的严格上界', COMP + 'papers/iblp/e0mn.md'], kpStrict, btbmsChain, ['各嵌入的源域、目标与证明', COLB + 'research/order-comparisons/README.zh-CN.md'],
             ['SRD 公共初段的双向对应', COLB + 'notations/SRPD/correspondence.zh-CN.md'], ['两种 e0MN 的作者与实现', COLB + 'external/README.zh-CN.md']]
     });
-    var kpBound = 'https://github.com/cw-ggg/BTBMS-KP-Upper-Bound/blob/092a517f301c6bb6fd4dd4bef09de9c163de1016/';
-    var btbmsChain = ['cw-ggg，良序与上界链', kpBound + 'Proof/R5TRExtraComplete.lean'];
+    var kpCut = ['Googology Wiki，KP 加 ω₁ 的候选截点', 'https://wiki.googology.top/index.php/证明论序数'];
+    var kpLower = ['cw-ggg，关于下界的说明', kpBound + 'README.md#L42'];
     var realOrder = ['全实数良序与递归公理', kpBound + 'Proof/R5AdmissibleDomainTheory.lean'];
     A('kp-omega1', 5, 'up', 0, 'theory', R`$\PTO(\mathrm{KP}_\omega+\exists\omega_1)$`, {
         old: [127], aliases: ['KP+w1', 'KPw1', 'PTO(KPω+ω₁)', 'KPω+∃ω₁'], search: 'KP Kripke Platek KP+ω₁', title: R`$\mathrm{KP}_\omega$ 加上不可数序数的存在性`,
         facts: [
             ['lean', R`弱 $\omega$-Y 的极限 $W$ 满足 $R(02)<W\le\PTO(\mathrm{KP}_\omega+\exists\omega_1)$。`],
             ['paper', R`新比较稿给出 $\lim(\varepsilon_0\mathrm{MN})<\PTO(\mathrm{KP}_\omega+\exists\omega_1)<\PTO(\Pi^2_1\CA)$。`],
-            ['open', R`[BTBMS](#btbms) 的极限与本刻度的先后仍待确定。`]
+            ['conj', R`本刻度可能恰好是 [BTBMS](#btbms) 中 $()(1^{(2,2)(3,3)(4,4)})$ 的秩。若成立，BTBMS 的极限就严格高于本刻度。`]
         ],
         body: R`$KP_\omega$ 是带无穷公理和完整集合归纳的 Kripke–Platek 集合论。“$\omega_1$ 存在”指存在不可数序数：有一个序数 $\nu>\omega$，不存在从 $\omega$ 到 $\nu$ 的满射。这里没有加入幂集或选择公理。
 
 [普通 $\varepsilon_0\mathrm{MN}$](#e0mn) 的比较稿在这一体系内证明全域良序，还给出了高于[弱 $\omega$-Y](#omega-y) 的具体初段。这里能用同一份证明覆盖所有种子。
 
-[BTBMS](#btbms) 的集合论上界另加了“在 $\omega_1$ 之上存在可容许序数”。研究稿把这个刻度和 BTBMS 都放在 [$\PTO(\Pi^2_1\CA)$](#pi21-ca0) 以下。这个共同上界不能决定二者的先后。`,
-        links: [kpStrict, joinedY, ['普通 ε₀MN 上界', COMP + 'papers/iblp/e0mn.md'], btbmsChain,
+Googology Wiki 的证明论序数表列出了这个候选截点。cw-ggg 的 [BTBMS](#btbms) 上界证明另加了“在 $\omega_1$ 之上存在可容许序数”，并明确指出本刻度作为下界还需另证。`,
+        links: [kpStrict, joinedY, ['普通 ε₀MN 上界', COMP + 'papers/iblp/e0mn.md'], kpCut, kpLower, btbmsChain,
             ['KP 和实数域递归的界', IBLP + 'lean/KPLevels/Location.lean'], ['公理约定', IBLP + 'z3-next/kp.md']]
     });
     A('pi21-ca0', 5.34, 'up', 2, 'theory', R`$\PTO(\Pi^2_1\CA)$`, {
@@ -525,19 +536,29 @@ Rayo 在 2007 年“大数对决”的最终定义取 $n=10^{100}$，用外部�
 
     // ---------- 矩阵记号 ----------
     A('btbms', 5.16, 'down', 2, 'notation', 'BTBMS', {
-        old: [128], pos: 'guess', band: ['omega-y', 'pi21-ca0'], search: 'Bubby3 BTBM Asheep233 3211 cw-ggg 可容许序数 KP TR0 TR₀ SRD ()(1^(2,1))(2)',
-        title: 'BTBMS 的标准域与公理上界',
+        old: [128], pos: 'guess', band: ['kp-omega1', 'pi21-ca0'], tentativeLower: true,
+        search: 'Bubby3 BTBM Asheep233 3211 cw-ggg 可容许序数 KP TR0 TR₀ SRD ()(1^(2,1))(2) ()(1^(2,2)(3,3)) ()(1^(2,2)(3,3)(4,4))',
+        title: 'BTBMS 的极限与上下界',
         reps: [
             ['弱 ω-Y 截点', R`$()(1^{(2,2)(3)})$，也记作 3211`],
             ['在 BLBMS 中', R`$\lim(\mathrm{BTBMS})=\left|()(1^{(2)})(2)\right|_{\mathrm{BLBMS}}$`]
         ],
         facts: [
             ['lean', R`普通 BTBMS 的全部标准有限式按语法序良序。记其序型为 $B$。弱 $\omega$-Y 对应其中一个严格初段，故 $\lim(\omega\text{-}Y)<B$。`],
+            ['paper', R`[普通 $\varepsilon_0\mathrm{MN}$](#e0mn) 的嵌入稿给出 $\lim(\varepsilon_0\mathrm{MN})<B$，尚待独立复核。`],
+            ['conj', R`图中将 $B$ 放在 [KP 加 $\omega_1$](#kp-omega1) 的 PTO 之后。这个严格下界尚未找到公开证明。`],
             ['paper', R`结合实数域递归的严格上界，得到 $B<\PTO(\Pi^2_1\CA)$。图中采用这一上界。`],
-            ['paper', R`[BLBMS](#blbms) 的严格初段给出 $B<\lim(\mathrm{BLBMS})$。`],
-            ['open', R`$B$ 与 [KP 加 $\omega_1$](#kp-omega1) 的 PTO 谁大，仍未确定。`]
+            ['paper', R`[BLBMS](#blbms) 的严格初段给出 $B<\lim(\mathrm{BLBMS})$。`]
         ],
         body: R`BTBMS 最初由 Bubby3 构想。每列记录父地址和高度，高度本身又是森林。这里取 NER 的默认基本列，从标准种子作有限次展开。上表的竖线表示 [BLBMS](#blbms) 中严格小于括号内端点的标准式的序型。
+
+## 为什么画在 KP 加 $\omega_1$ 之后
+
+据转述，cw-ggg 给出的候选截点是 $T=()(1^{(2,2)(3,3)(4,4)})$。Googology Wiki 的证明论序数表也把它和 KP 加 $\omega_1$ 列在同一行。若这一对应成立，就有
+
+$$\PTO(\mathrm{KP}_\omega+\exists\omega_1)=|T|_{\mathrm{BTBMS}}<B.$$
+
+按默认基本列取 $T[0]$，恰好得到嵌入稿中[普通 $\varepsilon_0\mathrm{MN}$](#e0mn) 的上界截点 $()(1^{(2,2)(3,3)})$。这一步可以直接展开核对。$T$ 的秩是否等于上述 PTO 仍待证明，cw-ggg 的上界仓库也注明下界需要另证。
 
 ## 两个上界怎样得到
 
@@ -558,11 +579,11 @@ $$B\le |S|_{\mathrm{WO}}<\PTO(\Pi^2_1\CA)=R(0302).$$
 | [$Y(1,4)$](#y-14) | $()(1^{(2,2)},1^{(2)})$ | 研究稿 |
 | [普通 Y 极限](#y-limit) | $()(1^{(2,2)(2)})$ | 研究稿 |
 | [弱 $\omega$-Y 极限](#omega-y) | $()(1^{(2,2)(3)})$ | Lean |
+| [普通 $\varepsilon_0\mathrm{MN}$ 极限](#e0mn) | $()(1^{(2,2)(3,3)})$ | 研究稿上界 |
+| [KP 加 $\omega_1$ 的 PTO](#kp-omega1) | $()(1^{(2,2)(3,3)(4,4)})$ | 猜测 |
 
-从 3211 依次取 $[1][1][0][1][0][0]$，就到达表中普通 Y 的截点。对照稿还区分了 $Y(1,4)$ 一行的两列式与它的第零项。去掉末尾的 $1^{(2)}$ 后只剩 $()(1^{(2,2)})$，其秩严格介于 $Y(1,3,8,9,2,5,13,21,23)$ 与 $Y(1,4)$ 的秩之间。
-
-早期研究稿曾把[普通 $\varepsilon_0\mathrm{MN}$](#e0mn) 嵌入 $()(1^{(2,2)(3,3)})$ 以下。这一步尚待复核，图上只用弱 $\omega$-Y 作下界。`,
-        links: [btbmsChain, realOrder, ['源程序与证明约定', kpBound + 'PROOF.md'], ['可容许层与枚举图', kpBound + 'EQUIVALENCE.md'],
+从 3211 依次取 $[1][1][0][1][0][0]$，就到达表中普通 Y 的截点。对照稿还区分了 $Y(1,4)$ 一行的两列式与它的第零项。去掉末尾的 $1^{(2)}$ 后只剩 $()(1^{(2,2)})$，其秩严格介于 $Y(1,3,8,9,2,5,13,21,23)$ 与 $Y(1,4)$ 的秩之间。`,
+        links: [kpCut, kpLower, btbmsChain, realOrder, ['源程序与证明约定', kpBound + 'PROOF.md'], ['可容许层与枚举图', kpBound + 'EQUIVALENCE.md'],
             kpStrict, ['实数子域递归的定义', IBLP + 'lean/KPLevels/RealClock.lean'], ['三阶概括的截点', IBLP + 'lean/ZThree/Equality.lean'],
             weakOmega, compare, integers, ['TBMS 初段', tbmsY + 'tbms-y/btbms-lean/BGInitial.lean'],
             ['域内 SRD 候选的已证方向', 'sources/srd-btbms.html'], ['BTBMS 极限在 BLBMS 的位置', COLB + 'research/blbms/btbms-cut.zh-CN.md'],
