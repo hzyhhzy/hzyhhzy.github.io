@@ -5,6 +5,9 @@
     var FANDOM = 'https://googology.fandom.com/wiki/';
     var ROWS = 'https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/main/bms-bounds/Forest.lean';
     var TREES = 'https://github.com/donutdan4114/tree-3/blob/8d79ef800828522596742e569c6e87e3220b287f/';
+    var TREE3 = 'https://github.com/Phyrion1343/TREE3-Lean/blob/a7ca91738961e9eb0fc6a7e4c9f0a513d912c039/';
+    var SCG = 'https://github.com/hzyhhzy/googology-misc/blob/2a51a491738dc7df130c2b5dc35fa1b7cd5106e0/scg/';
+    var TR0 = 'https://github.com/zball-bz/z2-bms/blob/d68029cfd7c976cdfe3ffad886bc9d454c30d769/projects/tr0/TR0/Equality.lean';
     var HYPCOS = 'https://googology.fandom.com/wiki/User_blog:Hyp_cos/tree_function_and_TREE%283%29';
     var PSS = 'https://sites.google.com/view/dshamlin-bms-analysis/home/pss-ii';
     var TREE_TYPES = 'https://doi.org/10.1007/978-3-030-49424-7_14';
@@ -295,6 +298,7 @@ $$f(x)=\begin{cases}-x,&x<0\\[2pt]\dfrac{f(x-f(x-1))}{2},&x\ge0.\end{cases}$$
         code: ['fusible'],
         links: [['ENX 的原论文', 'https://arxiv.org/abs/2003.14342'], ['Amit，On Fusible Numbers', 'https://hexagonmath.org/2612.02813v2'],
             ['间隙与成员判定的 Lean 定理', 'https://github.com/alonamit1729/fusible-numbers/blob/main/docs/theorems.md'],
+            ['二进制间隙规则的推论', 'https://github.com/alonamit1729/fusible-numbers/blob/f0af99c52374cef46c299be401fbdaeea30411e7/lean/Results/GapRuleCorollaries.lean'],
             ['11/4 和 3 的间隙', 'https://github.com/lpha-z/lean-fusible-numbers/blob/main/FusibleNumber/Examples.lean']]
     });
 
@@ -344,21 +348,35 @@ $$f(x)=\begin{cases}-x,&x<0\\[2pt]\dfrac{f(x-f(x-1))}{2},&x\ge0.\end{cases}$$
         facts: [['lean', R`$\operatorname{tree}(3)=3\cdot 2^{48}-8=844\,424\,930\,131\,960$。`]],
         body: R`用不带标号的有限有根树。第 $i$ 棵树最多有 $n+i$ 个顶点（$i$ 从 1 开始），前面的树都不能嵌入后面的树。$\operatorname{tree}(n)$ 是这种序列的最大长度。
 
-嵌入须保持最近公共祖先，允许源树的根落在目标树的非根顶点。取 $n=3$ 时，头三棵树的顶点上限为 4、5、6。Giroux 给出了下界，Dstty 的修订证明得到同样的上界，其中有限计算使用 Lean 的 native_decide。换成三种标号、顶点上限从 1 开始，就得到大得多的 [$\TREE(3)$](#tree3)。
+嵌入须保持最近公共祖先，允许源树的根落在目标树的非根顶点。取 $n=3$ 时，头三棵树的顶点上限为 4、5、6。Giroux 给出了下界，Dstty 的修订证明得到同样的上界，其中有限计算使用 Lean 的 native_decide。donutdan4114 的另一份形式化不用原生计算也得到了同一精确值。换成三种标号、顶点上限从 1 开始，就得到大得多的 [$\TREE(3)$](#tree3)。
 
 Kruskal 树定理和有限分叉性保证最大长度存在。在上述嵌入下，树的最大序型是小 Veblen 序数 SVO。表中的矩阵就是这个序数的两行 BMS 表示。允许标号数随输入增长得到另一函数 [$\TREE(n)$](#tree-n)。`,
-        links: [['Giroux 的下界', 'https://arxiv.org/abs/2601.19658'], ['精确值及核验范围', 'https://github.com/Dstty/weak-tree3'], ['无序有根树的最大序型', TREE_TYPES], ['两行 BMS 与坍缩函数对照表', PSS], ['HypCos 对两种树函数的分析', HYPCOS]]
+        links: [['Giroux 的下界', 'https://arxiv.org/abs/2601.19658'], ['精确值及核验范围', 'https://github.com/Dstty/weak-tree3'], ['独立的小写树证明', 'https://github.com/donutdan4114/tree-3/blob/7d30b6782accc18aaf1664f14da2e9cae679a21c/CheckWeak.lean'], ['无序有根树的最大序型', TREE_TYPES], ['两行 BMS 与坍缩函数对照表', PSS], ['HypCos 对两种树函数的分析', HYPCOS]]
     });
     A('tree3', 2.664, 'down', 1, 'number', R`$\TREE(3)$`, {
-        old: [87], pos: 'guess', aliases: ['TREE(3)'], search: '三标号 末20位', reps: [['图上量级', '位于 SVO 右侧，介于弱树函数与 TREE(n) 的层级标记之间']],
+        old: [87], pos: 'guess', aliases: ['TREE(3)'], search: '三标号 末100位 后100位',
+        tail: '7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943',
+        reps: [['图上量级', '位于 SVO 右侧，介于弱树函数与 TREE(n) 的层级标记之间']],
         facts: [['proved', R`$\TREE(1)=1$，$\TREE(2)=3$，$\TREE(3)$ 有限（Kruskal 树定理）。`],
-            ['lean', R`$\TREE(3)$ 的末 20 位为 **94460301413731794943**，完整数值仍未知。`]],
-        body: R`考虑顶点带标号 $\{1,2,3\}$ 的有根树，兄弟节点不分先后。$\TREE(3)$ 是满足下面两个条件的序列 $T_1,\ldots,T_m$ 的最大长度：
+            ['lean', R`已知 $\TREE(3)$ 的末 100 位，完整数值仍未知。`]],
+        body: R`考虑顶点带标号 $\{1,2,3\}$ 的有根树，兄弟节点不分先后。$\TREE(3)$ 是满足以下两个条件的序列 $T_1,\ldots,T_m$ 的最大长度。
 
-- $T_i$ 最多有 $i$ 个顶点；
-- 对任意 $i<j$，$T_i$ 不能保标号、保最近公共祖先地嵌入 $T_j$。
+- $T_i$ 最多有 $i$ 个顶点。
+- 对任意 $i<j$，$T_i$ 不能嵌入 $T_j$。嵌入要保持标号相等和最近公共祖先，根的像可以下移。
 
 它一定有限。每个位置上可选的树只有有限多棵，所以所有合格的前缀构成一棵有限分叉的树。如果合格序列可以任意长，König 引理就给出一条无限的序列，这与 Kruskal 树定理矛盾。下面的穷举程序因此一定会停，只是现实里不可能跑完。
+
+## 相差 4 的输入界
+
+采用 Phyrion 的基本列与迭代约定。在超限元 Veblen 记法中，$1@\omega$ 表示把第 $\omega$ 个参数设为 1。令
+
+$$V=\varphi(1@\omega),\quad\alpha=\varphi(1@\omega,3@0)+V,\quad\kappa=V\cdot3.$$
+
+取 $H(x)=F_\alpha(F_\kappa(x))$，$U=187\,649\,984\,473\,770$，则
+
+$$H(U-4)<\TREE(3)<H(U).$$
+
+相差 4 的是 $H$ 的两个输入。上界用到了[单色树](#tree-weak)的数值上界，这个前提在单独的桥接证明中核验。下界不需要该前提。
 
 ## 用单色树构造下界
 
@@ -368,7 +386,9 @@ $f^{[5]}(8)<f^{[f(f(8))+1]}(8)<\TREE(3).$
 
 用小写的 [$\operatorname{tree}$](#tree-weak) 表示单色树函数，HypCos 给出的具体下界是 $\TREE(3)>f_{\vartheta(\Omega^\omega+3)+\vartheta(\Omega^\omega)}(\operatorname{tree}(\operatorname{tree}(3)))$。三标号时的最大长度远超[葛立恒数](#graham)。当标号数随输入增长时，整个函数的层级及其 BMS 表示见 [$\TREE(n)$](#tree-n)。`,
         code: ['tree3'],
-        links: [['迭代下界与算术上界', TREES + 'Results.md'], ['末 20 位的 Lean 证明', TREES + 'src/TREEn.lean'], ['Friedman 的原始定义', 'https://fomarchive.ugent.be/2006-March/010279.html'], ['HypCos 的分析', HYPCOS]]
+        links: [['顶点版定义与末 100 位', TREE3 + 'Tree3/Specification.lean'], ['输入界', TREE3 + 'Phi/Linear.lean'],
+            ['基本列与验证范围', TREE3 + 'README.md'], ['单色树上界的桥接', TREE3 + 'audit/fgh/WeakLink.lean'],
+            ['嵌套计数器与最优对局', 'https://github.com/donutdan4114/tree-3/blob/7d30b6782accc18aaf1664f14da2e9cae679a21c/README.md'], ['迭代下界与算术上界', TREES + 'Results.md'], ['Friedman 的原始定义', 'https://fomarchive.ugent.be/2006-March/010279.html'], ['HypCos 的分析', HYPCOS]]
     });
     A('phi-omega-at-omega', 2.7, 'up', 4, 'ordinal', R`$\varphi(\omega\mathbin{@}\omega)$`, {
         old: [88], reps: [['坍缩', R`$\vartheta(\Omega^\omega\cdot\omega)=\psi_0(\Omega^{\Omega^\omega\cdot\omega})$`], ['BMS', R`$(0,0)(1,1)(2,1)(3,1)(4,0)(3,0)$`]],
@@ -379,7 +399,7 @@ $f^{[5]}(8)<f^{[f(f(8))+1]}(8)<\TREE(3).$
         old: [89], search: '标号树 TREE(n) Barstein 梅森数', title: R`有标号的树函数 $\TREE(n)$`,
         reps: [['增长层级的 BMS', R`$(0,0)(1,1)(2,1)(3,1)(4,0)(3,0)$`],
             ['同一层级的序数', R`$\vartheta(\Omega^\omega\cdot\omega)=\psi_0(\Omega^{\Omega^\omega\cdot\omega})=\varphi(\omega\mathbin{@}\omega)$`]],
-        facts: [['lean', R`对所有 $n\ge3$，$\TREE(n)$ 都是能被 3 整除的合成梅森数，末 20 位相同。`]],
+        facts: [['lean', R`对所有 $n\ge3$，$\TREE(n)$ 都是能被 3 整除的合成梅森数。由塔式的同余定理，末 100 位与 [$\TREE(3)$](#tree3) 相同。`]],
         body: R`让允许的标号数 $n$ 随输入增长，考察最长坏树列的长度。HypCos 用有标号树的序型分析得到 $\TREE(n)$ 的快速增长层级，其下标就是上表的序数。两行 BMS 对照表直接给出 $\psi_0(\Omega^{\Omega^\omega\cdot\omega})$ 的六列矩阵。
 
 ## 为什么能知道末尾的数字
@@ -388,10 +408,10 @@ $f^{[5]}(8)<f^{[f(f(8))+1]}(8)<\TREE(3).$
 
 $\TREE(n)=4b_{h(n)-3}-1,\qquad h(n)\ge b_{250}+3.$
 
-塔高已经足以让这个表达式模 $10^{20}$ 的余数稳定下来。即使还不知道 $h(3)$ 的具体值，也能推出 [$\TREE(3)$](#tree3) 的末位。文稿附有 Lean 形式化，仍待独立人工复核。
+同余定理说明，对任意 $0<m\le b_{250}$，所有 $n\ge3$ 的 $\TREE(n)$ 模 $m$ 的余数都一样。取 $m=10^{100}$，就能把 [$\TREE(3)$ 的末 100 位](#tree3) 用于所有这些输入。这里用的是一般同余定理，三标号的具体余数另有独立证明。
 
 [弱树函数](#tree-weak)只用一种标号，其层级矩阵止于第五列 $(4,0)$。固定输入 [$\TREE(3)$](#tree3) 时得到一个自然数，词条中另列具体的数值下界。`,
-        links: [['Barstein 的论文', 'https://hexagonmath.org/2612.03285v1'], ['塔式与同余定理', TREES + 'src/TREEn.lean'], ['HypCos 的 TREE(m,n) 与 TREE(n) 分析', HYPCOS], ['BMS 与 ψ 的逐项对照', PSS],
+        links: [['Barstein 的论文', 'https://hexagonmath.org/2612.03285v1'], ['塔式与同余定理 sameResidues', 'https://github.com/donutdan4114/tree-3/blob/7d30b6782accc18aaf1664f14da2e9cae679a21c/src/TREEn.lean'], ['三标号的具体余数', TREE3 + 'Tree3/Specification.lean'], ['HypCos 的 TREE(m,n) 与 TREE(n) 分析', HYPCOS], ['BMS 与 ψ 的逐项对照', PSS],
             ['Schmidt、Van der Meeren、Weiermann 关于有标号树的最大序型', TREE_TYPES]]
     });
     A('lvo', 2.75, 'up', 2, 'ordinal', 'LVO', {
@@ -417,16 +437,28 @@ $\TREE(n)=4b_{h(n)-3}-1,\qquad h(n)\ge b_{250}+3.$
 
     // ---------- 3 → 4：多行 BMS ----------
     A('scg', 3.03, 'down', 1, 'func', R`$\SCG(n)$`, {
-        old: [106], pos: 'guess', title: R`次立方图数 $\SCG(n)$`,
-        reps: [['社区估计的函数层级', R`$\psi_0(\Omega_\omega\cdot\omega)$ 与 $\psi_0(\Omega_\omega^\omega)$ 之间`], ['图上 BMS 下端', R`$(0,0,0)(1,1,1)$`], ['图上 BMS 上端', R`$(0,0,0)(1,1,1)(2,1,0)(3,0,0)(4,0,0)$`]],
-        body: R`次立方图是每个顶点的度数都不超过 3 的有限图。考虑图的序列 $G_1,\ldots,G_N$：$G_i$ 最多有 $i+k$ 个顶点，并且前面的图都不能同胚嵌入后面的图。$\SCG(k)$ 是这种序列的最大长度。
+        old: [106], title: R`次立方图数 $\SCG(n)$`, aliases: ['SCG(3)'], search: '末100位 后100位',
+        tail: '7410271554750056199499030243118119539938608272238391940057507016418226381247290314006550831744155639',
+        reps: [['最大序型', R`$\alpha=\psi_0(\Omega_\omega\cdot(\Omega_3+1))$`],
+            ['BM4 截点', R`$(000)(111)(210)(110)$ $(221)(320)(220)$ $(331)(430)(330)$ $(441)(530)(441)$`]],
+        facts: [
+            ['lean', R`按 BM4 原生基本列，$\SCG$ 与 $F_\alpha$ 在允许用固定有限层放缩输入的意义下同阶。`],
+            ['paper', R`计入零顶点的空图时，可由最长序列的收尾算出 $\SCG(3)$ 的末 100 位。这个余数有单独的纸面证明。`]
+        ],
+        body: R`次立方图是每个顶点度数至多为 3 的有限无向图。允许重边、自环、孤立点和不连通图，自环计两度。若 $G$ 的某个细分同构于 $H$ 的子图，就说 $G$ 能拓扑嵌入 $H$。
 
-它有限，是因为次立方图在同胚嵌入下是良拟序，这是 Robertson–Seymour 图小元定理的一个特例。
+从 $i=1$ 开始，第 $i$ 张图最多有 $n+i$ 个顶点，且前面的图都不能拓扑嵌入后面的图。$\SCG(n)$ 是这种序列的最大长度。最长序列以空图结束，若排除空图，长度就少 1。
 
-$\SCG$ 的精确增长层级尚未确定。图上的区间采用社区估计。图小元定理的证明论强度与具体函数的快速增长下标需要分别研究。
+## 增长率与末位
 
-对图小元定理本身，Krombholz 和 Rathjen 给出的证明论序数严格大于 $\psi_0(\Omega_\omega)$，且不超过 $\psi_0(\Omega_\omega^{\omega^\omega})$。`,
-        links: [['Krombholz、Rathjen，Upper bounds on the graph minor theorem', 'https://arxiv.org/abs/1907.00412'],
+在上面的比较中，存在固定的自然数 $k$，把一方的输入 $n$ 放大到 $F_k(n)$ 后，就能控制另一方在 $n$ 处的值，反过来也成立。这不要求两个函数逐点相等。图小元定理本身的证明论强度是另一个问题。
+
+研究稿将 $\SCG(3)$ 写成 $2f^{[q]}(s)-9$，其中 $f(z)=3\cdot2^{z-1}$，$s\in\{3,4,6\}$。迭代次数 $q$ 足够大，模 $10^{100}$ 的余数已经稳定，无需算出整个数。沿用计入空图的约定，研究稿还给出了其他输入的换算式。
+
+$$\SCG(n)\equiv\SCG(3)+3-n\pmod{10^{100}}\qquad(n\ge3).$$`,
+        links: [['最大序型与增长定理', SCG + 'lean/SCGResults.lean'], ['同阶的定义与上下界', SCG + 'DETAILS.zh-CN.md'],
+            ['余数证明与计数约定', SCG + 'digits/README.zh-CN.md'], ['余数计算器', SCG + 'digits/digits.py'],
+            ['Krombholz、Rathjen，图小元定理的上界', 'https://arxiv.org/abs/1907.00412'],
             ['Friedman，Subcubic Graph Numbers', 'https://fomarchive.ugent.be/2006-April/010305.html']]
     });
     A('tfb', 3.125, 'up', 3, 'ordinal', 'TFB', {
@@ -435,13 +467,14 @@ $\SCG$ 的精确增长层级尚未确定。图上的区间采用社区估计。�
         definition: R`TFB 是 Buchholz 原版 $\psi$ 记号系统的可数极限。将 $\Omega_\omega$ 之上的第一个 $\varepsilon$ 数用 $\psi_0$ 坍缩，就得到这个序数。`,
         links: [['BMS 分析：BO 到 EBO', 'https://wiki.googology.top/index.php/BMS%E5%88%86%E6%9E%90Part2%EF%BC%9ABO~EBO']]
     });
-    A('ebo', 3.25, 'up', 2, 'ordinal', 'EBO', {
-        old: [95, 96], title: 'EBO（扩展 Buchholz 序数）',
+    A('ebo', 3.25, 'up', 2, 'ordinal', R`$\PTO(\Pi^1_1\text{-}\mathrm{TR}_0)$`, {
+        old: [95, 96], sub: 'EBO', search: 'Π¹₁-TR₀ Pi11-TR0', title: 'EBO（扩展 Buchholz 序数）',
         reps: [
+            ['证明论', R`$\PTO(\Pi^1_1\text{-}\mathrm{TR}_0)$`],
             ['BMS 精确表示', R`$\mathrm{EBO}=\left|(0,0,0)(1,1,1)(2,1,1)(3,1,0)(2,0,0)\right|_{\mathrm{BMS}}$`]
         ],
-        definition: R`扩展 Buchholz 函数允许 $\Omega$ 的下标本身再含有 $\Omega$。EBO 是这套记号所表示的可数序数的上确界。`,
-        links: [['扩展 Buchholz 函数的定义', FANDOM + 'Extended_Buchholz%27s_function'],
+        definition: R`扩展 Buchholz 函数允许 $\Omega$ 的下标本身再含有 $\Omega$。EBO 是这套记号所表示的可数序数的上确界。表中的五列矩阵恰是 [BM4 交错定理](#bms-limit) 中 $n=1$ 的截点。`,
+        links: [['五列截点与交错定理', TR0], ['扩展 Buchholz 函数的定义', FANDOM + 'Extended_Buchholz%27s_function'],
             ['BMS 换算表中的五列矩阵', 'https://grangology.fandom.com/wiki/Bashicu_matrix_system']]
     });
     A('sso', 3.5, 'up', 3, 'ordinal', R`$\PTO(\mathrm{KP}_\omega+\Pi_{<\omega}\text{-}\mathrm{Reflection})$`, {
@@ -461,5 +494,11 @@ $\SCG$ 的精确增长层级尚未确定。图上的区间采用社区估计。�
         reps: [['BM4 截点', R`$(0,0,0,0)(1,1,1,1)$`], ['证明论', R`$\PTO(\Pi^1_2\CA)$`]],
         definition: R`TSSO 是所有行数不超过三的 [BMS](#bms-limit) 标准矩阵所表示的序数的上确界。`,
         links: [['三行等号与一般行数定理', ROWS], ['本原递归版本', 'https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/main/bms-bounds/Primitive.lean']]
+    });
+    A('pi12-tr0', 3.94, 'up', 3, 'theory', R`$\PTO(\Pi^1_2\text{-}\mathrm{TR}_0)$`, {
+        title: R`$\Pi^1_2$ 超限递归`, search: 'Π¹₂-TR₀ Pi12-TR0', focus: 3800,
+        reps: [['BM4 截点', R`$(0000)(1111)(2111)(3100)(2000)$`]],
+        body: R`允许沿良序用 $\Pi^1_2$ 公式作超限递归。其良序序数严格大于 [TSSO](#tsso)，严格小于 $\PTO(\Pi^1_3\CA)$。这是 [BM4 交错定理](#bms-limit) 中 $n=2$ 的情形。`,
+        links: [['五列截点与交错定理', TR0]]
     });
 }());

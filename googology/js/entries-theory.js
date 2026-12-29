@@ -163,13 +163,14 @@ $\kappa$ 可以依赖于 $f$。这让一个 Woodin 基数同时控制许多种�
 
     // ---------- 有限级 huge 与反射 ----------
     var dj = 'https://arxiv.org/pdf/math/9209202#page=33';
+    var boundary = 'https://github.com/hzyhhzy/laver-table-results/blob/0083b86b64d1a6a4b9c11aa3cacbd03c2548fafd/three-huge-boundary/lean/Boundary.lean';
     var hugeNotes = [
         R`通常所说的 huge 就是 1-huge。一个满足条件的嵌入就够了。[Superhuge](#superhuge) 额外要求这样的嵌入可以把同一个 $\kappa$ 送到任意高处。`,
-        R`Karagila 的定理 7.19 表明，即使只假设 $\kappa$ 是 almost 2-huge，$V_\kappa$ 中也已有真类多个 [superhuge](#superhuge) 基数。这正是 [$q(5)$](#q5) 的短证明下界所用的那类理论。`,
-        R`[$q(5)$](#q5) 画在这个刻度旁，几个[较小端点](#j13-gamma16) 画在它左边。尚未核实 3-huge 是否足以证明这些阈值存在。`,
-        R`Dougherty–Jech 第 9 节的逐级结论取 $k=4$，就能证明 [$q(5)$](#q5) 存在。这个充分条件没有给出所需的最弱假设。`
+        R`Karagila 的定理 7.19 表明，即使只假设 $\kappa$ 是 almost 2-huge，$V_\kappa$ 中也已有真类多个 [superhuge](#superhuge) 基数。更强的见证下界见[真类多个 2-superhuge](#superhuge-2)。`,
+        R`每个 3-huge 基数以下都有无界多个 [almost 3-huge](#almost-3) 基数。后一个假设已经足以证明 [$q(5)$](#q5) 存在。`,
+        R`Dougherty–Jech 第 9 节的逐级结论取 $k=4$，就能证明 [$q(5)$](#q5) 存在。现在有更弱的[充分条件](#almost-3)。`
     ];
-    [10.60, 10.72, 10.76, 10.78].forEach(function (x, i) {
+    [10.60, 10.72, 10.762, 10.78].forEach(function (x, i) {
         var n = i + 1;
         cardinal('huge-' + n, x, i === 0 ? 2 : 3, n + '-huge 基数',
             (n === 1 ? '' : n + R`\text{-}`) + R`\mathrm{huge}`,
@@ -179,14 +180,29 @@ $\kappa$ 可以依赖于 $f$。这让一个 Woodin 基数同时控制许多种�
 
 把每个正整数对应的存在公理都加到 ZFC 上，就得到 [ZFC + $n$-huge](#huge)。`, {
                 aliases: n === 1 ? ['huge', '1-huge'] : [n + '-huge'], focus: i ? 5200 : 1800,
-                links: [['Karagila，定义 7.18 与定理 7.19', LC + '#page=43'], ['Dougherty–Jech，逐级结论', dj]]
+                links: [['Karagila，定义 7.18 与定理 7.19', LC + '#page=43'], ['Dougherty–Jech，逐级结论', dj], ['3-huge 与较弱的存在性条件', boundary]]
             });
     });
     cardinal('superhuge', 10.68, 3, 'Superhuge 基数', R`\mathrm{superhuge}`, R`固定同一个 $\kappa$。任给序数 $\theta$，都有一个 [huge 嵌入](#huge-1) $j:V\to M$，其临界点为 $\kappa$，且 $j(\kappa)>\theta$。这也叫 1-superhuge。
 
-[$q(5)$](#q5) 的见证下界采用的理论要求有真类多个这样的基数。证明有固定长度上限。两项限制都会影响怎样解读这个下界。`, {
+把封闭长度再提高到 $j(j(\kappa))$，就得到 [2-superhuge](#superhuge-2) 的要求。`, {
         aliases: ['1-superhuge', 'superhuge'], focus: 2900,
-        links: [['Karagila，第 7 节', LC + '#page=42'], ['Goucher，短证明见证下界', 'https://github.com/apgoucher/q5_bounds']]
+        links: [['Karagila，第 7 节', LC + '#page=42']]
+    });
+    cardinal('superhuge-2', 10.728, 4, '真类多个 2-superhuge 基数',
+        R`\text{proper class of }2\text{-}\mathrm{superhuge}`,
+        R`固定 $\kappa$。若任给序数 $\theta$，都能找到临界点为 $\kappa$ 的 [2-huge](#huge-2) 嵌入 $j:V\to M$，使 $j(\kappa)>\theta$，就称 $\kappa$ 为 2-superhuge。这里 $M$ 对长度 $j(j(\kappa))$ 的序列封闭。
+
+这个刻度要求在任意序数之上都能找到这样的 $\kappa$。[$q(5)$](#q5) 的见证下界还要限制证明所用的符号数。`, {
+        aliases: ['2-superhuge', 'super-2-huge'], focus: 16000,
+        links: [['公理与两种证明预算', 'https://github.com/hzyhhzy/laver-table-results/blob/0083b86b64d1a6a4b9c11aa3cacbd03c2548fafd/two-superhuge/README.md']]
+    });
+    cardinal('almost-3', 10.758, 4, 'Almost 3-huge 基数', R`\text{almost }3\text{-}\mathrm{huge}`,
+        R`设 $j:V\to M$ 是临界点为 $\kappa$ 的初等嵌入，记 $\kappa_3=j(j(j(\kappa)))$。要求 $M$ 对每个长度严格小于 $\kappa_3$ 的序列封闭。[3-huge](#huge-3) 还要求在长度恰好为 $\kappa_3$ 时封闭。
+
+每个 3-huge 基数以下都有无界多个 almost 3-huge 基数。只需存在一个 almost 3-huge 基数，ZFC 就能证明某张有限 Laver 表的首行周期达到 32，即 [$q(5)$](#q5) 存在。`, {
+        aliases: ['almost 3-huge'], focus: 22000,
+        links: [['存在性证明', 'https://github.com/hzyhhzy/laver-table-results/blob/0083b86b64d1a6a4b9c11aa3cacbd03c2548fafd/three-huge-boundary/ALMOST.md'], ['联合定理', boundary]]
     });
     var orders = [['Hu，命题 17.1', HU + '#page=49']];
     cardinal('huge', 10.82, 1, R`ZFC + $n$-huge，逐级加入公理`, R`n\text{-}\mathrm{huge}`,
@@ -229,17 +245,17 @@ $$\exists\kappa\ \forall n\in\omega_{>0}\;n\text{-}\mathrm{huge}(\kappa).$$
 
 这一格内依次画出了 [ZFC + $n$-huge](#huge)、[各级分别存在基数](#huge-u1)、[各级共用一个基数](#huge-u2) 和 [Wholeness Axiom](#wa)。这段距离只为方便放大查看。
 
-Laver 从 $I_3$ 推出了[首行周期无界](#laver-table)。再要求嵌入经反复迭代后仍给出良基模型，就进入[可迭代性层级](#i3-iterable)。`, {
+Laver 从 $I_3$ 推出了[首行周期无界](#laver-table)。若 [$\mathrm{LTY}_1$](#lty-1) 存在，其序型严格超过这里的 PTO。再要求嵌入经反复迭代后仍给出良基模型，就进入[可迭代性层级](#i3-iterable)。`, {
         aliases: ['I3'], focus: 1400, links: [['Andretta–Dimonte，可迭代性层级', ITER + '#page=2'], ['Hu，Laver 表与反射', HU]]
     });
     cardinal('i3-iterable', 11.08, 3, R`$I_3^\infty$，可迭代的秩嵌入`, R`\text{Iterable }I_3`, R`从一个 [$I_3$](#zfc-i3) 嵌入出发，在后继步继续迭代，到极限步取直极限。第一次到达 $\omega$ 时，直极限是否良基就已经是额外的要求，记作 $\mathrm{I3}_1$。
 
-$I_3^\infty$ 要求存在一个可沿任意序数长度迭代的嵌入。Andretta 与 Dimonte 证明，这个层级位于 $I_3$ 和 [$I_2$](#zfc-i2) 之间。`, {
+$I_3^\infty$ 要求存在一个可沿任意序数长度迭代的嵌入。Andretta 与 Dimonte 证明，这个层级位于 $I_3$ 和 [$I_2$](#zfc-i2) 之间。[$\mathrm{LTY}_1$](#lty-1) 与可迭代 $I_3$ 的先后没有在图中确定。`, {
         aliases: ['I3∞', 'I3^infty', 'PTO(ZFC+I3∞)', 'PTO(ZFC+I3^infty)'], search: 'iterable I3_1', links: [['可迭代性层级与强蕴含', ITER + '#page=2']]
     });
     cardinal('zfc-i2', 11.20, 2, R`$I_2$ 与临界序列`, 'I_2', R`存在非平凡的初等嵌入 $j:V\to M$。若 $\lambda$ 是它的临界序列的上确界，就要求 $V_\lambda\subseteq M$。
 
-把这个嵌入限制在 $V_\lambda$ 上，就得到一个带额外性质的 [$I_3$](#zfc-i3) 嵌入。Qi 在构造 [$\mathrm{LTY}_1$](#lty-1) 时用到了相应的二阶反射。`, {
+把这个嵌入限制在 $V_\lambda$ 上，就得到一个带额外性质的 [$I_3$](#zfc-i3) 嵌入。Qi 在构造 [$\mathrm{LTY}_1$](#lty-1) 时用到了相应的二阶反射。[更高层 LTY](#lty) 在这里与 $I_1$ 之间的位置仅为猜测。`, {
         aliases: ['I2'], links: [['秩嵌入公理', ITER + '#page=3'], ['Qi，命题 4.8', 'https://arxiv.org/html/2501.06733v5#S4']]
     });
     cardinal('sigma13-embedding', 11.35, 3, R`$\Sigma^1_3$ 初等秩嵌入`, R`\Sigma^1_3\text{-elementary }j:V_\lambda\to V_\lambda`, R`允许在 $V_\lambda$ 上讨论它的子集。要求一个非平凡的初等自嵌入连同其对子集的自然延拓，保持 $\Sigma^1_3$ 公式的真假。
@@ -283,31 +299,30 @@ $$j:(V_{\lambda+1},A)\to(V_{\lambda+1},A).$$
         R`\mathrm{Ultraexacting}(\lambda)+V_{\lambda+1}^{\sharp}`,
         R`从 ZFC 出发，要求存在一个 [ultraexacting 基数](#ultraexacting) $\lambda$，同时 $V_{\lambda+1}^{\sharp}$ 存在。这里 sharp 是与 $L(V_{\lambda+1})$ 的不可分辨元有关的集合论对象。
 
-Aguilera、Bagaria 和 Lücke 的定理 D 表明，这两个假设合在一起，能证明 ZFC 加上[真类多个 $I_0$ 嵌入](#i0-class)的理论一致。再往右的 [Reinhardt](#reinhardt) 和 [Berkeley](#berkeley) 改用无选择公理的背景。图上跨越背景的相邻位置仅作导览。`, {
+Aguilera、Bagaria 和 Lücke 的定理 D 表明，这两个假设合在一起，能证明 ZFC 加上[真类多个 $I_0$ 嵌入](#i0-class)的理论一致。[Reinhardt](#reinhardt) 改用无选择公理的背景。图上跨越背景的相邻位置仅作导览。`, {
         aliases: ['T_UE^sharp', 'T_UE♯', 'PTO(T_UE^sharp)'], search: 'UE sharp',
         links: [['定理 D 与证明', ABL + '#page=5'], ['后续推广，定理 C', HOD]]
     });
 
     // ---------- 无选择公理的背景 ----------
-    A('reinhardt', 12.75, 'up', 2, 'theory', R`$\PTO(\mathrm{NBG}-\mathrm{AC}+\mathrm{Reinhardt})$`, {
-        title: 'Reinhardt 基数', pos: 'guess', aliases: ['Reinhardt', 'T_R', 'PTO(T_R)'], search: 'NBG 无选择公理',
-        body: R`改用不含选择公理的类理论 $\mathrm{NBG}-\mathrm{AC}$，再要求存在非平凡初等嵌入 $j:V\to V$。它的临界点称为 Reinhardt 基数。这里的自嵌入作用于整个集合宇宙。
+    A('reinhardt', 13, 'up', 0, 'theory', R`$\PTO(\mathrm{NBG}-\mathrm{AC}+\mathrm{Reinhardt})$`, {
+        title: 'Reinhardt 基数', pos: 'guess', aliases: ['Reinhardt', 'T_R', 'PTO(T_R)', 'Berkeley', '伯克利'], search: 'NBG 无选择公理 proto-Berkeley club Berkeley',
+        body: R`在不含选择公理的类理论 $\mathrm{NBG}-\mathrm{AC}$ 中，设有非平凡初等嵌入 $j:V\to V$。它的临界点，即第一个被 $j$ 移动的序数，称为 Reinhardt 基数。
 
-Kunen 的不一致性定理排除了带选择公理的这种情形。去掉选择公理后的问题仍需分别研究。McCallum 在 2026 年提出的 ZF 不一致性证明已撤回，作者指出了关于 Skolem 函数连续性的缺口。
+Kunen 的不一致性定理排除了带选择公理的这种嵌入。这里切换了基础理论，图上的位置只作参照，与相邻 ZFC 扩张的严格 PTO 比较仍需另证。
 
-此处切换了基础理论，位置不表示已经证明与左侧某个 ZFC 扩张的 PTO 严格不等式。`,
-        links: [['定义 5.1 与定理 5.2', ABL + '#page=32'], ['McCallum 的撤稿说明', 'https://arxiv.org/abs/2601.10231v3']]
-    });
-    A('berkeley', 13, 'up', 0, 'theory', R`$\PTO(\mathrm{ZF}+\mathrm{Berkeley})$`, {
-        title: 'Berkeley 基数', search: '伯克利 无选择公理',
-        body: R`在 ZF 中，要求存在一个序数 $\delta$，对任意包含 $\delta$ 作为元素的传递集合 $M$，以及任意 $\eta<\delta$，都有非平凡初等嵌入
+## 为什么不再列 Berkeley
 
-$$j:M\to M,\qquad\eta<\mathrm{crit}(j)<\delta.$$
+Berkeley 基数 $\delta>0$ 要求对每个以 $\delta$ 为元素的传递集合 $M$ 和每个 $\eta<\delta$，都有非平凡初等嵌入
 
-可以选取不同的嵌入，让临界点从下方任意逼近 $\delta$。这里对所有传递集合的量化可以直接用集合论语言表达。[Reinhardt](#reinhardt) 的定义则涉及整个宇宙上的类嵌入。
+$$j:M\to M,\qquad \eta<\mathrm{crit}(j)<\delta.$$
 
-这里沿用无选择公理的背景。图上在此结束大基数的选例，省略号右侧另列[不可计算函数](#bb)。`,
-        links: [['Aguilera–Bagaria–Lücke，定义 5.7', ABL + '#page=33'],
-            ['Cutolo，无选择公理下的相对一致性图', 'https://www.fedoa.unina.it/11570/1/cutolo_raffaella_29.pdf#page=23']]
+2026 年 12 月公布的 Lean 证明表明，ZF 甚至能排除单个 proto-Berkeley 基数。这个较弱的定义只要求每个这样的 $M$ 有临界点低于 $\delta$ 的自嵌入。因此 Berkeley 和 club Berkeley 都与 ZF 矛盾。
+
+这里对所有传递集合量化的条件很关键。该结论没有排除只考察秩层的 rank Berkeley，也没有解决无选择公理时 Reinhardt 基数的存在性问题。`,
+        links: [['Aguilera–Bagaria–Lücke，定义 5.1、5.7', ABL + '#page=32'],
+            ['ZF 排除 proto-Berkeley 的形式化', 'https://github.com/hzyhhzy/large-cardinal-research/blob/0906c34a60117e56654210317da0b651b1c41416/berkeley/lean/Verify.lean'],
+            ['从有限公式到一阶 ZF', 'https://github.com/hzyhhzy/large-cardinal-research/blob/0906c34a60117e56654210317da0b651b1c41416/berkeley/lean/README.md'],
+            ['rank Berkeley 的区别', 'https://github.com/hzyhhzy/large-cardinal-research/blob/0906c34a60117e56654210317da0b651b1c41416/research-notes/Rank-Berkeley-Mahlo.md']]
     });
 }());

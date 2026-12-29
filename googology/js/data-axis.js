@@ -26,7 +26,7 @@ GOOG.axis = {
     marks: [
         ['one', '1'], ['omega', 'ω'], ['epsilon0', 'PA'], ['bo', 'Π¹₁'], ['bms-limit', 'Z₂'],
         ['kp-omega1', 'KPω+∃ω₁'], ['z3', 'Z₃'], ['z-omega', 'Zω'], ['kp-power', 'KP𝒫'], ['zfc', 'ZFC'], ['woodin', 'W'],
-        ['zfc-i3', 'I₃'], ['zfc-i0', 'I₀'], ['berkeley', 'B'], ['bb', 'BB'], ['rayo', 'Rayo']
+        ['zfc-i3', 'I₃'], ['zfc-i0', 'I₀'], ['reinhardt', 'Re'], ['bb', 'BB'], ['rayo', 'Rayo']
     ],
     kinds: {
         number: '数', func: '函数', ordinal: '序数', notation: '记号', theory: '理论', topic: '专题'

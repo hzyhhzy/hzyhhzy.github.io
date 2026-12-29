@@ -5,7 +5,7 @@
     const G = window.GOOG, AX = G.axis, M = G.markup;
     const entries = G.entries.slice().sort((a, b) => a.x - b.x);
     const byId = new Map(entries.map(e => [e.id, e]));
-    const legacy = new Map([['srpd', 'srd'], ['sho', 'bms-limit'], ['lrpo', 'weak-tr']]);
+    const legacy = new Map([['srpd', 'srd'], ['sho', 'bms-limit'], ['lrpo', 'weak-tr'], ['berkeley', 'reinhardt']]);
 
     const $ = (sel, root) => (root || document).querySelector(sel);
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -51,7 +51,7 @@
             el.classList.add('pair');
             el.append(node('span', 'theory', M.inline(e.label)),
                 node('span', 'type-ordinal' + (e.subGuess ? ' estimate' : ''), M.inline(e.sub)));
-            if (e.subGuess) { el.title = '名称的位置示意，等号仍待证明'; }
+            if (e.subGuess) { el.title = '此处的对应依据研究稿，尚待复核'; }
         } else {
             el.innerHTML = M.inline(notation ? e.notationLabel : e.label);
         }
@@ -276,9 +276,9 @@
         AX.stages.forEach(st => parts.push('<div class="mm-stage" style="left:' + f1(mmX(st.from) + 3) + 'px;width:' +
             f1(mmX(st.to) - mmX(st.from) - 6) + 'px">' + st.name + '</div>'));
         seg('a', 0, AX.theoryStart); seg('b', AX.theoryStart, AX.gap[0]); seg('c', AX.gap[1], AX.end);
-        const compact = mm.w < 430 ? { 'kp-omega1': 'KP', 'kp-power': 'KPᴾ', zfc: 'ZF', rayo: mm.w < 350 ? 'R' : 'Rayo' } :
+        const compact = mm.w < 430 ? { 'kp-omega1': 'KP', 'kp-power': 'KPᴾ', zfc: 'ZF', rayo: mm.w < 350 ? 'Ra' : 'Rayo' } :
             mm.w < 780 ? { 'kp-omega1': 'KP+ω₁' } :
-            mm.w >= 920 ? { woodin: 'Woodin', berkeley: 'Berkeley' } : {};
+            mm.w >= 920 ? { woodin: 'Woodin', reinhardt: 'Reinhardt' } : {};
         AX.marks.forEach(([id, short]) => {
             const e = byId.get(id), x = f1(mmX(e.x));
             const text = mm.w >= 2200 ? M.inline(e.label) : M.esc(compact[id] || short);
@@ -373,6 +373,10 @@
         if (e.facts) {
             html += '<ul class="facts">' + e.facts.map(f => '<li><span class="st ' + f[0] + '">' + AX.status[f[0]] +
                 '</span><span>' + M.inline(f[1]) + '</span></li>').join('') + '</ul>';
+        }
+        if (e.tail) {
+            const groups = e.tail.match(/.{1,10}/g).map(s => '<span>' + M.esc(s) + '</span>');
+            html += '<div class="digit-tail">末 ' + e.tail.length + ' 位<samp>' + groups.join('') + '</samp></div>';
         }
         if (e.body) { html += M.block(e.body); }
         (e.code || []).forEach(key => {

@@ -12,6 +12,7 @@ $\PTO(T)$ 是理论 $T$ 能证明为良序的可计算线性序的序型上确�
 | 理论的证明论序数 | 对应的地标 |
 | $\PTO(\mathrm{PA})$ | [$\varepsilon_0$](#epsilon0) |
 | $\PTO(\Pi^1_1\CA)$ | [BO](#bo)，两行 BMS 极限 |
+| $\PTO(\Pi^1_1\text{-}\mathrm{TR}_0)$ | [EBO](#ebo)，五列 BM4 截点 |
 | $\PTO(\Pi^1_2\CA)$ | [TSSO](#tsso)，三行 BMS 极限 |
 | $\PTO(Z_2)$ | [SHO（BMS 极限）](#bms-limit) |
 | $\PTO(\mathrm{KP}_\omega+\exists\omega_1)$ | [KP 加不可数序数的存在性](#kp-omega1) |
@@ -19,15 +20,17 @@ $\PTO(T)$ 是理论 $T$ 能证明为良序的可计算线性序的序型上确�
 
 从 [$Z_2$](#bms-limit) 到 [$Z_3$](#z3) 有两格，中点是 [$\mathrm{KP}_\omega+\exists\omega_1$](#kp-omega1)。第一格里有 [SRD](#srd) 和 [Y 序列](#y-limit)，第二格里有 [BTBMS](#btbms) 和 [BLBMS](#blbms)。
 
-空心圆表示位置示意。例如 [LRPO / S🎄O](#weak-tr) 与 [SRD](#srd) 共用刻度，SRD 极限是否等于弱递归理论的证明论序数仍待证明。
+空心圆表示位置示意。例如 [LRPO / S🎄O](#weak-tr) 与 [SRD](#srd) 共用刻度，弱递归理论与十二项 Y 式的等号已有形式化。SRD 极限与这个序数相等的论证见研究稿，BTBMS 三列式仍是候选。
 
 ## 从有限阶算术走到大基数
 
 [$Z_\omega$](#z-omega) 到 [ZFC](#zfc) 两格，中点是[幂集 KP](#kp-power)。前一格从 $Z$ 开始，依次展示不同长度的幂集迭代。放大后可以比较[逐级加公理](#z-rank-union)和[用一条公理量化所有有限段](#z-rank-uniform)。[ω-Free Return](#free-return-omega) 用前者作参照。后一格展示在 $Z$ 上逐步加强的[收集公理](#collection-1)。
 
-ZFC 到 [$I_3$](#zfc-i3) 也是两格，中点是 [Woodin 基数](#woodin)。搜索 [3-huge](#huge-3) 或 [$q(5)$](#q5) 能放大查看相邻的有限表端点。[Laver Table](#laver-table) 对齐到 [ZFC + $n$-huge](#huge)，这里对每个正整数 $n$ 各加一条存在公理。对齐的依据是首行周期无界与算术反射的等价定理。
+ZFC 到 [$I_3$](#zfc-i3) 也是两格，中点是 [Woodin 基数](#woodin)。[$q(5)$](#q5) 与 [almost 3-huge](#almost-3) 对齐，表示这个假设足以证明首行周期达到 32。[Laver Table](#laver-table) 对齐到 [ZFC + $n$-huge](#huge)，这里对每个正整数 $n$ 各加一条存在公理。对齐的依据是首行周期无界与算术反射的等价定理。
 
-[$I_0$](#zfc-i0) 之后既有 ZFC 上的加强，也有无选择公理背景下的 [Reinhardt](#reinhardt) 和 [Berkeley](#berkeley)。大基数地标参考公理之间的蕴含、模型构造或一致性强度。相邻位置本身不给出 PTO 的严格不等式。
+若 [$\mathrm{LTY}_1$](#lty-1) 存在，其序型严格超过 $\PTO(\mathrm{ZFC}+I_3)$。[高阶 LTY](#lty) 标在 $I_2$ 和 $I_1$ 之间仅为猜测。
+
+[$I_0$](#zfc-i0) 之后既有 ZFC 上的加强，也有无选择公理背景下的 [Reinhardt](#reinhardt)。该词条也说明了 Berkeley 与 ZF 的矛盾。大基数地标参考公理之间的蕴含、模型构造或一致性强度。相邻位置本身不给出 PTO 的严格不等式。
 
 ## 怎样比较两个词条
 
@@ -48,7 +51,7 @@ ZFC 到 [$I_3$](#zfc-i3) 也是两格，中点是 [Woodin 基数](#woodin)。搜
 
 实心点标出地标和已知对应。空心点和标签前带小圆圈的词条仅作位置参考，不能从图上位置推出严格的大小关系。细刻度表示附近有可放大查看的词条。
 
-放大 [BTBMS](#btbms) 和 [BLBMS](#blbms) 所在区域，会看到两者共用的色带。两端标出已知上下界。严格号、所用的基本列和额外假设请看词条。
+放大 [BTBMS](#btbms) 和 [BLBMS](#blbms) 所在区域，会看到两者共用的色带。下端是[弱 $\omega$-Y](#omega-y) 的形式化比较，上端来自 BLBMS 的纸面证明。两个标签各自放在 [$\PTO(\Pi^2_1\CA)$](#pi21-ca0) 的哪一侧只为方便排版。
 
 “Lean 形式化”表示有可查的形式化证明，具体前提和计算方式以链接中的定理为准。“已证明”表示有纸面论证。“研究稿”保留尚待复核的结果。“条件成立”会列出所需假设。位置是否确定和证明采用的方式分别标记。
 

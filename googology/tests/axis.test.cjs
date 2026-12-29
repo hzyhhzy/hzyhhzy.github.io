@@ -39,12 +39,12 @@ test('one axis with ordered landmarks, unique anchors and valid intervals', () =
     }
     assert.equal(legacy.get(132), 'pi21-ca0');
     assert.equal(legacy.get(133), 'blbms');
-    assert.deepEqual([...byId.get('btbms').band], ['e0mn', 'pi22-ca0']);
+    assert.deepEqual([...byId.get('btbms').band], ['omega-y', 'pi22-ca0']);
     assert.deepEqual(byId.get('btbms').band, byId.get('blbms').band);
 });
 
 test('PTO is primary and iBLP is a regular notation entry', () => {
-    for (const id of ['epsilon0', 'bo', 'tsso', 'bms-limit', 'pi21-ca0', 'pi22-ca0', 'z3',
+    for (const id of ['epsilon0', 'bo', 'ebo', 'tsso', 'pi12-tr0', 'bms-limit', 'pi21-ca0', 'pi22-ca0', 'z3',
         'z-omega', 'zermelo', 'zfc', 'huge', 'zfc-i3', 'zfc-i0']) {
         assert.match(byId.get(id).label, /\\PTO\(/, id);
         assert.equal(byId.get(id).side, 'up');
@@ -98,7 +98,7 @@ test('upper labels pair PTO with names and keep concrete constructions below', (
     const labels = axisLabels(entries);
     const pairs = labels.filter(it => !it.notation && it.e.sub);
     assert.deepEqual(Array.from(pairs, it => it.e.id).sort(),
-        ['bho', 'bms-limit', 'bo', 'epsilon0', 'gamma0', 'sso', 'tsso', 'weak-tr']);
+        ['bho', 'bms-limit', 'bo', 'ebo', 'epsilon0', 'gamma0', 'sso', 'tsso', 'weak-tr']);
     for (const { e, side } of pairs) {
         assert.equal(side, 'up');
         assert.equal(labelType(e), 'pto');
@@ -162,7 +162,7 @@ test('each two-colour label has one article with its definitions and aliases', (
     assert.match(bms.definition, /Small Hydra Ordinal/);
     assert.equal(weak.sub, 'LRPO / S🎄O');
     assert.equal(weak.subGuess, true);
-    assert.match(weak.definition, /LRPO.*S🎄O.*待证明/);
+    assert.match(weak.definition, /LRPO.*S🎄O.*研究稿/);
     for (const [e, names] of [[bms, ['SHO', 'Small Hydra Ordinal', 'BMS 极限']],
         [weak, ['LRPO', 'S🎄O', '圣诞树', 'Large Right Projection Ordinal']]]) {
         for (const name of names) {
@@ -188,7 +188,10 @@ test('SRD shares its comparison table and mark with weak recursion', () => {
         assert.deepEqual(Array.from(matches, e => e.id).sort(), ['srd', 'weak-tr']);
     }
     for (const [a, b] of [[srd, theory], [theory, srd]]) {
-        assert.ok(a.facts.some(([status, s]) => status === 'conj' && s.includes('](#' + b.id + ')')));
+        assert.ok(a.facts.some(([status, s]) => status === 'paper' && s.includes('](#' + b.id + ')')));
+        assert.ok(a.facts.some(([status, s]) => status === 'conj' && s.includes('BTBMS')));
+        assert.ok(a.facts.some(([status, s]) => status === 'lean' && s.includes('十二项 Y')));
+        assert.ok(a.links.some(([, url]) => url.endsWith('/OneYTruth/WeakTR.lean')));
     }
 });
 
@@ -228,7 +231,7 @@ test('huge landmarks distinguish the scheme and both quantifier orders', () => {
 
 test('high theory landmarks, aligned applications and ordered finite endpoints', () => {
     const x = id => byId.get(id).x;
-    const high = ['bms-limit', 'kp-omega1', 'z3', 'z-omega', 'kp-power', 'zfc', 'woodin', 'zfc-i3', 'zfc-i0', 'berkeley'];
+    const high = ['bms-limit', 'kp-omega1', 'z3', 'z-omega', 'kp-power', 'zfc', 'woodin', 'zfc-i3', 'zfc-i0', 'reinhardt'];
     assert.deepEqual(high.map(x), [4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
     assert.equal(axis.theoryStart, x('kp-omega1'));
     assert.deepEqual(Array.from(axis.marks, ([id]) => x(id)), Array.from({length: 16}, (_, i) => i));
@@ -244,20 +247,27 @@ test('high theory landmarks, aligned applications and ordered finite endpoints',
     function checkOrder(ids) {
         ids.slice(1).forEach((id, i) => assert.ok(x(ids[i]) < x(id), id));
     }
+    checkOrder(['bo', 'scg', 'tfb', 'ebo', 'tsso', 'pi12-tr0', 'bms-limit']);
     checkOrder(['bms-limit', 'tbms', 'srd', 'y-1343', 'y-14', 'y-15', 'y-limit', 'omega-y', 'e0mn',
         'kp-omega1', 'btbms', 'pi21-ca0', 'blbms', 'pi22-ca0', 'z3']);
     checkOrder(['z-omega', 'zermelo', 'z-rank', 'z-rank-3',
         'z-rank-4', 'z-rank-union', 'z-rank-uniform', 'z-omega-square', 'z-omega-power',
         'kp-power', 'collection-1', 'collection-2', 'collection-3', 'collection-4', 'zfc']);
-    checkOrder(['huge-1', 'superhuge', 'huge-2', 'blp-25', 'blp-tower', 'j13-gamma16',
-        'j11-kappa3', 'q63', 'q53', 'huge-3', 'q5', 'huge-4', 'huge', 'huge-u1', 'huge-u2',
-        'wa', 'zfc-i3', 'i3-iterable', 'zfc-i2', 'sigma13-embedding', 'zfc-i1', 'zfc-i0',
-        'i0-class', 'ue-sharp', 'reinhardt', 'berkeley', 'bb', 'rayo']);
-    assert.ok(x('berkeley') < axis.gap[0] && axis.gap[1] < x('bb'));
+    checkOrder(['huge-1', 'superhuge', 'huge-2', 'blp-25', 'superhuge-2', 'blp-tower', 'j13-gamma16',
+        'j11-kappa3', 'q63', 'q53', 'q5', 'huge-3', 'huge-4', 'huge', 'huge-u1', 'huge-u2',
+        'wa', 'zfc-i3', 'lty-1', 'i3-iterable', 'zfc-i2', 'sigma13-embedding', 'lty', 'zfc-i1', 'zfc-i0',
+        'i0-class', 'ue-sharp', 'reinhardt', 'bb', 'rayo']);
+    assert.ok(!byId.has('berkeley'));
+    assert.ok(byId.get('reinhardt').aliases.includes('Berkeley'));
+    assert.ok(x('reinhardt') < axis.gap[0] && axis.gap[1] < x('bb'));
     for (const id of ['blp-25', 'blp-tower']) {
         assert.ok(byId.get(id).label.includes('(J_{11}(J_3))(J_7)'), id);
     }
-    assert.ok(x('q5') - x('huge-3') < 0.01);
+    assert.ok(x('huge-3') - x('q5') < 0.01);
+    assert.equal(x('q5'), x('almost-3'));
+    assert.ok(byId.get('lty-1').facts.some(([status, s]) => status === 'lean' && s.includes('I_3')));
+    assert.match(byId.get('lty').label, /猜测/);
+    assert.ok(byId.get('lty').facts.some(([status, s]) => status === 'conj' && s.includes('I_2') && s.includes('I_1')));
     for (const id of ['blp-25', 'blp-tower', 'j13-gamma16', 'j11-kappa3', 'q63', 'q53', 'q5',
         'lty-1', 'lty', 'free-return-omega']) {
         const e = byId.get(id);
@@ -267,6 +277,34 @@ test('high theory landmarks, aligned applications and ordered finite endpoints',
     }
     for (const key of ['free-return', 'free-return-zw']) {
         assert.match(code[key].source, /if B\[j\]\[0\] < r/);
+    }
+});
+
+test('TREE(3) and SCG(3) have the correct 100-digit tails under the stated conventions', () => {
+    const mod = 10n ** 100n;
+    function pow2(exp) {
+        let y = 1n;
+        for (let b = 2n; exp > 0n; exp >>= 1n) {
+            if (exp & 1n) { y = y * b % mod; }
+            b = b * b % mod;
+        }
+        return y;
+    }
+    // Once exponents exceed 100, adding 10^100 leaves powers of 2 unchanged modulo 10^100.
+    function stable(z, step) {
+        for (let i = 0; i < 101; i++) { z = step(z) % mod; }
+        assert.equal(step(z) % mod, z);
+        return z;
+    }
+    function check(id, value, source) {
+        const e = byId.get(id);
+        assert.equal(e.tail, (value % mod).toString().padStart(100, '0'));
+        assert.ok(e.facts.some(([status, s]) => status === source && s.includes('100 位')));
+    }
+    check('tree3', 4n * stable(65536n, pow2) - 1n, 'lean');
+    // The second iterates of f(z) = 3 * 2^(z-1) starting from 3, 4 and 6.
+    for (const seed of [6144n, 3n << 23n, 3n << 95n]) {
+        check('scg', 2n * stable(seed, z => 3n * pow2(z - 1n)) - 9n, 'paper');
     }
 });
 

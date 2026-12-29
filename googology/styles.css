@@ -205,6 +205,9 @@ rect.hit { fill: transparent; }
 .reps dt { color: var(--muted); font-size: 12.5px; line-height: 24px; background: color-mix(in srgb, var(--page) 60%, transparent); }
 .reps dd { overflow-x: auto; overflow-y: hidden; }
 .reps dt:last-of-type, .reps dd:last-of-type { border-bottom: 0; }
+.digit-tail { margin: 0 0 16px; padding: 10px; border-radius: 10px; background: var(--code-bg); color: var(--muted); text-align: center; font-size: 12px; }
+.digit-tail samp { display: block; margin: 4px auto 0; max-width: 22ch; color: var(--text); font: 15px/1.55 var(--mono); user-select: all; }
+.digit-tail samp span { display: inline-block; margin: 0 .4ch; }
 .facts { margin: 0 0 16px; padding: 0; list-style: none; }
 .facts li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px dashed var(--line); }
 .facts li:last-child { border-bottom: 0; }
