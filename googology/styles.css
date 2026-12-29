@@ -200,6 +200,7 @@ rect.hit { fill: transparent; }
 .chip { padding: 1px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 12px; line-height: 20px; white-space: nowrap; }
 .chip[class*="type-"] { color: var(--ink); background: color-mix(in srgb, var(--ink) 12%, var(--surface)); }
 .chip.warn { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+#d-body .limits { padding: 8px 12px; border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); font-size: 13px; }
 .reps { display: grid; grid-template-columns: max-content minmax(0, 1fr); margin: 0 0 16px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .reps dt, .reps dd { margin: 0; padding: 7px 12px; border-bottom: 1px solid var(--line); }
 .reps dt { color: var(--muted); font-size: 12.5px; line-height: 24px; background: color-mix(in srgb, var(--page) 60%, transparent); }

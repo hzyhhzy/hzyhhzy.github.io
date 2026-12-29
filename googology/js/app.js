@@ -5,6 +5,7 @@
     const G = window.GOOG, AX = G.axis, M = G.markup;
     const entries = G.entries.slice().sort((a, b) => a.x - b.x);
     const byId = new Map(entries.map(e => [e.id, e]));
+    const bounded = entries.filter(e => e.band);
     const legacy = new Map([['srpd', 'srd'], ['sho', 'bms-limit'], ['lrpo', 'weak-tr'], ['berkeley', 'reinhardt']]);
 
     const $ = (sel, root) => (root || document).querySelector(sel);
@@ -205,16 +206,16 @@
         s.push('<defs><linearGradient id="axg" gradientUnits="userSpaceOnUse" x1="' + f1(x0) + '" x2="' + f1(fx) +
             '" y1="0" y2="0"><stop offset="0" class="ga"/><stop offset="1" class="gb"/></linearGradient></defs>');
 
-        // 同一组界只画一次，端点跟随词条。刻度之间不作线性插值。
-        const bands = new Set();
-        entries.forEach(e => {
-            if (!e.band || !e.item.row || bands.has(e.band.join())) { return; }
-            bands.add(e.band.join());
+        // 上界因词条而异。仅显示当前词条的区间，避免相交色带被读成同一条。
+        bounded.forEach(e => {
+            if (!e.item.row) { return; }
+            s.push('<g data-band="' + e.id + '" pointer-events="none" display="none">');
             const [a, b] = e.band.map(id => f1(X(byId.get(id).x)));
             s.push('<line class="bound" x1="' + a + '" x2="' + b + '" y1="' + y0 + '" y2="' + y0 + '"/>');
             for (const x of [a, b]) {
                 s.push('<line class="cap" x1="' + x + '" x2="' + x + '" y1="' + (y0 - 10) + '" y2="' + (y0 + 10) + '"/>');
             }
+            s.push('</g>');
         });
 
         s.push('<line class="axis" stroke="url(#axg)" x1="' + f1(x0) + '" x2="' + f1(fx) + '" y1="' + y0 + '" y2="' + y0 + '"/>');
@@ -364,8 +365,12 @@
     function entryHtml(e) {
         const chips = ['<span class="chip type-' + G.labelType(e) + '">' + AX.kinds[e.kind] + '</span>'];
         if (e.pos === 'guess') { chips.push('<span class="chip warn">位置示意</span>'); }
-        if (e.band) { chips.push('<span class="chip">有上下界</span>'); }
+        if (e.band) { chips.push('<span class="chip">比较区间</span>'); }
         let html = '<div class="chips">' + chips.join('') + '</div><h2>' + M.inline(e.title || e.label) + '</h2>';
+        if (e.band) {
+            const [lo, hi] = e.band.map(id => '[' + byId.get(id).label + '](#' + id + ')');
+            html += '<p class="limits">' + M.inline('下界 ' + lo + '　上界 ' + hi) + '</p>';
+        }
         if (e.definition) { html += M.block(e.definition); }
         if (e.reps) {
             html += '<dl class="reps">' + e.reps.map(r => '<dt>' + M.esc(r[0]) + '</dt><dd>' + M.inline(r[1]) + '</dd>').join('') + '</dl>';
@@ -527,7 +532,12 @@
         return byId.get(id)?.x ?? null;
     }
     function highlight() {
-        const at = hovered ?? focused ?? byId.get(view.sel)?.x;
+        const selected = byId.get(view.sel);
+        const at = hovered ?? focused ?? selected?.x;
+        const band = bounded.find(e => e.x === at && e.item.row) || selected;
+        gfx.querySelectorAll('[data-band]').forEach(group => {
+            group.setAttribute('display', group.dataset.band === band?.id ? 'inline' : 'none');
+        });
         stage.querySelectorAll('.related').forEach(el => el.classList.remove('related'));
         if (at == null) { return; }
         stage.querySelectorAll('[data-at="' + at + '"]').forEach(el => el.classList.add('related'));

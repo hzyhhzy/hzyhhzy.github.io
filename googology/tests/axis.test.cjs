@@ -39,8 +39,23 @@ test('one axis with ordered landmarks, unique anchors and valid intervals', () =
     }
     assert.equal(legacy.get(132), 'pi21-ca0');
     assert.equal(legacy.get(133), 'blbms');
-    assert.deepEqual([...byId.get('btbms').band], ['omega-y', 'pi22-ca0']);
-    assert.deepEqual(byId.get('btbms').band, byId.get('blbms').band);
+});
+
+test('separate research bounds for mountain and matrix notation systems', () => {
+    for (const [id, upper] of [['e0mn', 'kp-omega1'], ['btbms', 'pi21-ca0'], ['blbms', 'pi22-ca0']]) {
+        const e = byId.get(id);
+        assert.equal(e.pos, 'guess');
+        assert.deepEqual([...e.band], ['omega-y', upper]);
+        assert.ok(e.facts.some(([s]) => s === 'paper'));
+    }
+    const b = byId.get('btbms');
+    assert.ok(b.facts.some(([s, t]) => s === 'paper' && t.includes('Pi^2_1')));
+    assert.ok(b.facts.some(([s, t]) => s === 'open' && t.includes('#kp-omega1')));
+    assert.ok(!b.facts.some(([s, t]) => s === 'lean' && t.includes('Pi^2_1')));
+    for (const file of ['R5TRExtraComplete.lean', 'R5AdmissibleDomainTheory.lean', 'kp-strict.md']) {
+        assert.ok(b.links.some(([, url]) => url.endsWith(file)), file);
+    }
+    assert.match(byId.get('e0mn').body, /R\(03011\).*R\(D\)[\s\S]*W\[24\]/);
 });
 
 test('PTO is primary and iBLP is a regular notation entry', () => {
@@ -210,7 +225,7 @@ test('PTO labels name the theories without paper-specific shorthand', () => {
         ['measurable', 'Measurable'], ['supercompact', 'Supercompact'],
         ['extendible', 'Extendible'], ['wa', 'Wholeness Axiom'], ['i3-iterable', 'Iterable'],
         ['sigma13-embedding', 'elementary'], ['i0-class', 'proper class of'],
-        ['ue-sharp', 'Ultraexacting'], ['reinhardt', 'NBG-AC+Reinhardt']
+        ['ue-sharp', 'Ultraexacting'], ['reinhardt', 'ZF+Reinhardt']
     ]) {
         assert.ok(label(id).includes(name), id);
     }
@@ -258,7 +273,11 @@ test('high theory landmarks, aligned applications and ordered finite endpoints',
         'wa', 'zfc-i3', 'lty-1', 'i3-iterable', 'zfc-i2', 'sigma13-embedding', 'lty', 'zfc-i1', 'zfc-i0',
         'i0-class', 'ue-sharp', 'reinhardt', 'bb', 'rayo']);
     assert.ok(!byId.has('berkeley'));
-    assert.ok(byId.get('reinhardt').aliases.includes('Berkeley'));
+    const reinhardt = byId.get('reinhardt');
+    assert.ok(reinhardt.aliases.includes('Berkeley'));
+    assert.ok(reinhardt.aliases.includes('PTO(NBG-AC+Reinhardt)'));
+    assert.match(reinhardt.body, /真类.*分离和替换/);
+    assert.match(reinhardt.body, /NBG/);
     assert.ok(x('reinhardt') < axis.gap[0] && axis.gap[1] < x('bb'));
     for (const id of ['blp-25', 'blp-tower']) {
         assert.ok(byId.get(id).label.includes('(J_{11}(J_3))(J_7)'), id);

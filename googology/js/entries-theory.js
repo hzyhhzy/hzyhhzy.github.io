@@ -305,11 +305,16 @@ Aguilera、Bagaria 和 Lücke 的定理 D 表明，这两个假设合在一起�
     });
 
     // ---------- 无选择公理的背景 ----------
-    A('reinhardt', 13, 'up', 0, 'theory', R`$\PTO(\mathrm{NBG}-\mathrm{AC}+\mathrm{Reinhardt})$`, {
-        title: 'Reinhardt 基数', pos: 'guess', aliases: ['Reinhardt', 'T_R', 'PTO(T_R)', 'Berkeley', '伯克利'], search: 'NBG 无选择公理 proto-Berkeley club Berkeley',
-        body: R`在不含选择公理的类理论 $\mathrm{NBG}-\mathrm{AC}$ 中，设有非平凡初等嵌入 $j:V\to V$。它的临界点，即第一个被 $j$ 移动的序数，称为 Reinhardt 基数。
+    A('reinhardt', 13, 'up', 0, 'theory', R`$\PTO(\mathrm{ZF}+\mathrm{Reinhardt})$`, {
+        title: 'Reinhardt 基数', pos: 'guess', aliases: ['Reinhardt', 'ZF+Reinhardt', 'ZFR', 'PTO(NBG-AC+Reinhardt)', 'T_R', 'PTO(T_R)', 'Berkeley', '伯克利'],
+        search: 'GB NBG−AC ZF(j) 无选择公理 proto-Berkeley club Berkeley',
+        body: R`设有非平凡初等嵌入 $j:V\to V$。它的临界点，即第一个被 $j$ 移动的序数，称为 Reinhardt 基数。Kunen 的不一致性定理排除了带选择公理的这种嵌入。
 
-Kunen 的不一致性定理排除了带选择公理的这种嵌入。这里切换了基础理论，图上的位置只作参照，与相邻 ZFC 扩张的严格 PTO 比较仍需另证。
+## 这里的 ZF + Reinhardt 指什么
+
+$j$ 的定义域是整个集合宇宙，所以它的图是真类。普通 ZF 的变量只能指集合。这里的写法是简写，具体做法是在 ZF 的语言中加入函数符号 $j$，允许分离和替换公理使用含 $j$ 的公式，再要求 $j$ 非平凡且对原集合论语言初等。
+
+也可以用无选择公理的类理论 $\mathrm{NBG}-\mathrm{AC}$，直接断言存在这样的类函数。对这个单一嵌入，两种写法能证明的纯集合论命题相同，因而给出同一个 PTO。图中与相邻 ZFC 扩张的先后仍只作参照。
 
 ## 为什么不再列 Berkeley
 
@@ -320,7 +325,8 @@ $$j:M\to M,\qquad \eta<\mathrm{crit}(j)<\delta.$$
 2026 年 12 月公布的 Lean 证明表明，ZF 甚至能排除单个 proto-Berkeley 基数。这个较弱的定义只要求每个这样的 $M$ 有临界点低于 $\delta$ 的自嵌入。因此 Berkeley 和 club Berkeley 都与 ZF 矛盾。
 
 这里对所有传递集合量化的条件很关键。该结论没有排除只考察秩层的 rank Berkeley，也没有解决无选择公理时 Reinhardt 基数的存在性问题。`,
-        links: [['Aguilera–Bagaria–Lücke，定义 5.1、5.7', ABL + '#page=32'],
+        links: [['Schlutzenberg，ZF(j) 与 ZFR 的约定', 'https://arxiv.org/pdf/2002.01215#page=3'],
+            ['Aguilera–Bagaria–Lücke，定义 5.1、5.7', ABL + '#page=32'],
             ['ZF 排除 proto-Berkeley 的形式化', 'https://github.com/hzyhhzy/large-cardinal-research/blob/0906c34a60117e56654210317da0b651b1c41416/berkeley/lean/Verify.lean'],
             ['从有限公式到一阶 ZF', 'https://github.com/hzyhhzy/large-cardinal-research/blob/0906c34a60117e56654210317da0b651b1c41416/berkeley/lean/README.md'],
             ['rank Berkeley 的区别', 'https://github.com/hzyhhzy/large-cardinal-research/blob/0906c34a60117e56654210317da0b651b1c41416/research-notes/Rank-Berkeley-Mahlo.md']]
