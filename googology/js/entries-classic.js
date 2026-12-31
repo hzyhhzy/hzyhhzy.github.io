@@ -496,10 +496,11 @@ $$\SCG(n)\equiv\SCG(3)+3-n\pmod{10^{100}}\qquad(n\ge3).$$`,
         definition: R`TSSO 是所有行数不超过三的 [BMS](#bms-limit) 标准矩阵所表示的序数的上确界。`,
         links: [['三行等号与一般行数定理', ROWS], ['本原递归版本', 'https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/main/bms-bounds/Primitive.lean']]
     });
-    A('pi12-tr0', 3.94, 'up', 3, 'theory', R`$\PTO(\Pi^1_2\text{-}\mathrm{TR}_0)$`, {
-        title: R`$\Pi^1_2$ 超限递归`, search: 'Π¹₂-TR₀ Pi12-TR0', focus: 3800,
-        reps: [['BM4 截点', R`$(0000)(1111)(2111)(3100)(2000)$`]],
-        body: R`允许沿良序用 $\Pi^1_2$ 公式作超限递归。其良序序数严格大于 [TSSO](#tsso)，严格小于 $\PTO(\Pi^1_3\CA)$。这是 [BM4 交错定理](#bms-limit) 中 $n=2$ 的情形。`,
-        links: [['五列截点与交错定理', TR0]]
+    A('pi13-ca0', 3.94, 'up', 3, 'theory', R`$\PTO(\Pi^1_3\CA)$`, {
+        notationLabel: R`$(00000)(11111)$`, aliases: ['Π¹₃-CA₀', 'Pi13-CA0', '四行 BMS 极限'],
+        title: R`$\PTO(\Pi^1_3\CA)$ 与四行 BMS 极限`, search: 'BM4 五行两列截点', focus: 3800,
+        facts: [['lean', R`$\PTO(\Pi^1_3\CA)=\left|(00000)(11111)\right|_{\mathrm{BMS}}$。`]],
+        body: R`在 [BMS](#bms-limit) 中，$(00000)(11111)$ 的两列各有五行。严格小于它的标准矩阵恰好是行数不超过四的全部标准矩阵，因此这个五行截点的秩就是四行 BMS 的极限。`,
+        links: [['有限行极限与两列截点定理', ROWS]]
     });
 }());

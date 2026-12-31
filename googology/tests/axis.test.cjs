@@ -77,7 +77,7 @@ test('separate research bounds for mountain and matrix notation systems', () => 
 });
 
 test('PTO is primary and iBLP is a regular notation entry', () => {
-    for (const id of ['epsilon0', 'bo', 'ebo', 'tsso', 'pi12-tr0', 'bms-limit', 'pi21-ca0', 'pi22-ca0', 'z3',
+    for (const id of ['epsilon0', 'bo', 'ebo', 'tsso', 'pi13-ca0', 'bms-limit', 'pi21-ca0', 'pi22-ca0', 'z3',
         'z-omega', 'zermelo', 'zfc', 'huge', 'zfc-i3', 'zfc-i0']) {
         assert.match(byId.get(id).label, /\\PTO\(/, id);
         assert.equal(byId.get(id).side, 'up');
@@ -86,6 +86,11 @@ test('PTO is primary and iBLP is a regular notation entry', () => {
     assert.equal(byId.get('iblp').x, byId.get('z3').x);
     assert.equal(byId.get('iblp').label, 'iBLP (030)');
     assert.equal(byId.get('tsso').sub, 'TSSO');
+    assert.ok(!byId.has('pi12-tr0'));
+    const fourRows = byId.get('pi13-ca0');
+    assert.equal(fourRows.x, 3.94);
+    assert.equal(fourRows.label, String.raw`$\PTO(\Pi^1_3\CA)$`);
+    assert.equal(markup.plain(fourRows.notationLabel), '(00000)(11111)');
     assert.equal(byId.get('bms-limit').notationLabel, 'BMS 极限');
     for (const id of ['pi21-ca0', 'pi22-ca0']) {
         assert.equal(byId.get(id).sub, undefined);
@@ -147,7 +152,7 @@ test('upper labels pair PTO with names and keep concrete constructions below', (
             assert.equal(e.side, 'down', e.id);
         }
         const subs = labels.filter(it => it.notation && it.e === e);
-        const expected = ['bms-limit', 'y-limit'].includes(e.id) ? ['down'] : [];
+        const expected = ['pi13-ca0', 'bms-limit', 'y-limit'].includes(e.id) ? ['down'] : [];
         assert.deepEqual(Array.from(subs, it => it.side), expected, e.id);
     }
 });
@@ -293,7 +298,7 @@ test('high theory landmarks, aligned applications and ordered finite endpoints',
     function checkOrder(ids) {
         ids.slice(1).forEach((id, i) => assert.ok(x(ids[i]) < x(id), id));
     }
-    checkOrder(['bo', 'scg', 'tfb', 'ebo', 'tsso', 'pi12-tr0', 'bms-limit']);
+    checkOrder(['bo', 'scg', 'tfb', 'ebo', 'tsso', 'pi13-ca0', 'bms-limit']);
     checkOrder(['bms-limit', 'tbms', 'srd', 'y-1343', 'y-14', 'y-15', 'y-limit', 'omega-y', 'e0mn',
         'kp-omega1', 'btbms', 'blbms', 'pi21-ca0', 'pi22-ca0', 'z3']);
     checkOrder(['z-omega', 'zermelo', 'z-rank', 'z-rank-3',

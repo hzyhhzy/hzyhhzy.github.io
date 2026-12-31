@@ -14,6 +14,7 @@ $\PTO(T)$ 是理论 $T$ 能证明为良序的可计算线性序的序型上确�
 | $\PTO(\Pi^1_1\CA)$ | [BO](#bo)，两行 BMS 极限 |
 | $\PTO(\Pi^1_1\text{-}\mathrm{TR}_0)$ | [EBO](#ebo)，五列 BM4 截点 |
 | $\PTO(\Pi^1_2\CA)$ | [TSSO](#tsso)，三行 BMS 极限 |
+| $\PTO(\Pi^1_3\CA)$ | [$(00000)(11111)$](#pi13-ca0)，四行 BMS 极限 |
 | $\PTO(Z_2)$ | [SHO（BMS 极限）](#bms-limit) |
 | $\PTO(\mathrm{KP}_\omega+\exists\omega_1)$ | [KP 加不可数序数的存在性](#kp-omega1) |
 | $\PTO(Z_3)$ | [iBLP (030)](#iblp) |
