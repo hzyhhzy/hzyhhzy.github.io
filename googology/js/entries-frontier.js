@@ -20,6 +20,10 @@
     var tbmsY = 'https://github.com/Phyrion1343/TBMS-1Y-Lean/blob/be6ab829f27091d9d98b2e09d3d5532cc7a159e2/';
     var weakOmega = ['弱 ω-Y 与 BTBMS 的初段同构', 'https://github.com/cw-ggg/Weak-Omega-Y-BTBMS-3211/blob/af781a53d4b69c981321c2ca445356931ba1903e/Proof/R5WEquality.lean'];
     var kpStrict = ['KP 与三阶理解公理的严格界', COMP + 'papers/iblp/kp-strict.md'];
+    var matrix = COL + '/blob/c661a684dab7905af3fdc3cc31ce1f1d77e7ade5/research/blbms/';
+    var matrixEmbedding = ['BTBMS 到 BLBMS v2 的严格嵌入', matrix + 'lean/Compare/Strict.lean'];
+    var matrixUpper = ['BLBMS v2 的三阶全域上界', matrix + 'lean/Bound/Strict.lean'];
+    var matrixCut = ['BTBMS 极限的精确截点（研究稿）', matrix + 'btbms-cut.zh-CN.md'];
     var LT = 'https://github.com/Rogerhu12/laver-reflection/blob/90b46bfe40481994ea73a3d79de9dd3b9ff8423b/LTF/Transfer/';
 
     // ---------- BMS 极限 ----------
@@ -377,26 +381,24 @@ Googology Wiki 的证明论序数表列出了这个候选截点。cw-ggg 的 [BT
         links: [kpStrict, joinedY, ['普通 ε₀MN 上界', COMP + 'papers/iblp/e0mn.md'], kpCut, kpLower, btbmsChain,
             ['KP 和实数域递归的界', IBLP + 'lean/KPLevels/Location.lean'], ['公理约定', IBLP + 'z3-next/kp.md']]
     });
-    A('pi21-ca0', 5.34, 'up', 2, 'theory', R`$\PTO(\Pi^2_1\CA)$`, {
+    A('pi21-ca0', 5.60, 'up', 2, 'theory', R`$\PTO(\Pi^2_1\CA)$`, {
         old: [132], prio: 1, search: 'Π²₁-CA₀ Pi21 三阶概括',
         title: R`$\PTO(\Pi^2_1\CA)$ 与三阶全称概括`,
         body: R`$\Pi^2_1$ 公式以一个全称的第三阶量词块开头，随后只量化数与实数。$\Pi^2_1\CA$ 对这类公式给出概括。作为对照，$\Pi^1_2$ 的交替量词量化的是实数，属于二阶算术。
 
-这里对应原版 [iBLP](#iblp) 的 $R(0302)$。研究稿给出两条分别通向这个上界的比较。
+这里对应原版 [iBLP](#iblp) 的 $R(0302)$。两组比较都以这个刻度为严格上界。
 
-- [普通 $\varepsilon_0\mathrm{MN}$](#e0mn) 的极限严格低于 [KP 加 $\omega_1$](#kp-omega1) 的 PTO，后者又严格低于这里。
-- [BTBMS](#btbms) 的极限不超过带全体实数良序的低型递归理论的 PTO，研究稿把该理论的 PTO 严格放在这里以下。
-
-[BLBMS](#blbms) 的极限与本刻度的先后仍未确定。`,
-        links: [kpStrict, realOrder, btbmsChain, ['三阶概括的等号', IBLP + 'lean/ZThree/Equality.lean'], ['弱 ω-Y 的上界', IBLP + 'lean/KPLevels/Location.lean']]
+- **研究稿**　[普通 $\varepsilon_0\mathrm{MN}$](#e0mn) 的极限严格低于 [KP 加 $\omega_1$](#kp-omega1) 的 PTO，后者又严格低于这里。
+- **Lean 形式化**　[BTBMS](#btbms) 的极限严格低于 [BLBMS v2](#blbms) 的极限，后者又严格低于这里。这个比较直接在三阶算术中处理整个标准域。`,
+        links: [matrixEmbedding, matrixUpper, kpStrict, ['三阶概括的等号', IBLP + 'lean/ZThree/Equality.lean'], ['弱 ω-Y 的上界', IBLP + 'lean/KPLevels/Location.lean']]
     });
-    A('pi22-ca0', 5.68, 'up', 2, 'theory', R`$\PTO(\Pi^2_2\CA)$`, {
+    A('pi22-ca0', 5.80, 'up', 2, 'theory', R`$\PTO(\Pi^2_2\CA)$`, {
         search: 'Π²₂-CA₀ Pi22 三阶概括',
         title: R`$\PTO(\Pi^2_2\CA)$ 与三阶量词交替`,
         body: R`在第三阶全称量词块之后再允许一个第三阶存在量词块，就得到这里的概括片段。
 
-[BLBMS v2](#blbms) 的全域良序证明用到了这一层。结合 [BTBMS](#btbms) 的截点定理，两个系统的极限都严格低于这个地标。对 BTBMS，另有经由实数域递归得到的[更紧上界](#pi21-ca0)。`,
-        links: [['三阶概括的等号', IBLP + 'lean/ZThree/Equality.lean'], ['BLBMS 三阶上界', COLB + 'research/blbms/well-ordering.zh-CN.md']]
+[BLBMS v2](#blbms) 早期的全域良序证明使用了这一层。新的形式化证明只用[一个全称块](#pi21-ca0)就给出了整个标准序的严格上界。`,
+        links: [['三阶概括的等号', IBLP + 'lean/ZThree/Equality.lean'], matrixUpper, ['早期的良序证明', matrix + 'well-ordering.zh-CN.md']]
     });
     A('z3', 6, 'up', 0, 'theory', R`$\PTO(Z_3)$`, {
         old: [115], search: 'Z₃ 三阶算术', title: R`$\PTO(Z_3)$ 与三阶算术`,
@@ -513,9 +515,19 @@ $$U_0=\omega,\qquad U_{i+1}=\bigcup_{m<\omega}\mathcal P^m(U_i).$$
 
     // ---------- 不可计算段 ----------
     A('bb', 14, 'down', 0, 'func', R`$\BB(n)$`, {
-        old: [121], title: R`忙碌海狸 $\BB(n)$`,
-        body: R`从全空纸带开始，考虑所有恰有 $n$ 个非停机状态、使用两种符号的确定型图灵机。在最终停机的机器中，取停机前运行步数的最大值，就是 $\BB(n)$。每个值都是有限的，整个函数不可计算。`,
-        links: [['Champions：各状态数的纪录机器与已知步数', 'https://wiki.bbchallenge.org/wiki/Champions']]
+        old: [121], title: R`忙碌海狸 $\BB(n)$`, search: 'BB(168) 168 态 Busy Beaver',
+        body: R`从全空纸带开始，考虑所有恰有 $n$ 个非停机状态、使用两种符号的确定型图灵机。在最终停机的机器中，取停机前运行步数的最大值，就是 $\BB(n)$。每个值都是有限的，整个函数不可计算。
+
+## 一台 168 态机器
+
+研究稿用 [$I_0$](#zfc-i0) 证明了一台 168 态二色图灵机停机。用 [Laver 表的首行周期函数](#laver-table) $q$ 可以写出其运行步数的一个较弱下界。记 $Q(t)$ 为从 5 开始连续应用 $q$ 共 $t$ 次的结果，令 $A=Q(4)$。则在这个假设下，
+
+$$\BB(168)>Q^{[A]}(A).$$
+
+右边从 $A$ 出发，再连续应用 $Q$ 共 $A$ 次。`,
+        links: [['168 态机与停机假设', 'https://github.com/hzyhhzy/busy-beaver-results/blob/7ad1840f1b773fe3fe79ccd870431662b50a4fe7/bb168/README.zh-CN.md'],
+            ['迭代次数的下界', 'https://github.com/hzyhhzy/busy-beaver-results/blob/7ad1840f1b773fe3fe79ccd870431662b50a4fe7/bb168/schedules.zh-CN.md'],
+            ['Champions：各状态数的纪录机器与已知步数', 'https://wiki.bbchallenge.org/wiki/Champions']]
     });
     A('golf', 14, 'down', 3, 'topic', '大数高尔夫', {
         old: [131], title: '大数高尔夫：有限长度的程序最多能输出多大',
@@ -535,20 +547,19 @@ Rayo 在 2007 年“大数对决”的最终定义取 $n=10^{100}$，用外部�
     });
 
     // ---------- 矩阵记号 ----------
-    A('btbms', 5.16, 'down', 2, 'notation', 'BTBMS', {
+    A('btbms', 5.20, 'down', 2, 'notation', 'BTBMS', {
         old: [128], pos: 'guess', band: ['kp-omega1', 'pi21-ca0'], tentativeLower: true,
         search: 'Bubby3 BTBM Asheep233 3211 cw-ggg 可容许序数 KP TR0 TR₀ SRD ()(1^(2,1))(2) ()(1^(2,2)(3,3)) ()(1^(2,2)(3,3)(4,4))',
         title: 'BTBMS 的极限与上下界',
         reps: [
             ['弱 ω-Y 截点', R`$()(1^{(2,2)(3)})$，也记作 3211`],
-            ['在 BLBMS 中', R`$\lim(\mathrm{BTBMS})=\left|()(1^{(2)})(2)\right|_{\mathrm{BLBMS}}$`]
+            ['在 BLBMS 中（研究稿）', R`$\lim(\mathrm{BTBMS})=\left|()(1^{(2)})(2)\right|_{\mathrm{BLBMS}}$`]
         ],
         facts: [
             ['lean', R`普通 BTBMS 的全部标准有限式按语法序良序。记其序型为 $B$。弱 $\omega$-Y 对应其中一个严格初段，故 $\lim(\omega\text{-}Y)<B$。`],
             ['paper', R`[普通 $\varepsilon_0\mathrm{MN}$](#e0mn) 的嵌入稿给出 $\lim(\varepsilon_0\mathrm{MN})<B$，尚待独立复核。`],
             ['conj', R`图中将 $B$ 放在 [KP 加 $\omega_1$](#kp-omega1) 的 PTO 之后。这个严格下界尚未找到公开证明。`],
-            ['paper', R`结合实数域递归的严格上界，得到 $B<\PTO(\Pi^2_1\CA)$。图中采用这一上界。`],
-            ['paper', R`[BLBMS](#blbms) 的严格初段给出 $B<\lim(\mathrm{BLBMS})$。`]
+            ['lean', R`全域嵌入和 [BLBMS v2](#blbms) 的良序证明给出 $B<\lim(\mathrm{BLBMS})<\PTO(\Pi^2_1\CA)$。`]
         ],
         body: R`BTBMS 最初由 Bubby3 构想。每列记录父地址和高度，高度本身又是森林。这里取 NER 的默认基本列，从标准种子作有限次展开。上表的竖线表示 [BLBMS](#blbms) 中严格小于括号内端点的标准式的序型。
 
@@ -565,9 +576,7 @@ $$\PTO(\mathrm{KP}_\omega+\exists\omega_1)=|T|_{\mathrm{BTBMS}}<B.$$
 cw-ggg 在 Lean 中对每个固定种子证明了相应闭初段良序。证明用到的理论 $S$ 允许沿实数子域上的良序作低型递归，并加上全体实数存在一个良序。低型公式可以带实数族参数，量词只遍历数和实数。
 
 - **集合论上界**　在 [KP 加 $\omega_1$](#kp-omega1) 上，再要求存在高于 $\omega_1$ 的可容许序数，所得理论记作 $D_1$。形式化的比较链给出 $B\le |S|_{\mathrm{WO}}<|D_1|_{\mathrm{WO}}$。补充稿把 $D_1$ 的额外公理与“可容许序数的枚举图存在到下标 $\omega_1+1$”互相推出。
-- **三阶算术上界**　hzyhhzy 的研究稿把加入全实数良序的同一递归理论放在 [$\Pi^2_1\CA$](#pi21-ca0) 以下。两边都针对给定的域程序和比较程序来表述良序。第一步有 Lean 定理，第二步依赖纸面证明。
-
-$$B\le |S|_{\mathrm{WO}}<\PTO(\Pi^2_1\CA)=R(0302).$$
+- **三阶算术上界**　把全部 BTBMS 标准式严格保序地映入 [BLBMS v2](#blbms) 的一个固定截点以下，再用该系统的全域上界，就得到 $B<\PTO(\Pi^2_1\CA)$。这两步都已有 Lean 证明。另一路研究稿通过比较 $S$ 和 [$\Pi^2_1\CA$](#pi21-ca0) 的 PTO 得到同一上界。
 
 ## BTBMS 内的几个分界点
 
@@ -583,31 +592,31 @@ $$B\le |S|_{\mathrm{WO}}<\PTO(\Pi^2_1\CA)=R(0302).$$
 | [KP 加 $\omega_1$ 的 PTO](#kp-omega1) | $()(1^{(2,2)(3,3)(4,4)})$ | 猜测 |
 
 从 3211 依次取 $[1][1][0][1][0][0]$，就到达表中普通 Y 的截点。对照稿还区分了 $Y(1,4)$ 一行的两列式与它的第零项。去掉末尾的 $1^{(2)}$ 后只剩 $()(1^{(2,2)})$，其秩严格介于 $Y(1,3,8,9,2,5,13,21,23)$ 与 $Y(1,4)$ 的秩之间。`,
-        links: [kpCut, kpLower, btbmsChain, realOrder, ['源程序与证明约定', kpBound + 'PROOF.md'], ['可容许层与枚举图', kpBound + 'EQUIVALENCE.md'],
+        links: [matrixEmbedding, matrixUpper, matrixCut, kpCut, kpLower, btbmsChain, realOrder, ['源程序与证明约定', kpBound + 'PROOF.md'], ['可容许层与枚举图', kpBound + 'EQUIVALENCE.md'],
             kpStrict, ['实数子域递归的定义', IBLP + 'lean/KPLevels/RealClock.lean'], ['三阶概括的截点', IBLP + 'lean/ZThree/Equality.lean'],
             weakOmega, compare, integers, ['TBMS 初段', tbmsY + 'tbms-y/btbms-lean/BGInitial.lean'],
-            ['域内 SRD 候选的已证方向', 'sources/srd-btbms.html'], ['BTBMS 极限在 BLBMS 的位置', COLB + 'research/blbms/btbms-cut.zh-CN.md'],
+            ['域内 SRD 候选的已证方向', 'sources/srd-btbms.html'],
             ['NER 默认展开规则', 'https://github.com/SmileLee-lyx/ne-rewritten/blob/master/src/notations/BM-like/BTBM.ts']]
     });
-    A('blbms', 5.5, 'down', 2, 'notation', 'BLBMS', {
-        old: [133], pos: 'guess', band: ['omega-y', 'pi22-ca0'],
+    A('blbms', 5.40, 'down', 2, 'notation', 'BLBMS', {
+        old: [133], pos: 'guess', band: ['btbms', 'pi21-ca0'],
         title: 'BLBMS v2 的极限与良序上界', search: '142857cs Asheep233 BTBMS ()(1^(2))(2)',
         facts: [
-            ['paper', R`整个 BLBMS v2 的标准域在 $\Pi^2_2\CA$ 中可证良序，且 $\lim(\mathrm{BTBMS})<\lim(\mathrm{BLBMS})<\PTO(\Pi^2_2\CA)$。`],
-            ['open', R`BLBMS 的极限与 [$\PTO(\Pi^2_1\CA)$](#pi21-ca0) 的先后仍未确定。`]
+            ['lean', R`$\lim(\mathrm{BTBMS})<\lim(\mathrm{BLBMS})<\PTO(\Pi^2_1\CA)$。这里比较的是两个系统的整个标准域。`],
+            ['paper', R`严格低于 $()(1^{(2)})(2)$ 的 BLBMS 标准式，其序型恰好是 [BTBMS](#btbms) 的极限。`]
         ],
-        body: R`@142857cs 定义了 BLBMS v2。这里取默认基本列，从标准种子作有限次展开，并将各式归一化。纸面良序证明采用 @Asheep233 在 BTBMS 证明里使用的标记和反射方法。现有证明留下的有界性问题影响进一步降到 $\Pi^2_1\CA$。
+        body: R`@142857cs 定义了 BLBMS v2。这里取默认基本列，从标准种子作有限次展开，并将各式归一化。
 
-[BTBMS](#btbms) 是 BLBMS 中的严格初段，所以它的下界[弱 $\omega$-Y](#omega-y) 也适用于这里。反过来，BTBMS 的三阶算术上界不能直接用于整个 BLBMS。图中的色带延伸到 [$\PTO(\Pi^2_2\CA)$](#pi22-ca0)，跨过了 [$\PTO(\Pi^2_1\CA)$](#pi21-ca0)。
+Lean 证明把整个 [BTBMS](#btbms) 严格保序地嵌入 BLBMS 式 $()(1^{(2)()})$ 以下。这个固定截点本身也在标准域里，所以两个极限严格不等。另一方面，[$\Pi^2_1\CA$](#pi21-ca0) 能证明一个与 BLBMS 整个标准序同构的本原递归呈示良序。加上一个最大元后仍可证良序，因而 BLBMS 的极限严格低于这个理论的 PTO。
 
 ## BTBMS 极限在 BLBMS 中的位置
 
-$\lim(\mathrm{BTBMS})=\left|()(1^{(2)})(2)\right|_{\mathrm{BLBMS}}$。右侧是严格小于这个端点的全部标准式的序型。NER 将首空列显示为 $(0)$。
+研究稿进一步把截点缩到 $()(1^{(2)})(2)$，并给出上面所说的等号。这个更精确的结论仍是纸面证明。NER 将首空列显示为 $(0)$。
 
 对任意 $m\ge0$，这个端点的第 $m$ 个基本列项严格高于 BTBMS 顶元的第 $m+2$ 项，严格低于 BTBMS 顶元第 $m+4$ 项再取 $[4]$ 所得的项。左右两侧都共尾于 BTBMS 极限，对 $m$ 取上确界便得到等号。
 
 例如，第零项是 $()(1^{(2)})$。第一项的末列在标记列标的显示中是 $(1^{(3)})$，在标记层级的显示中是 $(1^{(2)})$。`,
-        links: [weakOmega, ['BLBMS v2 良序证明', COLB + 'research/blbms/well-ordering.zh-CN.md'], ['分界点等号与逐项夹界', COLB + 'research/blbms/btbms-cut.zh-CN.md'],
+        links: [matrixEmbedding, matrixUpper, ['全域同构呈示', matrix + 'lean/Certificate/Exact.lean'], matrixCut,
             ['@142857cs 的 NER 展开器', COLB + 'external/BLBMS/BLBMS-v2.ne-rewritten.js']]
     });
 
@@ -657,7 +666,9 @@ $\lim(\mathrm{BTBMS})=\left|()(1^{(2)})(2)\right|_{\mathrm{BLBMS}}$。右侧是�
     });
     // ---------- Laver 表中早于首行周期 32 的端点 ----------
     var threshold = 'https://github.com/apgoucher/q5_bounds/blob/7ec8857bb99a9e9ae83a2189b1cb07cb1aa822b8/Q5Bounds/Q5/ThresholdBound.lean';
-    var bounds = LAVER + '/blob/0083b86b64d1a6a4b9c11aa3cacbd03c2548fafd/three-huge-boundary/';
+    var laverResults = LAVER + '/blob/c5eee1352919ab6f750a8565411b2ae262a7f794/';
+    var bounds = laverResults + 'three-huge-boundary/';
+    var doubling = ['周期 256 与 512 的分界', bounds + 'doubling/README.zh-CN.md'];
     var endpoints = LAVER + '/blob/main/endpoints/README.zh-CN.md';
     var dj = 'https://arxiv.org/pdf/math/9209202#page=33';
     var comparison = R`固定一个 [$I_3$](#zfc-i3) 嵌入 $j$。把生成的临界点从 $\gamma_0$ 开始递增编号，记 $\kappa_i=j^i(\gamma_0)$，$J_1=j$，$J_{a+1}=J_a(j)$。嵌入之间的括号表示作用运算。
@@ -726,14 +737,29 @@ $$q(6,3)<q(6,4)=q(5,3)<q(5).$$
     });
     A('q5', 10.758, 'down', 2, 'number', R`$q(5)$`, {
         old: [112], focus: 8400, prio: 3, pos: 'guess', title: R`$q(5)$ 与首行周期 32`,
+        search: 'q(6) q(7) q(8) 64 128 256 三次倍增 AstraDoubling',
         facts: [
             ['lean', R`ZFC 加上一个 [almost 3-huge 基数](#almost-3) 就能证明 $q(5)$ 存在。图上按这个充分条件放置，最弱假设未知。`],
+            ['lean', R`一旦 $q(5)$ 存在，$q(6)$、$q(7)$、$q(8)$ 就全部存在，且 $q(k)-1$ 连续翻倍三次。`],
             ['lean', R`只要首行周期达到过 32，[$q(13,17)$](#j13-gamma16)、[$q(11,5)$](#j11-kappa3) 和 $q(5)$ 都超过下述短证明的见证界。`],
             ['lean', R`若 Laver 表首行周期能达到 32，则首次达到 32 的表阶 $q(5)>F_{\lim(\mathrm{BMS})+\omega+1}(3)$。这里 $F$ 沿用证明中的快速增长层级，后继步的迭代次数比输入大 1。`],
             ['cond', R`在 $\mathrm{ZFC}+I_3$ 下，$q(5)$ 严格大于 [$J_{13}(\gamma_{16})$](#j13-gamma16) 在递增临界点列中的下标，而这个下标又严格大于 $F_{\varepsilon_{\lim(\mathrm{BMS})+1}}(6)$。`],
             ['open', R`能否给出首行周期为 32 的一张表的具体阶数？`]
         ],
         body: R`在一系列规模依次为 $1,2,4,8,\ldots$ 的 [Laver 表](#laver-table)中，首行周期首次达到 $1,2,4,8,16$ 的表阶依次是 $0,2,3,5,9$。首次达到 32 的那一阶就是 $q(5)$，对应的表有 $2^{q(5)}$ 个元素。该阶的确切数值仍未知。
+
+## 从周期 32 到周期 256
+
+令 $s=q(5)$。虽然还不知道 $s$ 的具体值，接下来三个周期首次出现的表阶已经可以精确地用它表示。
+
+| 首行周期 | 首次出现的表阶 |
+| $64$ | $q(6)=2s-1$ |
+| $128$ | $q(7)=4s-3$ |
+| $256$ | $q(8)=8s-7$ |
+
+三次倍增只用到有限表的性质。反过来，首行周期不能跳过 32 直接到 256，所以 $q(5)$ 和 $q(8)$ 的存在性等价。还有一个限制，$s-1$ 必须是数列 $x_0=2,\ x_{n+1}=x_n^{x_n}$ 中的某一项。
+
+能否用短证明再推一步，达到[周期 512](#q9)？这个问题在 ZFC 加 3-huge 中已有证明长度下界。
 
 ## 用短证明给出下界
 
@@ -749,22 +775,38 @@ $$W_T(f_{\varepsilon_0}(2^{2046}))+2<d_{64}<q(13,17)<q(11,5)<q(5).$$
 
 这里比较的是自然数。符号预算不能省去，也不能把上式当作两个理论的 PTO 比较。
 
-## 存在性与证明长度
-
-早期用 [4-huge](#huge-4) 就能证明 $q(5)$ 存在。现在只需 almost 3-huge。反过来，即使允许 [3-huge](#huge-3)，要用短证明保证首行出现周期 512 也已遇到限制。
-
-若存在 3-huge 基数，或已有一张表的首行周期达到 512，则对每个固定的 $k\ge9$，在 ZFC 加 3-huge 的指定演算中，证明“$q(k)$ 存在”的指定语句需要超过 $f_{\varepsilon_0}(120)$ 的证明树成本。允许复用前文时，书写成本仍超过 $f_{\varepsilon_0}(119)$。
-
-这个下界没有排除更长的证明。$q(6)$、$q(7)$、$q(8)$ 能否在相应预算内证明存在，仍未解决。
-
 ## 其他行的估计
 
 沿用 $q(a,b)$ 表示第 $a$ 行的周期首次达到 $2^b$ 的表阶。第 6 行和第 5 行给出更小的阈值 [$q(6,3)$](#q63) 和 [$q(5,3)$](#q53)。在 $I_3$ 下有 $q(17,4)>q(q(q(5)))$。
 
 对第 $m$ 阶表，把表项编号为模 $2^m$ 的余数。如果第 11 行第 16 列非零，它的二进赋值严格介于 $F_{\lim(\mathrm{BMS})+1}(120)$ 与 $m$ 之间。二进赋值指这个整数能被 2 连续整除多少次。这个界也已形式化。`,
-        links: [['Goucher，有限表阈值链', threshold], ['两种见证预算', 'https://github.com/hzyhhzy/laver-table-results/blob/0083b86b64d1a6a4b9c11aa3cacbd03c2548fafd/two-superhuge/README.md'],
+        links: [doubling, ['三次倍增与最小性', bounds + 'doubling/EightBridge.lean'], ['联合存在性定理', bounds + 'doubling/EightNine.lean'],
+            ['Goucher，有限表阈值链', threshold], ['两种见证预算', 'https://github.com/hzyhhzy/laver-table-results/blob/0083b86b64d1a6a4b9c11aa3cacbd03c2548fafd/two-superhuge/README.md'],
             ['存在性与短证明下界', bounds + 'README.md'], ['联合定理', bounds + 'lean/Boundary.lean'],
             ['Dougherty–Jech，第 9 节', dj], ['有限表证明', LAVER + '/blob/main/q5/README.md']]
+    });
+    A('q9', 10.771, 'down', 3, 'number', R`$q(9)$`, {
+        title: R`$q(9)$ 与首行周期 512`, pos: 'guess', focus: 16000, search: '3-huge Laver 表 证明长度 见证下界',
+        facts: [
+            ['lean', R`若 $q(9)$ 存在，在 ZFC 加 [3-huge](#huge-3) 中用下列预算证明的每条指定形式的存在句，都有一个小于 $q(9)$ 的自然数见证。`],
+            ['conj', R`图中据此把 $q(9)$ 画在 3-huge 之后。能否在该理论中用更长的证明推出 $q(9)$ 存在，仍未确定。`]
+        ],
+        body: R`$q(9)$ 是[有限 Laver 表](#laver-table)首行周期第一次达到 $2^9=512$ 的表阶，也就是首行第 256 列第一次非零的表阶。[$q(5)$](#q5) 的三次倍增公式只推到周期 256。
+
+## 怎样与 3-huge 比较
+
+令 $T$ 为 ZFC 加上“存在一个 3-huge 基数”。在指定的 Hilbert 演算中，考察 $T$ 在给定成本以内能证明的算术句 $\exists n\,\delta(n)$，其中 $\delta$ 只有有界量词。对每句取最小的自然数见证，再在这些见证中取最大值。
+
+| 证明形式 | 成本上限 | 最大值 |
+| 树形证明，重复推导分别计算 | $f_{\varepsilon_0}(120)$ | $W_t$ |
+| 允许引用前面已写出的行 | $f_{\varepsilon_0}(119)$ | $W_l$ |
+
+只要首行周期达到过 512，就有
+
+$$\max(W_t,W_l)<q(9).$$
+
+进一步，若存在 3-huge 基数，或某张表的首行周期已经达到 512，则对每个 $k\ge9$，在上述两种预算内都无法证明“首行周期能达到 $2^k$”的指定语句。这里限制的是证明的长度。图上的间距也不表示 4-huge 已经足够。`,
+        links: [['周期 512 的见证界', bounds + 'NINE.zh-CN.md'], ['两种见证与证明长度的 Lean 定理', bounds + 'lean/FinalNine.lean'], doubling]
     });
     A('laver-table', 10.82, 'down', 1, 'func', 'Laver Table', {
         old: [113], focus: 3200, search: 'Laver表 有限表 LT 反射 q(n) WHOLENESS WA0', pos: 'guess', title: 'Laver Table 与首行周期',
@@ -783,6 +825,8 @@ $$a\star(b+1)=(a\star b)\star(a+1)\quad(a,b<2^k).$$
 这个运算满足左自分配律 $a\star(b\star c)=(a\star b)\star(a\star c)$。每一行的周期都是 2 的幂。首行周期首次达到 $2^n$ 的表阶记作 $q(n)$。
 
 程序把第 $k$ 阶表中的 $2^k$ 记作 $0$。首行恰好在列号为周期的倍数时取 $0$，而表阶每升一级，周期只会保持或翻倍。因此当 $n\ge 1$ 时，首行第 $2^{n-1}$ 列第一次非零的表阶就是 $q(n)$。例如，求 [$q(5)$](#q5) 只需逐阶检查第 1 行第 16 列。
+
+把第 16 列换成第 256 列，得到的则是 [$q(9)$](#q9)。同一种表运算还可以用来反复更新一排数字，见[偏移拉弗扫描](#ols)。
 
 ## 统一周期命题有多强
 
@@ -832,5 +876,41 @@ $$\mathrm{LTY}_1=|T_1|_{\mathrm{WO}}=|T_{\mathrm{seg}}|_{\mathrm{WO}}.$$
 
 图上用一个点代表这组猜测，没有断言各层相等。原始构造的假设和[第一层的比较定理](#lty-1) 都不能推出这个区间。`,
         links: [['Qi，定理 4.3 与定义 4.14', 'https://arxiv.org/html/2501.06733v5#S4'], ['论文中的问题', 'https://arxiv.org/html/2501.06733v5#S5']]
+    });
+    var scan = laverResults + 'blty/';
+    A('ols', 11.80, 'down', 2, 'func', 'OLS', {
+        title: 'Offset Laver Scan（偏移拉弗扫描）', aliases: ['Offset Laver Scan', '偏移拉弗扫描', 'OLS(3)'],
+        search: '偏移 Laver 表扫描 OLS(0) OLS(1) OLS(2) q(q(5)) 全停性', pos: 'guess', focus: 1300,
+        facts: [
+            ['proved', R`$\mathrm{OLS}(0)=1,\quad\mathrm{OLS}(1)=2,\quad\mathrm{OLS}(2)=5$。`],
+            ['paper', R`只要 $\mathrm{OLS}(3)$ 有值，就有 $\mathrm{OLS}(3)>q(q(5))$。这里 $q$ 是 [Laver 表](#laver-table)的首行周期函数。`],
+            ['paper', R`图中按全停性的证明强度放在 [$I_1$](#zfc-i1) 与 [$I_0$](#zfc-i0) 之间。`]
+        ],
+        body: R`输入自然数 $n$，从 $s=n+1$ 起依次试验第 $s$ 阶 Laver 表。记表运算为 $\star$，用 0 代表 $2^s$。每换一张表，都从两个工作格 $3,3$ 和主数 $y=2^n$ 重新开始。
+
+只要 $y$ 是正偶数，就执行一轮。
+
+- **扫描**　从左到右读工作格。读到当前值 $a$ 时，计算 $r=a\star(a-2)$。把当前格和它右边的每个值 $u$ 换成 $r\star u$，同时把 $y$ 换成 $r\star y$。下一格读的是更新后的值。
+- **追加**　复制更新后的最后一个工作格，接在工作格末尾。
+- **减半**　把 $y$ 除以 2。
+
+若 $y$ 变成奇数，返回表阶 $s$。若 $y$ 变成 0，换下一张表。
+
+## 为什么输入 2 返回 5
+
+输入 $n=2$ 时，初始主数为 4。在第 3 阶和第 4 阶表中，第一轮结束时主数都变成 0。换到第 5 阶表，主数依次为
+
+$$4\to8\to8\to12\to6\to3.$$
+
+最后的 3 是奇数，所以返回 5。下方程序给原定义加了表项缓存，可以试算前三项。输入再增加 1，首次成功的表阶就要超过把 [$q(5)$](#q5) 再送入 $q$ 所得的数，直接试算已不可行。
+
+## 为什么放在这里
+
+据研究稿，在 PA 中可以从 OLS 对所有输入都停机推出 $\mathrm{ZFC}+I_1$ 的一致 $\Sigma^0_1$ 反射，即该理论证明的每个 $\Sigma^0_1$ 算术句都为真。若 $\mathrm{ZFC}+I_1$ 一致，它就不能证明 OLS 全停。
+
+另一方面，$\mathrm{ZFC}+I_0$ 能证明 OLS 全停，还能证明存在一个满足 $\mathrm{ZFC}+I_1$ 和 OLS 全停性的传递集合模型。这里的上下界针对所有输入，尚未给出 OLS 的精确增长率。`,
+        code: ['ols'],
+        links: [['OLS 原程序', scan + 'ols.py'], ['输入 3 的下界', scan + 'ols.md#7-why-input-3-already-reaches-a-large-threshold'],
+            ['全停性与算术反射', scan + 'README.zh-CN.md'], ['从 I₀ 得到的上界', scan + 'ols-upper.md']]
     });
 }());

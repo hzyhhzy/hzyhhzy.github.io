@@ -147,12 +147,32 @@ $$\kappa\longrightarrow(\kappa)^2_2.$$
     cardinal('strong', 9.85, 3, '强基数', R`\mathrm{Strong}`, R`任给 $\theta>\kappa$，都存在临界点为 $\kappa$ 的初等嵌入 $j:V\to M$，使 $j(\kappa)>\theta$ 且 $V_\theta\subseteq M$。
 
 这里 $M$ 是传递类。随着要求包含的累积层级越来越高，使用的嵌入也可以改变。`);
-    cardinal('woodin', 10, 0, 'Woodin 基数', R`\mathrm{Woodin}`, R`给定任意函数 $f:\delta\to\delta$，都能找到一个 $\kappa<\delta$ 和临界点为 $\kappa$ 的初等嵌入 $j:V\to M$，使得
+    cardinal('woodin', 9.90, 2, 'Woodin 基数', R`\mathrm{Woodin}`, R`给定任意函数 $f:\delta\to\delta$，都能找到一个 $\kappa<\delta$ 和临界点为 $\kappa$ 的初等嵌入 $j:V\to M$，使得
 
 $$f[\kappa]\subseteq\kappa,\qquad V_{j(f)(\kappa)}\subseteq M.$$
 
-$\kappa$ 可以依赖于 $f$。这让一个 Woodin 基数同时控制许多种封闭要求。它也是研究实数集的确定性时常用的大基数。`, {
+$\kappa$ 可以依赖于 $f$。这个刻度只要求存在一个 Woodin 基数。若要求存在无穷多个，就达到与 [ZF + AD](#zf-ad) 等一致的强度。`, {
+        aliases: ['Woodin', 'Woodin 基数'], focus: 2200,
         links: [['Karagila，Woodin 基数的等价刻画', LC + '#page=31']]
+    });
+    A('zf-ad', 10, 'up', 0, 'theory', R`$\PTO(\mathrm{ZF}+\mathrm{AD})$`, {
+        title: 'ZF + AD，确定性公理', aliases: ['AD', 'ZF+AD', '确定性公理', '决定性公理', 'Axiom of Determinacy'],
+        search: '无限博弈 博弈决定性 无穷多个 Woodin 基数', focus: 1200,
+        body: R`两人轮流报自然数，每人都能看到之前的全部选择。一直玩下去，得到一个无穷序列
+
+$$x=(a_0,b_0,a_1,b_1,\ldots).$$
+
+开局前约定一个集合 $A\subseteq\omega^\omega$。若 $x\in A$，先手赢，否则后手赢。**确定性公理**（Axiom of Determinacy，AD）断言，无论怎样选 $A$，总有一方拥有必胜策略。策略要根据已经走过的有限步决定下一步，并保证对手怎样走都能赢。
+
+例如，若先手获胜的条件是序列中有无穷多个零，先手每次报零即可。AD 的强处在于它对任意胜负条件都作出保证，哪怕没有算法能判定胜负。
+
+## 为什么放在这里
+
+利用选择公理可以构造出双方都没有必胜策略的游戏，所以这里用 ZF 作基础。
+
+Woodin 证明了 **ZF + AD** 与 **ZFC + 存在无穷多个 [Woodin 基数](#woodin)** 等一致。也就是说，两个理论中任一个一致，另一个也一致。图中据此选取位置。仅凭这个结论还不能断定两者的 PTO 相等。`,
+        links: [['Welch，博弈与确定性', 'https://people.maths.bris.ac.uk/~mapdw/tutorial4-June2014.pdf#page=4'],
+            ['Woodin 的等一致定理，见 Welch 定理 1.7', 'https://people.maths.bris.ac.uk/~mapdw/tutorial4-June2014.pdf#page=6']]
     });
     cardinal('supercompact', 10.30, 2, '超紧基数', R`\mathrm{Supercompact}`, R`任给 $\theta\ge\kappa$，都有临界点为 $\kappa$ 的初等嵌入 $j:V\to M$，满足 $j(\kappa)>\theta$，并且外部所有取值于 $M$ 的 $\theta$ 长序列仍属于 $M$。
 
@@ -163,11 +183,11 @@ $\kappa$ 可以依赖于 $f$。这让一个 Woodin 基数同时控制许多种�
 
     // ---------- 有限级 huge 与反射 ----------
     var dj = 'https://arxiv.org/pdf/math/9209202#page=33';
-    var boundary = 'https://github.com/hzyhhzy/laver-table-results/blob/0083b86b64d1a6a4b9c11aa3cacbd03c2548fafd/three-huge-boundary/lean/Boundary.lean';
+    var boundary = 'https://github.com/hzyhhzy/laver-table-results/blob/c5eee1352919ab6f750a8565411b2ae262a7f794/three-huge-boundary/';
     var hugeNotes = [
         R`通常所说的 huge 就是 1-huge。一个满足条件的嵌入就够了。[Superhuge](#superhuge) 额外要求这样的嵌入可以把同一个 $\kappa$ 送到任意高处。`,
         R`Karagila 的定理 7.19 表明，即使只假设 $\kappa$ 是 almost 2-huge，$V_\kappa$ 中也已有真类多个 [superhuge](#superhuge) 基数。更强的见证下界见[真类多个 2-superhuge](#superhuge-2)。`,
-        R`每个 3-huge 基数以下都有无界多个 [almost 3-huge](#almost-3) 基数。后一个假设已经足以证明 [$q(5)$](#q5) 存在。`,
+        R`每个 3-huge 基数以下都有无界多个 [almost 3-huge](#almost-3) 基数。后一个假设已经足以证明首行周期达到 256，见 [$q(5)$](#q5)。到了周期 512，[$q(9)$](#q9) 的存在性在 ZFC 加 3-huge 的指定演算中有很大的证明长度下界。`,
         R`Dougherty–Jech 第 9 节的逐级结论取 $k=4$，就能证明 [$q(5)$](#q5) 存在。现在有更弱的[充分条件](#almost-3)。`
     ];
     [10.60, 10.72, 10.762, 10.78].forEach(function (x, i) {
@@ -180,7 +200,7 @@ $\kappa$ 可以依赖于 $f$。这让一个 Woodin 基数同时控制许多种�
 
 把每个正整数对应的存在公理都加到 ZFC 上，就得到 [ZFC + $n$-huge](#huge)。`, {
                 aliases: n === 1 ? ['huge', '1-huge'] : [n + '-huge'], focus: i ? 5200 : 1800,
-                links: [['Karagila，定义 7.18 与定理 7.19', LC + '#page=43'], ['Dougherty–Jech，逐级结论', dj], ['3-huge 与较弱的存在性条件', boundary]]
+                links: [['Karagila，定义 7.18 与定理 7.19', LC + '#page=43'], ['Dougherty–Jech，逐级结论', dj], ['3-huge 与较弱的存在性条件', boundary + 'doubling/README.zh-CN.md']]
             });
     });
     cardinal('superhuge', 10.68, 3, 'Superhuge 基数', R`\mathrm{superhuge}`, R`固定同一个 $\kappa$。任给序数 $\theta$，都有一个 [huge 嵌入](#huge-1) $j:V\to M$，其临界点为 $\kappa$，且 $j(\kappa)>\theta$。这也叫 1-superhuge。
@@ -200,9 +220,9 @@ $\kappa$ 可以依赖于 $f$。这让一个 Woodin 基数同时控制许多种�
     cardinal('almost-3', 10.758, 4, 'Almost 3-huge 基数', R`\text{almost }3\text{-}\mathrm{huge}`,
         R`设 $j:V\to M$ 是临界点为 $\kappa$ 的初等嵌入，记 $\kappa_3=j(j(j(\kappa)))$。要求 $M$ 对每个长度严格小于 $\kappa_3$ 的序列封闭。[3-huge](#huge-3) 还要求在长度恰好为 $\kappa_3$ 时封闭。
 
-每个 3-huge 基数以下都有无界多个 almost 3-huge 基数。只需存在一个 almost 3-huge 基数，ZFC 就能证明某张有限 Laver 表的首行周期达到 32，即 [$q(5)$](#q5) 存在。`, {
+每个 3-huge 基数以下都有无界多个 almost 3-huge 基数。只需存在一个 almost 3-huge 基数，ZFC 就能证明有限 Laver 表的首行周期达到 32。再用[三次倍增公式](#q5)，就能一路推到周期 256。`, {
         aliases: ['almost 3-huge'], focus: 22000,
-        links: [['存在性证明', 'https://github.com/hzyhhzy/laver-table-results/blob/0083b86b64d1a6a4b9c11aa3cacbd03c2548fafd/three-huge-boundary/ALMOST.md'], ['联合定理', boundary]]
+        links: [['存在性证明', boundary + 'ALMOST.zh-CN.md'], ['三次倍增与联合定理', boundary + 'doubling/EightNine.lean']]
     });
     var orders = [['Hu，命题 17.1', HU + '#page=49']];
     cardinal('huge', 10.82, 1, R`ZFC + $n$-huge，逐级加入公理`, R`n\text{-}\mathrm{huge}`,
@@ -267,14 +287,16 @@ $I_3^\infty$ 要求存在一个可沿任意序数长度迭代的嵌入。Andrett
 
 $$j:V_{\lambda+1}\to V_{\lambda+1}.$$
 
-这里 $V_{\lambda+1}=\mathcal P(V_\lambda)$。相比 [$I_3$](#zfc-i3)，定义域已经包含了 $V_\lambda$ 的所有子集。再从这一层出发构造整个相对可构造宇宙，就得到 [$I_0$](#zfc-i0) 的定义域。`, {
+这里 $V_{\lambda+1}=\mathcal P(V_\lambda)$。相比 [$I_3$](#zfc-i3)，定义域已经包含了 $V_\lambda$ 的所有子集。再从这一层出发构造整个相对可构造宇宙，就得到 [$I_0$](#zfc-i0) 的定义域。
+
+据研究稿，[偏移拉弗扫描](#ols) 对所有输入都停机，足以推出 ZFC 加 $I_1$ 的一致 $\Sigma^0_1$ 反射。`, {
         aliases: ['I1'], links: [['Dimonte，从 I3 到 I1', RANK]]
     });
     cardinal('zfc-i0', 12, 0, R`$I_0$ 与相对可构造宇宙`, 'I_0', R`从 $V_{\lambda+1}$ 出发构造相对可构造宇宙。$I_0$ 要求存在一个非平凡初等嵌入
 
 $$j:L(V_{\lambda+1})\to L(V_{\lambda+1}),$$
 
-并且临界点小于 $\lambda$。限制到 $V_{\lambda+1}$ 就得到 [$I_1$](#zfc-i1) 嵌入。
+并且临界点小于 $\lambda$。限制到 $V_{\lambda+1}$ 就得到 [$I_1$](#zfc-i1) 嵌入。研究稿用 $I_0$ 证明了[偏移拉弗扫描](#ols) 的全停性。
 
 Aguilera、Bagaria、Goldberg 和 Lücke 证明，在 ZFC 上，$I_0$ 与存在一个 [ultraexacting 基数](#ultraexacting) 等一致。继续加强可以要求有[真类多个这样的秩嵌入](#i0-class)。`, {
         old: [119], aliases: ['I0'], links: [['Large cardinals beyond HOD，定理 A、B', HOD]]
@@ -316,6 +338,8 @@ $j$ 的定义域是整个集合宇宙，所以它的图是真类。普通 ZF 的
 
 也可以用无选择公理的类理论 $\mathrm{NBG}-\mathrm{AC}$，直接断言存在这样的类函数。对这个单一嵌入，两种写法能证明的纯集合论命题相同，因而给出同一个 PTO。图中与相邻 ZFC 扩张的先后仍只作参照。
 
+如果固定临界点，同时要求它在不同嵌入下的像可以任意高，就得到 [Super Reinhardt](#super-reinhardt)。
+
 ## 为什么不再列 Berkeley
 
 Berkeley 基数 $\delta>0$ 要求对每个以 $\delta$ 为元素的传递集合 $M$ 和每个 $\eta<\delta$，都有非平凡初等嵌入
@@ -330,5 +354,18 @@ $$j:M\to M,\qquad \eta<\mathrm{crit}(j)<\delta.$$
             ['ZF 排除 proto-Berkeley 的形式化', 'https://github.com/hzyhhzy/large-cardinal-research/blob/0906c34a60117e56654210317da0b651b1c41416/berkeley/lean/Verify.lean'],
             ['从有限公式到一阶 ZF', 'https://github.com/hzyhhzy/large-cardinal-research/blob/0906c34a60117e56654210317da0b651b1c41416/berkeley/lean/README.md'],
             ['rank Berkeley 的区别', 'https://github.com/hzyhhzy/large-cardinal-research/blob/0906c34a60117e56654210317da0b651b1c41416/research-notes/Rank-Berkeley-Mahlo.md']]
+    });
+    A('super-reinhardt', 13.08, 'up', 2, 'theory', R`$\PTO(\mathrm{ZF}+\text{Super Reinhardt})$`, {
+        title: 'Super Reinhardt 基数', aliases: ['Super Reinhardt', 'ZF+Super Reinhardt', '超 Reinhardt 基数'],
+        pos: 'guess', focus: 3200,
+        body: R`固定一个基数 $\kappa$。若对每个序数 $\lambda$，都有初等嵌入
+
+$$j:V\to V,\qquad \mathrm{crit}(j)=\kappa,\qquad j(\kappa)>\lambda,$$
+
+就称 $\kappa$ 为 **Super Reinhardt 基数**。[Reinhardt](#reinhardt) 只需一个这样的自嵌入。这里可以随 $\lambda$ 更换嵌入，但必须始终用同一个临界点。
+
+图中的 ZF + Super Reinhardt 是简写。要对这些真类嵌入量化，这里采用文献中不含选择公理的二阶集合论 $\mathrm{ZF}_2$。若 $\kappa$ 是 Super Reinhardt 基数，就有某个 $\gamma<\kappa$，使得以 $V_\gamma$ 为集合、以它的全部子集为类的结构满足 $\mathrm{ZF}_2$ 加上“存在 Reinhardt 基数”。`,
+        links: [['Schlutzenberg，二阶集合论与嵌入', 'https://arxiv.org/pdf/2002.01215#page=3'],
+            ['Bagaria，定义与秩反射', 'https://events.math.unipd.it/aila2017/sites/default/files/BAGARIA.pdf#page=10']]
     });
 }());

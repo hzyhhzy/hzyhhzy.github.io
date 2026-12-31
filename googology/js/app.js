@@ -279,7 +279,7 @@
         seg('a', 0, AX.theoryStart); seg('b', AX.theoryStart, AX.gap[0]); seg('c', AX.gap[1], AX.end);
         const compact = mm.w < 430 ? { 'kp-omega1': 'KP', 'kp-power': 'KPᴾ', zfc: 'ZF', rayo: mm.w < 350 ? 'Ra' : 'Rayo' } :
             mm.w < 780 ? { 'kp-omega1': 'KP+ω₁' } :
-            mm.w >= 920 ? { woodin: 'Woodin', reinhardt: 'Reinhardt' } : {};
+            mm.w >= 920 ? { 'zf-ad': 'ZF+AD', reinhardt: 'Reinhardt' } : {};
         AX.marks.forEach(([id, short]) => {
             const e = byId.get(id), x = f1(mmX(e.x));
             const text = mm.w >= 2200 ? M.inline(e.label) : M.esc(compact[id] || short);

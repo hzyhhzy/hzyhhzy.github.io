@@ -45,7 +45,7 @@ test('separate research bounds for mountain and matrix notation systems', () => 
     for (const [id, lower, upper] of [
         ['e0mn', 'omega-y', 'kp-omega1'],
         ['btbms', 'kp-omega1', 'pi21-ca0'],
-        ['blbms', 'omega-y', 'pi22-ca0']
+        ['blbms', 'btbms', 'pi21-ca0']
     ]) {
         const e = byId.get(id);
         assert.equal(e.pos, 'guess');
@@ -54,14 +54,22 @@ test('separate research bounds for mountain and matrix notation systems', () => 
         assert.ok(e.facts.some(([s]) => s === 'paper'));
     }
     const b = byId.get('btbms');
-    assert.ok(b.facts.some(([s, t]) => s === 'paper' && t.includes('Pi^2_1')));
+    for (const e of [b, byId.get('blbms')]) {
+        assert.ok(e.facts.some(([s, t]) => s === 'lean' && t.includes('BLBMS') && t.includes('Pi^2_1')), e.id);
+        for (const path of ['Compare/Strict.lean', 'Bound/Strict.lean']) {
+            assert.ok(e.links.some(([, url]) => url.endsWith(path)), path);
+        }
+    }
+    const bl = byId.get('blbms');
+    assert.ok(bl.facts.some(([s, t]) => s === 'paper' && t.includes('()(1^{(2)})(2)')));
+    assert.doesNotMatch(bl.body, /iBLP|030112|0302|pi22-ca0/);
+    assert.match(guide.body, /\(#blbms\) \| .*\(#btbms\) \| .*\(#pi21-ca0\)/);
     assert.ok(b.facts.some(([s, t]) => s === 'conj' && t.includes('#kp-omega1')));
     assert.ok(b.facts.some(([s, t]) => s === 'paper' && t.includes('#e0mn')));
     assert.ok(byId.get('kp-omega1').facts.some(([s, t]) => s === 'conj' && t.includes('(2,2)(3,3)(4,4)')));
     assert.match(guide.body, /\(#btbms\) \| .*\(#kp-omega1\)（猜测）/);
     assert.match(b.body, /T\[0\].*\(2,2\)\(3,3\)/);
     assert.ok(byId.get('e0mn').facts.some(([s, t]) => s === 'paper' && t.includes('BTBMS')));
-    assert.ok(!b.facts.some(([s, t]) => s === 'lean' && t.includes('Pi^2_1')));
     for (const file of ['R5TRExtraComplete.lean', 'R5AdmissibleDomainTheory.lean', 'kp-strict.md']) {
         assert.ok(b.links.some(([, url]) => url.endsWith(file)), file);
     }
@@ -94,7 +102,7 @@ test('common notation labels stand out and share a position with their PTO', () 
     }
     assert.ok(byId.get('iblp').emphasis);
     assert.equal(labelType(byId.get('iblp')), 'ordinal');
-    for (const id of ['tree3', 'laver-table', 'q5']) {
+    for (const id of ['tree3', 'laver-table', 'q5', 'q9', 'ols']) {
         assert.equal(labelType(byId.get(id)), 'number');
     }
     const free = entries.filter(e => e.id.startsWith('free-return'));
@@ -148,6 +156,7 @@ test('KP to Z3 reveals both comprehension levels only when they have separate ro
     const { placeInColumn } = scope.GOOG;
     const ids = ['kp-omega1', 'pi21-ca0', 'pi22-ca0', 'z3'];
     const levels = ids.map(id => byId.get(id));
+    assert.deepEqual(levels.map(e => e.x), [5, 5.6, 5.8, 6]);
     assert.deepEqual(levels.map(e => e.tier), [0, 2, 2, 0]);
     for (const id of ['y-1343', 'y-14', 'y-15', 'omega-y', 'e0mn']) {
         assert.ok(byId.get(id).tier > levels[1].tier, id);
@@ -256,7 +265,7 @@ test('huge landmarks distinguish the scheme and both quantifier orders', () => {
 
 test('high theory landmarks, aligned applications and ordered finite endpoints', () => {
     const x = id => byId.get(id).x;
-    const high = ['bms-limit', 'kp-omega1', 'z3', 'z-omega', 'kp-power', 'zfc', 'woodin', 'zfc-i3', 'zfc-i0', 'reinhardt'];
+    const high = ['bms-limit', 'kp-omega1', 'z3', 'z-omega', 'kp-power', 'zfc', 'zf-ad', 'zfc-i3', 'zfc-i0', 'reinhardt'];
     assert.deepEqual(high.map(x), [4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
     assert.equal(axis.theoryStart, x('kp-omega1'));
     assert.deepEqual(Array.from(axis.marks, ([id]) => x(id)), Array.from({length: 16}, (_, i) => i));
@@ -274,14 +283,20 @@ test('high theory landmarks, aligned applications and ordered finite endpoints',
     }
     checkOrder(['bo', 'scg', 'tfb', 'ebo', 'tsso', 'pi12-tr0', 'bms-limit']);
     checkOrder(['bms-limit', 'tbms', 'srd', 'y-1343', 'y-14', 'y-15', 'y-limit', 'omega-y', 'e0mn',
-        'kp-omega1', 'btbms', 'pi21-ca0', 'blbms', 'pi22-ca0', 'z3']);
+        'kp-omega1', 'btbms', 'blbms', 'pi21-ca0', 'pi22-ca0', 'z3']);
     checkOrder(['z-omega', 'zermelo', 'z-rank', 'z-rank-3',
         'z-rank-4', 'z-rank-union', 'z-rank-uniform', 'z-omega-square', 'z-omega-power',
         'kp-power', 'collection-1', 'collection-2', 'collection-3', 'collection-4', 'zfc']);
-    checkOrder(['huge-1', 'superhuge', 'huge-2', 'blp-25', 'superhuge-2', 'blp-tower', 'j13-gamma16',
-        'j11-kappa3', 'q63', 'q53', 'q5', 'huge-3', 'huge-4', 'huge', 'huge-u1', 'huge-u2',
-        'wa', 'zfc-i3', 'lty-1', 'i3-iterable', 'zfc-i2', 'sigma13-embedding', 'lty', 'zfc-i1', 'zfc-i0',
-        'i0-class', 'ue-sharp', 'reinhardt', 'bb', 'rayo']);
+    checkOrder(['strong', 'woodin', 'zf-ad', 'supercompact', 'extendible', 'huge-1', 'superhuge',
+        'huge-2', 'blp-25', 'superhuge-2', 'blp-tower', 'j13-gamma16',
+        'j11-kappa3', 'q63', 'q53', 'q5', 'huge-3', 'q9', 'huge-4', 'huge', 'huge-u1', 'huge-u2',
+        'wa', 'zfc-i3', 'lty-1', 'i3-iterable', 'zfc-i2', 'sigma13-embedding', 'lty', 'zfc-i1', 'ols', 'zfc-i0',
+        'i0-class', 'ue-sharp', 'reinhardt', 'super-reinhardt', 'bb', 'rayo']);
+    assert.equal(x('woodin'), 9.9);
+    assert.equal(markup.plain(byId.get('zf-ad').label), 'PTO(ZF+AD)');
+    assert.match(byId.get('zf-ad').body, /无穷多个.*#woodin.*等一致/);
+    assert.ok(x('super-reinhardt') < axis.gap[0]);
+    assert.match(byId.get('super-reinhardt').body, /j\(\\kappa\)>\\lambda/);
     assert.ok(!byId.has('berkeley'));
     const reinhardt = byId.get('reinhardt');
     assert.ok(reinhardt.aliases.includes('Berkeley'));
@@ -297,7 +312,7 @@ test('high theory landmarks, aligned applications and ordered finite endpoints',
     assert.ok(byId.get('lty-1').facts.some(([status, s]) => status === 'lean' && s.includes('I_3')));
     assert.match(byId.get('lty').label, /猜测/);
     assert.ok(byId.get('lty').facts.some(([status, s]) => status === 'conj' && s.includes('I_2') && s.includes('I_1')));
-    for (const id of ['blp-25', 'blp-tower', 'j13-gamma16', 'j11-kappa3', 'q63', 'q53', 'q5',
+    for (const id of ['blp-25', 'blp-tower', 'j13-gamma16', 'j11-kappa3', 'q63', 'q53', 'q5', 'q9', 'ols',
         'lty-1', 'lty', 'free-return-omega']) {
         const e = byId.get(id);
         assert.equal(e.pos, 'guess', id);
@@ -307,6 +322,24 @@ test('high theory landmarks, aligned applications and ordered finite endpoints',
     for (const key of ['free-return', 'free-return-zw']) {
         assert.match(code[key].source, /if B\[j\]\[0\] < r/);
     }
+});
+
+test('Laver thresholds and OLS distinguish finite bounds from totality', () => {
+    const q5 = byId.get('q5'), q9 = byId.get('q9'), ols = byId.get('ols');
+    assert.equal(q5.label, '$q(5)$');
+    for (const k of [6, 7, 8]) {
+        const m = 2 ** (k - 5);
+        assert.ok(q5.body.includes('q(' + k + ')=' + m + 's-' + (m - 1)));
+        assert.ok(!byId.has('q' + k));
+    }
+    assert.ok(q9.facts.some(([s, t]) => s === 'lean' && t.includes('见证')));
+    assert.ok(q9.facts.some(([s, t]) => s === 'conj' && t.includes('3-huge')));
+    assert.equal(ols.kind, 'func');
+    assert.ok(ols.facts.some(([s, t]) => s === 'paper' && t.includes('q(q(5))')));
+    assert.ok(!byId.has('blty'));
+    assert.deepEqual([...ols.code], ['ols']);
+    assert.match(code.ols.source, /r = star\(a, a - 2\)/);
+    assert.match(byId.get('bb').body, /I_0[\s\S]*\\BB\(168\)/);
 });
 
 test('TREE(3) and SCG(3) have the correct 100-digit tails under the stated conventions', () => {

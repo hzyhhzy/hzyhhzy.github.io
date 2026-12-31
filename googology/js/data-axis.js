@@ -25,7 +25,7 @@ GOOG.axis = {
     // 缩略图和画布共用地标。窄屏只写 PTO 的理论名。
     marks: [
         ['one', '1'], ['omega', 'ω'], ['epsilon0', 'PA'], ['bo', 'Π¹₁'], ['bms-limit', 'Z₂'],
-        ['kp-omega1', 'KPω+∃ω₁'], ['z3', 'Z₃'], ['z-omega', 'Zω'], ['kp-power', 'KP𝒫'], ['zfc', 'ZFC'], ['woodin', 'W'],
+        ['kp-omega1', 'KPω+∃ω₁'], ['z3', 'Z₃'], ['z-omega', 'Zω'], ['kp-power', 'KP𝒫'], ['zfc', 'ZFC'], ['zf-ad', 'AD'],
         ['zfc-i3', 'I₃'], ['zfc-i0', 'I₀'], ['reinhardt', 'Re'], ['bb', 'BB'], ['rayo', 'Rayo']
     ],
     kinds: {
