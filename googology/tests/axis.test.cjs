@@ -152,6 +152,18 @@ test('upper labels pair PTO with names and keep concrete constructions below', (
     }
 });
 
+test('PrSS, Goodstein, Kirby–Paris and fusible numbers share the PA tick', () => {
+    const tick = byId.get('epsilon0').x;
+    const column = [];
+    for (const id of ['prss', 'goodstein', 'hydra', 'fusible']) {
+        const e = byId.get(id);
+        assert.equal(e.x, tick, id);
+        assert.equal(e.side, 'down', id);
+        assert.ok(scope.GOOG.placeInColumn(column, { span: 30 }, e.x * 100, 400, 4));
+    }
+    assert.equal((column[0].left + column.at(-1).left + 30) / 2, tick * 100);
+});
+
 test('KP to Z3 reveals both comprehension levels only when they have separate rows', () => {
     const { placeInColumn } = scope.GOOG;
     const ids = ['kp-omega1', 'pi21-ca0', 'pi22-ca0', 'z3'];

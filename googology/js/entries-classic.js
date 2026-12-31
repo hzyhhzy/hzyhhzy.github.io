@@ -263,7 +263,7 @@ Friedman 论文里的 $F(n)$ 把长度限制放宽为 $|S_i|\le i+1$，两者满
 $$\operatorname{Goodstein}(4)=H_{\omega^\omega}(3)-3=f_3(3)-3=3\cdot2^{402653211}-3$$`,
         code: ['goodstein'], links: [['Goodstein sequence', FANDOM + 'Goodstein_sequence']]
     });
-    A('hydra', 2.014, 'down', 2, 'func', '九头蛇游戏', {
+    A('hydra', 2, 'down', 2, 'func', '九头蛇游戏', {
         old: [63], title: 'Kirby–Paris 九头蛇游戏',
         reps: [['增长', R`$f_{\varepsilon_0}$`]],
         facts: [['proved', R`无论怎么砍，九头蛇都会死；PA 证明不了“每个可计算的策略都能赢”`]],
@@ -274,8 +274,9 @@ $$\operatorname{Goodstein}(4)=H_{\omega^\omega}(3)-3=f_3(3)-3=3\cdot2^{402653211
 “第 $n$ 步复制 $n$ 份”和 Hardy 层级的递推几乎一样，PrSS 的数字也正好对应节点的层数。`,
         links: [['Kirby、Paris 原论文', 'https://doi.org/10.1112/blms/14.4.285']]
     });
-    A('fusible', 2.028, 'down', 3, 'func', '燃烧数与伪燃烧数', {
+    A('fusible', 2, 'down', 3, 'func', '燃烧数与伪燃烧数', {
         old: [61], search: 'fusible tame meek ENX 间隙', title: '燃烧数与伪燃烧数的间隙',
+        reps: [['两者的序型', R`$\varepsilon_0$`]],
         facts: [
             ['lean', R`全体燃烧数中，记 $g(x)$ 为从 $x$ 到右侧第一个燃烧数的距离。$g(11/4)=2^{-48804}$，$g(3)=2^{-D}$，其中 $D>2\up^{9}16$。`],
             ['proved', R`只取伪燃烧数时，间隙为 $f(1)=2^{-3}$、$f(2)=2^{-10}$、$f(3)=2^{-1541023937}$。`]
