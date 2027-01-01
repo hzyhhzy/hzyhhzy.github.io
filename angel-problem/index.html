@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f4ec">
+<meta name="description" content="Play the power-one angel problem against a Devil that can block every escape in at most 174 turns. Step through three games or take over at any turn.">
+<title>Angel Problem — The Devil Wins in at Most 174 Moves</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23086c58'/%3E%3Cellipse cx='18' cy='8' rx='6' ry='2' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='18' cy='15' r='3' fill='white'/%3E%3Cpath d='M18 19L12 29H24ZM14 19Q9 15 5 15Q6 23 14 23M22 19Q27 15 31 15Q30 23 22 23' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/game.css?v=5a70fb227b">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="angel" viewBox="0 0 32 32"><ellipse cx="16" cy="5.5" rx="6.1" ry="2.4"/><circle cx="16" cy="13.5" r="3"/><path d="M12 16C7 12 4.5 11.5 2.5 11.5c.2 6.5 3.7 10 9 10.7M20 16c5-4 7.5-4.5 9.5-4.5-.2 6.5-3.7 10-9 10.7M16 17l-6 10h12z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M6 12h12m-6-6 6 6-6 6"/></symbol>
+<symbol id="replayIcon" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="undoIcon" viewBox="0 0 24 24"><path d="M4 11h11a5 5 0 0 1 0 10h-3M4 11l6-6m-6 6 6 6"/></symbol>
+<symbol id="helpIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.6 2.6 0 1 1 4.3 1.9c-1.3 1-1.7 1.4-1.7 2.8M12 17h0"/></symbol>
+</defs></svg>
+<div class="wrap">
+<header>
+  <div class="brand"><svg class="logo" aria-hidden="true"><use href="#angel"/></svg>
+    <div><h1 data-zh="天使问题：恶魔 174 手内必胜">Angel Problem — The Devil Wins in at Most 174 Moves</h1><div class="subtitle" data-zh="一阶天使 · 实算版">Power 1 · Live solver</div></div>
+  </div>
+  <div class="actions">
+    <div class="langs" role="group" aria-label="Language" data-za="语言">
+      <button id="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <button id="zh" lang="zh-CN" aria-label="中文" aria-pressed="false">中文</button>
+    </div>
+    <button id="help" class="flat" aria-label="Rules" data-za="规则" title="Rules" data-zt="规则"><svg aria-hidden="true"><use href="#helpIcon"/></svg><span data-zh="规则">Rules</span></button>
+    <button id="undo" aria-label="Undo" data-za="悔棋" title="Undo (U)" data-zt="悔棋 (U)" disabled><svg aria-hidden="true"><use href="#undoIcon"/></svg><span data-zh="悔棋">Undo</span></button>
+    <button id="new" class="primary" aria-label="New game" data-za="新局" title="New game" data-zt="新局"><svg aria-hidden="true"><use href="#replayIcon"/></svg><span data-zh="新局">New game</span></button>
+  </div>
+</header>
+<main>
+<section class="surface game" aria-label="Game board" data-za="棋盘">
+  <div class="boardhead">
+    <div id="status" class="status" aria-live="polite"><span class="dot"></span><span id="turn">Your move</span></div>
+    <div class="tools">
+      <button id="track" class="active" aria-pressed="true" data-zh="轨迹" title="Show the Angel’s trail" data-zt="显示天使的轨迹">Trail</button>
+      <button id="outline" aria-pressed="false" data-zh="外框" title="Show the planned wall once chosen" data-zt="定框后显示预计要封的外墙">Wall</button>
+      <button id="numbers" aria-pressed="false" data-zh="手数" title="Show the order of blocks" data-zt="显示每个格子的封锁手数">Turns</button>
+      <button id="zoom" aria-pressed="false" title="Switch between the full board and a close-up" data-zt="在全盘和天使附近切换">Zoom</button>
+    </div>
+  </div>
+  <div class="board">
+    <canvas id="grid" tabindex="0" role="application" aria-label="Select a green dot or use the arrow keys to move the Angel" data-za="点击绿点，或用方向键移动天使"></canvas>
+    <div id="loading" hidden>
+      <div class="loader">
+        <div id="loadText" role="status"></div>
+        <div class="loadActions">
+          <button id="retry" class="primary" hidden data-zh="重试">Retry</button>
+          <button id="folder" class="primary" hidden data-zh="选择 data 文件夹">Choose data folder</button>
+          <input id="files" type="file" webkitdirectory multiple hidden>
+          <button id="cancel" data-zh="取消">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <div id="notice" role="status" hidden></div>
+    <noscript>Enable JavaScript to play. 请启用 JavaScript 后再下棋。</noscript>
+  </div>
+  <div class="boardfoot">
+    <div class="legend">
+      <span><i class="dot1"></i><span data-zh="天使">Angel</span></span>
+      <span><i class="dot4"></i><span data-zh="可走">Legal move</span></span>
+      <span><i class="dot2"></i><span data-zh="已封">Blocked</span></span>
+      <span><i class="dot3"></i><span data-zh="刚封">Last block</span></span>
+    </div>
+    <span id="pointer"></span>
+  </div>
+</section>
+<aside>
+  <section class="surface card state" aria-label="Game status" data-za="棋局信息">
+    <div class="metric"><span class="label" data-zh="魔鬼已封">Devil’s blocks</span><span id="phase" class="tag"></span></div>
+    <div class="numbers"><b id="count">1</b><span data-zh="/ 174 手">/ 174</span><small id="steps"></small></div>
+    <div class="bar"><div id="progress"></div></div>
+    <div class="coords">
+      <div><i class="dot1"></i><span data-zh="天使位置">Angel</span></div>
+      <div><i class="dot3"></i><span data-zh="魔鬼刚封">Last block</span></div>
+      <b id="where">(0, 0)</b><b id="stone"></b>
+    </div>
+    <div id="details"></div>
+  </section>
+  <section class="surface card controls">
+    <div class="row"><h2 data-zh="移动天使">Move the Angel</h2><span class="label" id="legal"></span></div>
+    <div id="arrows"></div>
+    <small class="hint" data-zh="方向键或 QWE / AD / ZXC">Arrow keys or QWE / AD / ZXC</small>
+  </section>
+  <section class="surface card replay">
+    <div class="row"><h2 data-zh="棋局回放">Replay</h2><span id="time" class="label"></span></div>
+    <div class="chips">
+      <button id="best" data-zh="复盘 174 手">174-turn game</button>
+      <button id="rush" data-zh="一路向上">Head north</button>
+      <button id="early" data-zh="看提前切分">Early split</button>
+      <button id="jump" data-zh="下一阶段">Next phase</button>
+    </div>
+    <input type="range" min="0" max="0" value="0" id="timeline" aria-label="Replay turn" data-za="回放进度">
+    <div id="seq">
+      <button id="back" aria-label="Previous turn" data-za="上一步"><svg><use href="#prev"/></svg></button>
+      <button id="run" class="primary">Play</button>
+      <button id="forward" aria-label="Next turn" data-za="下一步"><svg><use href="#next"/></svg></button>
+      <select id="speed" aria-label="Playback speed" data-za="回放速度">
+        <option value="700" data-zh="慢速">Slow</option><option value="320" selected data-zh="正常">Normal</option><option value="105" data-zh="快速">Fast</option>
+      </select>
+    </div>
+    <div id="replayName"></div>
+    <details id="history">
+      <summary data-zh="逐手棋谱">Move list</summary><div id="moves"></div>
+      <button id="save"><svg><use href="#down"/></svg><span data-zh="导出 CSV 棋谱">Download CSV</span></button>
+    </details>
+  </section>
+</aside>
+</main>
+</div>
+<dialog id="rules" aria-labelledby="ruleTitle">
+  <h2 id="ruleTitle" data-zh="天使能走多远？">How long can you survive?</h2>
+  <p data-zh="你执绿色天使。魔鬼先手，每次永久封住一个空格。你必须横、竖或斜走一格，可以回头。八个邻格全被封死时，游戏才结束。">You play the green Angel. The Devil goes first and blocks one empty square permanently each turn. Move one square in any direction, including diagonally. You can retrace your steps. The game ends when all eight neighbors are blocked.</p>
+  <p data-zh="棋盘无限延伸，画面边缘只是显示范围。绿点是可走的位置。点击「外框」可以看魔鬼计划建墙的位置，没封的格子可以穿过。">The board extends beyond the screen. Green dots mark legal moves. Switch on Wall to see the Devil’s plan. You can cross the dashed outline through any open square.</p>
+  <p data-zh="魔鬼会根据你的开局选定外框。有时外墙还留着缺口，它就会在内部落子。点击「看提前切分」试试从橙色圆环标出的缺口突围。">The Devil adapts the outer wall to your opening. Sometimes it starts dividing the interior while gaps remain. Try Early split and head for the orange rings.</p>
+  <p data-zh="这套魔鬼策略最迟在第 174 次封格时获胜。示例中天使走完了 173 步。174 是这套策略的最坏情况，全局最优手数仍未知。">This Devil can stop you by its 174th block. The 174-turn replay shows an Angel surviving 173 moves. That is the longest game against this strategy. The optimal length under perfect play is still unknown.</p>
+  <p data-zh="实算版在选定外框后，按局面计算安全走法。换阶段时可能需要稍等。即使开局相同，魔鬼也可能与查表版走出不同的棋。">This version computes safe moves as the position develops. A new phase may take a moment to prepare. The Devil may pick different blocks from the table-based version.</p>
+  <p data-zh="可用方向键、数字小键盘或 QWE / AD / ZXC 移动。按 U 悔棋，空格播放或暂停。拖动回放进度条后走一步，就可从该局面接手。">Use the arrow keys, number pad, or QWE / AD / ZXC. Press U to undo or Space to play and pause. Drag the replay slider and make a move to take over.</p>
+  <button class="primary" id="close" data-zh="回到棋盘">Back to the board</button>
+</dialog>
+
+<script src="./assets/game.js?v=411730cbb6"></script>
+</body>
+</html>
